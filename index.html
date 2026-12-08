@@ -765,7 +765,7 @@ function stBtn(id) {
 function crow(id, extra) {
   const c = BYID[id], s = status(id), tr = TRACK[c.tr];
   const pts = c.tr === "sec" ? c.metrics : c.keys, kk = (S.concepts[id] && Array.isArray(S.concepts[id].k)) ? S.concepts[id].k.length : 0;
-  if (s !== "done" && kk) extra = (extra ? extra + " · " : "") + kk + "/" + pts.length + " points";
+
   return '<div class="crow ' + s + '" style="--tc:var(--t-' + c.tr + ')">' + stBtn(id) +
     '<button class="open" data-act="open" data-id="' + id + '"><span class="t">' + esc(c.t) + '</span><span class="sub"><span class="ttag"><span class="tdot"></span>' + esc(tr.name) + '</span><span>' + esc(MODULES[c.mod][0]) + "</span>" + (extra ? "<span>" + extra + "</span>" : "") + '</span></button><span class="right">' + c.min + " min</span></div>";
 }
@@ -851,7 +851,7 @@ function renderToday() {
   if (m.mode === "before") { h1 = 'Day 1 starts <span class="mark">' + esc(DOWL[parseK(m.dayKey).getDay()]) + "</span>"; banner = '<div class="banner"><div><b>Warm-up.</b> Your plan starts ' + esc(fmtLong(m.dayKey)) + ". The drills below work today, and you can tick off day 1's concepts early.</div></div>"; }
   else if (m.mode === "review") h1 = '<span class="mark">Review day</span>';
   else if (m.mode === "after") { h1 = "Plan complete"; banner = '<div class="banner"><div><b>The plan window has ended.</b> Move the end date on the Plan page if placements are later, and the remaining concepts will spread across the new dates.</div></div>'; }
-  else h1 = 'Day <span class="mark">' + m.dayIdx + "</span> <small>of " + m.P.days.length + "</small>";
+  else h1 = 'Day ' + m.dayIdx + " <small>of " + m.P.days.length + "</small>";
   let html = '<div class="mobile-top"><b>Prep Desk</b>' + syncHTML() + "</div>" +
     '<section class="card hero"><div><div class="eyebrow">' + esc(fmtLong(t)) + "</div><h1>" + h1 + '</h1><div class="stats">' +
     '<span class="stat"><b>' + Math.max(0, left) + "</b> days to placements</span>" +
@@ -1002,36 +1002,17 @@ function openDrawer(id) { lastFocus = document.activeElement; drawerId = id; ren
 function closeDrawer() { drawerId = null; $("#drawer").hidden = true; $("#scrim").hidden = true; document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
 function renderDrawer() {
   if (!drawerId) return;
-  const c = BYID[drawerId], s0 = status(c.id), tr = TRACK[c.tr], P = getPlan(), rec = S.concepts[c.id] || {}, note = rec.n || "";
-  const ticked = Array.isArray(rec.k) ? rec.k : [];
-  const ul = arr => "<ul style='margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px'>" + arr.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
-  const points = c.tr === "sec" ? c.metrics : c.keys;
-  const nOn = points.filter((_, i) => ticked.indexOf(i) >= 0).length;
-  const checklist = '<ul class="kps">' + points.map((x, i) => { const on = ticked.indexOf(i) >= 0; return '<li><label class="kp' + (on ? " on" : "") + '" for="kp-' + c.id + "-" + i + '"><input type="checkbox" id="kp-' + c.id + "-" + i + '" data-kp="' + c.id + '" data-i="' + i + '"' + (on ? " checked" : "") + "><span>" + esc(x) + "</span></label></li>"; }).join("") + "</ul>";
-  const step = (h, hint, body, done) => ({ h, hint, body, done });
-  const steps = [];
-  if (c.tr === "sec") {
-    steps.push(step("Understand how the sector makes money", "Read this, then skim the investor presentation of the sector leader.", '<p class="plain">' + esc(c.model) + '</p><p class="read" style="margin-top:10px"><b>Value chain:</b> ' + esc(c.chain) + "</p>", false));
-    steps.push(step("Learn the metrics", "Tick each one once you can say what it means and why it matters here. <span class='kpcount'>" + nOn + "/" + points.length + " learned</span>", checklist, nOn === points.length));
-    steps.push(step("Know the main players", "Be able to name the leaders and what each is known for.", "<p>" + esc(c.players.join(", ")) + "</p>", false));
-    steps.push(step("Look up what's live", "Search each one this week and write one line on it in your notes.", ul(c.live), false));
-  } else {
-    const g = c.g || ["", "", ""];
-    steps.push(step("Understand it", "Read this first, then the source below.", (g[0] ? '<p class="plain">' + esc(g[0]) + "</p>" : "") + '<p class="read"><b>Read:</b> ' + esc(g[2] || MODULES[c.mod][1]) + "</p>", false));
-    steps.push(step("Learn the key points", "Tick each one once you can explain it without looking. <span class='kpcount'>" + nOn + "/" + points.length + " learned</span>", checklist, nOn === points.length));
-    if (g[1]) steps.push(step("See it applied", "A worked example. Try one of your own with a different Indian company.", '<p class="ex">' + esc(g[1]) + "</p>", false));
-  }
-  steps.push(step("Say it out loud", "Answer this in 60–90 seconds without notes. Record yourself if you can.", '<div class="say" style="margin:0">' + esc(c.q) + "</div>", false));
-  steps.push(step("Write it in your own words", "Your answer to the question above, plus any example or number worth remembering.",
-    '<textarea class="field" id="note-' + c.id + '" data-note="' + c.id + '" aria-label="Your notes" placeholder="Write your answer here.">' + esc(note) + "</textarea>" +
-    (coach ? '<div class="row-actions" style="margin-top:8px"><button class="btn primary" data-act="coach" data-key="c-' + c.id + '" data-src="note-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '">Get feedback</button><button class="btn" data-act="model" data-key="c-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '" data-ctx="' + esc(c.t) + '">Show a strong answer</button></div><div class="coach-out" id="out-c-' + c.id + '" style="margin-top:10px"' + (coachOut["c-" + c.id] ? "" : " hidden") + ">" + esc(coachOut["c-" + c.id] || "") + "</div>"
-      : '<div class="row-actions" style="margin-top:8px"><button class="btn primary" data-act="copyfb" data-key="c-' + c.id + '" data-src="note-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '">Copy for feedback</button><button class="btn" data-act="copymodel" data-key="c-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '" data-ctx="' + esc(c.t) + '">Copy for a strong answer</button><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>'),
-    !!note.trim()));
-  steps.push(step("Check yourself", "Mark it done only when this is true.", '<div class="dw" style="margin:0">' + esc(c.dw) + '</div><div class="row-actions" style="margin-top:10px">' + (s0 === "done" ? '<button class="btn on" data-act="setst" data-id="' + c.id + '" data-s="learning">' + ICON.check.replace('aria-hidden="true"', 'aria-hidden="true" width="14" height="14"') + ' Done · undo</button>' : '<button class="btn primary" data-act="setst" data-id="' + c.id + '" data-s="done">Mark as done</button>') + "</div>", s0 === "done"));
-  const body = '<div class="dr-meta" style="--tc:var(--t-' + c.tr + ')"><span class="ttag"><span class="tdot"></span>' + esc(tr.name) + '</span><span class="chip">' + esc(MODULES[c.mod][0]) + '</span><span class="chip">Week ' + c.wk + (P.assign[c.id] ? " · " + esc(fmtShort(P.assign[c.id])) : "") + '</span><span class="chip">' + c.min + " min</span></div>" +
+  const c = BYID[drawerId], st = status(c.id), tr = TRACK[c.tr], note = (S.concepts[c.id] || {}).n || "";
+  const ul = arr => '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px">' + arr.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+  const read = c.tr === "sec" ? "The sector leader's latest investor presentation; IBEF sector page." : ((c.g && c.g[2]) || MODULES[c.mod][1]);
+  const covers = c.tr === "sec" ? ["How it makes money: " + c.model, "Metrics: " + c.metrics.join(", "), "Main players: " + c.players.join(", ")] : c.keys;
+  const body = '<div class="dr-meta" style="--tc:var(--t-' + c.tr + ')"><span class="ttag"><span class="tdot"></span>' + esc(tr.name) + '</span><span class="chip">' + esc(MODULES[c.mod][0]) + "</span></div>" +
     '<h2 id="dr-title">' + esc(c.t) + "</h2>" +
-    '<div class="steps">' + steps.map((x, i) => '<section class="step' + (x.done ? " done" : "") + '"><span class="num" aria-hidden="true">' + (x.done ? ICON.check.replace('aria-hidden="true"', 'aria-hidden="true" width="14" height="14"') : i + 1) + '</span><div style="min-width:0"><h4>' + (i + 1) + ". " + x.h + '</h4><p class="hint">' + x.hint + "</p>" + x.body + "</div></section>").join("") + "</div>";
-  $("#drawer").innerHTML = '<div class="dr-head"><span class="eyebrow">' + (c.tr === "sec" ? "Sector primer" : "Study guide") + '</span><button class="btn ghost" id="dr-close" data-act="close" aria-label="Close">' + ICON.close + '</button></div><div class="dr-body">' + body + "</div>";
+    '<div class="dr-sec"><h4>What it covers</h4>' + ul(covers) + "</div>" +
+    '<div class="dr-sec"><h4>Read</h4><p>' + esc(read) + "</p></div>" +
+    '<div class="dr-sec"><h4><label for="note-' + c.id + '">Your notes</label></h4><textarea class="field" id="note-' + c.id + '" data-note="' + c.id + '" placeholder="Optional">' + esc(note) + "</textarea></div>" +
+    '<div class="row-actions">' + (st === "done" ? '<button class="btn on" data-act="setst" data-id="' + c.id + '" data-s="todo">Done · undo</button>' : '<button class="btn primary" data-act="setst" data-id="' + c.id + '" data-s="done">Mark as done</button>') + "</div>";
+  $("#drawer").innerHTML = '<div class="dr-head"><span class="eyebrow">' + (c.tr === "sec" ? "Sector" : "Concept") + '</span><button class="btn ghost" id="dr-close" data-act="close" aria-label="Close">' + ICON.close + '</button></div><div class="dr-body">' + body + "</div>";
 }
 
 /* ============ COACH ============ */
@@ -1137,6 +1118,8 @@ function render() {
   if (drawerId && !(document.activeElement && document.activeElement.closest && document.activeElement.closest("#drawer textarea"))) renderDrawer();
 }
 function go() {
+  if (drawerId) closeDrawer();
+  if (sprint) closeMath();
   const h = (location.hash || "").replace("#", "");
   route = VIEWS.some(v => v[0] === h) ? h : "today";
   const main = $("#main"); main.innerHTML = "";
