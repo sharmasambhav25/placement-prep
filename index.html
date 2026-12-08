@@ -144,9 +144,9 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.01e
 @media (max-width: 760px) { .pgrid { grid-template-columns: 1fr; } }
 .panel { padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .panel h2 { font-size: 18px; font-weight: 800; }
-.dline { display: grid; grid-template-columns: 170px minmax(0, 1fr) 58px; gap: 12px; align-items: center; font-size: 14px; }
+.dline { display: grid; grid-template-columns: 170px minmax(0, 1fr) 84px; gap: 12px; align-items: center; font-size: 14px; }
 .dline .n { text-align: right; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-@media (max-width: 460px) { .dline { grid-template-columns: 120px minmax(0, 1fr) 50px; } }
+@media (max-width: 460px) { .dline { grid-template-columns: 112px minmax(0, 1fr) 76px; } }
 .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .kpi { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
 .kpi b { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -275,6 +275,7 @@ function practiceDetail(key, k) {
   if (key === "news") return '<p class="hint">Pick one business headline from today. Say what happened, then which company should do what because of it.</p>';
   return "";
 }
+const HABIT_MIN = { math: 15, guess: 10, case: 40, news: 15 };
 const REVIEW = [["revise", "Revise everything you ticked this week"], ["catch", "Clear the carried-over concepts"], ["mock", "One full case with a friend"]];
 
 // What to read and how long, per concept, in the same order as DOMAINS
@@ -578,15 +579,18 @@ function viewSyllabus() {
 /* ---------- Progress ---------- */
 function viewProgress() {
   const all = doneCount(ITEMS), pct = Math.round(100 * all / TOTAL), t = today();
-  let week = 0; for (let i = 0; i < 7; i++) { const k = keyOf(addDays(parseK(t), -i)); week += Object.values(S.done).filter(v => v === k).length; }
-  const P = plan(), due = P.order.filter(id => P.at[id] <= t).length, behind = Math.max(0, due - all);
+  let week = 0, weekMin = 0; for (let i = 0; i < 7; i++) { const k = keyOf(addDays(parseK(t), -i)); Object.keys(S.done).forEach(id => { if (S.done[id] === k && BYID[id]) { week++; weekMin += BYID[id].min; } }); const h = S.days[k] || {}; Object.keys(HABIT_MIN).forEach(x => { if (h[x]) weekMin += HABIT_MIN[x]; }); }
+  let totalMin = 0; Object.keys(S.done).forEach(id => { if (BYID[id]) totalMin += BYID[id].min; }); Object.values(S.days).forEach(h => Object.keys(HABIT_MIN).forEach(x => { if (h && h[x]) totalMin += HABIT_MIN[x]; }));
+  const leftMin = ITEMS.filter(x => !S.done[x.id]).reduce((a, x) => a + x.min, 0), futureDays = plan().days.filter(k => k >= t).length;
+  const hrs = m => m >= 60 ? (Math.round(m / 6) / 10) + " h" : m + " min";
+  const P = plan(), due = P.order.filter(id => P.at[id] < t).length, behind = Math.max(0, due - all);
   const end = parseK(t), start = addDays(end, -(7 * 11 + end.getDay()));
   let cells = ""; for (let d = start; d <= addDays(end, 6 - end.getDay()); d = addDays(d, 1)) { const k = keyOf(d), a = k > t ? -1 : activity(k); cells += '<i class="' + (a >= 6 ? "h3" : a >= 3 ? "h2" : a >= 1 ? "h1" : "") + (k === t ? " today" : "") + '" title="' + esc(short(k)) + ": " + Math.max(0, a) + '"' + (a < 0 ? ' style="opacity:.35"' : "") + "></i>"; }
   return '<div class="mtop"><b>Placement Prep</b><span class="meta">' + esc(sync) + "</span></div>" +
     '<header class="page-head"><h1>Progress</h1><p>How much you\'ve covered, and how steadily you\'re showing up.</p></header>' +
     '<div class="pgrid"><section class="card panel"><div class="head" style="padding:0"><h2>Coverage</h2><span class="meta">' + all + " of " + TOTAL + '</span></div><div style="display:flex;gap:16px;align-items:center">' + ring(pct, 100, "done", pct + "%") + '<p class="muted" style="margin:0;font-size:14px">' + (behind ? "You're <b style=\"color:var(--ink)\">" + behind + " concepts behind</b> the plan." : "You're on plan or ahead.") + "</p></div>" +
-    DOMAINS.map(d => { const l = ITEMS.filter(x => x.d === d.id), k = doneCount(l); return '<div class="dline" style="--dc:var(--d-' + d.id + ')"><span style="display:inline-flex;gap:8px;align-items:center"><span class="dot"></span>' + esc(d.name) + '</span><div class="bar"><i style="width:' + (100 * k / l.length) + '%"></i></div><span class="n">' + k + "/" + l.length + "</span></div>"; }).join("") + "</section>" +
-    '<section class="card panel"><div class="head" style="padding:0"><h2>Consistency</h2><span class="meta">Last 12 weeks</span></div><div class="kpis"><div class="kpi"><b>' + streak() + '</b><span>day streak</span></div><div class="kpi"><b>' + week + '</b><span>concepts this week</span></div><div class="kpi"><b>' + Math.max(0, TOTAL - all) + '</b><span>left</span></div></div><div class="heat" aria-label="Activity by day">' + cells + "</div></section></div>" +
+    DOMAINS.map(d => { const l = ITEMS.filter(x => x.d === d.id), k = doneCount(l); return '<div class="dline" style="--dc:var(--d-' + d.id + ')"><span style="display:inline-flex;gap:8px;align-items:center"><span class="dot"></span>' + esc(d.name) + '</span><div class="bar"><i style="width:' + (100 * k / l.length) + '%"></i></div><span class="n">' + k + "/" + l.length + '<br><span style="color:var(--faint)">' + hrs(l.filter(x => !S.done[x.id]).reduce((a, x) => a + x.min, 0)) + " left</span></span></div>"; }).join("") + "</section>" +
+    '<section class="card panel"><div class="head" style="padding:0"><h2>Consistency</h2><span class="meta">Last 12 weeks</span></div><div class="kpis"><div class="kpi"><b>' + streak() + '</b><span>day streak</span></div><div class="kpi"><b>' + hrs(weekMin) + '</b><span>studied this week</span></div><div class="kpi"><b>' + hrs(totalMin) + '</b><span>studied in total</span></div><div class="kpi"><b>' + week + '</b><span>concepts done this week</span></div><div class="kpi"><b>' + hrs(leftMin) + '</b><span>of study left</span></div><div class="kpi"><b>' + (futureDays ? hrs(Math.round(leftMin / futureDays)) : "–") + '</b><span>a day to finish on time</span></div></div>' + '<div class="heat" aria-label="Activity by day">' + cells + "</div></section></div>" +
     (IN_CLAUDE ? "" : '<section class="card panel"><div class="head" style="padding:0"><h2>Backup</h2><span class="meta">Progress lives in this browser</span></div><p class="muted" style="margin:0;font-size:14px">Download a backup weekly. To move to another device, download here and restore there.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="backup" type="button">Download backup</button><label class="btn" for="restore">Restore backup<input type="file" id="restore" accept=".json,application/json"></label></div></section>');
 }
 
