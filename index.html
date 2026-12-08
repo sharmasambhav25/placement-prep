@@ -106,6 +106,9 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.01e
 .item .t b { font-weight: 600; }
 .item .t small { font-size: 12.5px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
 .item .r { font-size: 12.5px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.item .t .rd { font-size: 13px; color: var(--muted); }
+.item .t .rd b { font-weight: 600; color: var(--ink); text-decoration: none; }
+.item.on .t .rd { opacity: .6; }
 .item.on .t b { color: var(--faint); text-decoration: line-through; text-decoration-thickness: 1px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dc, var(--faint)); flex: none; }
 .sub { padding: 9px 16px 5px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--warn); border-top: 1px solid var(--line); }
@@ -274,9 +277,182 @@ function practiceDetail(key, k) {
 }
 const REVIEW = [["revise", "Revise everything you ticked this week"], ["catch", "Clear the carried-over concepts"], ["mock", "One full case with a friend"]];
 
+// What to read and how long, per concept, in the same order as DOMAINS
+const READS = {
+  think: [
+    ["Thinking, Fast and Slow (Kahneman), chapters 1–3", 60],
+    ["Farnam Street (fs.blog): 'First Principles: The Building Blocks of True Knowledge'", 20],
+    ["Practise on today's guesstimate: compare your answer with a number you know, like population or households", 15],
+    ["Farnam Street: 'Second-Order Thinking: What Smart People Use to Outperform'", 20],
+    ["Farnam Street: 'Inversion'; HBR: 'Performing a Project Premortem' (Gary Klein, 2007)", 25],
+    ["Thinking, Fast and Slow, chapter 14, 'Tom W's Specialty'", 30],
+    ["A 10-minute summary of the Pareto principle, then use it in one profitability case", 15],
+    ["Investopedia: 'Opportunity Cost'", 15],
+    ["Charlie Munger's talk 'The Psychology of Human Misjudgment', the section on incentives (free online)", 25],
+    ["How to Lie with Statistics (Darrell Huff), chapter 8, 'Post Hoc Rides Again'", 30],
+    ["Thinking, Fast and Slow, chapters 11 ('Anchors') and 12 ('The Science of Availability')", 40],
+    ["Practise: take one headline and ask 'so what?' three times until you reach an action", 15],
+    ["The Pyramid Principle (Barbara Minto), chapters 1–2", 45],
+    ["Watch two 'Look Over My Shoulder' case recordings by Victor Cheng (caseinterview.com)", 40],
+    ["Watch one 'Look Over My Shoulder' recording and note how the candidate handles challenges", 20],
+    ["Read both sides of one current topic in Mint or ET, then run one GD with batchmates", 45],
+    ["Rewrite three slides from any deck so each title states the message", 30]
+  ],
+  strat: [
+    ["Case in Point (Marc Cosentino), the section on the first steps of a case", 20],
+    ["Case in Point, the Ivy Case System section; the issue-tree pages of any IIM casebook", 45],
+    ["The McKinsey Way (Ethan Rasiel), Part One on hypothesis-driven problem solving", 30],
+    ["One 'Look Over My Shoulder' recording, watching how the candidate leads", 40],
+    ["The exhibit questions in three IIM casebook cases", 30],
+    ["The closing sections of three casebook cases; record your own 45-second close", 30],
+    ["Case in Point, profitability framework; solve two casebook profitability cases", 60],
+    ["Case in Point, market-entry framework; solve two casebook market-entry cases", 60],
+    ["Solve two growth cases from an IIM casebook", 60],
+    ["Case in Point, pricing section; solve one casebook pricing case", 45],
+    ["Hacking the Case Interview: EY-Parthenon case guide; solve one casebook M&A case", 60],
+    ["Solve two cost-reduction cases from an IIM casebook", 45],
+    ["Solve two product-launch cases from an IIM casebook", 45],
+    ["Solve one turnaround case from an IIM casebook", 40],
+    ["Hacking the Case Interview: 'AI Implementation Case Interview' guide", 40],
+    ["Solve two unconventional cases from an IIM casebook", 40],
+    ["Case in Point, case-math section; the daily math questions on Today", 30],
+    ["Investopedia: breakeven, CAGR and payback; then write each formula from memory", 30],
+    ["The guesstimate section of an IIM casebook: solve three", 45],
+    ["Census and MoSPI estimates: memorise ten anchor numbers", 20],
+    ["One timed numerical and one timed verbal practice test", 60],
+    ["HBR: 'The Five Competitive Forces That Shape Strategy' (Michael Porter, 2008)", 45],
+    ["Investopedia: 'Value Chain'; any short summary of Ohmae's 3Cs", 25],
+    ["Investopedia: 'Ansoff Matrix' and 'BCG Growth-Share Matrix'", 25],
+    ["The Little Book That Builds Wealth (Pat Dorsey), chapters 1–7", 75],
+    ["Investopedia: 'Economies of Scale' and 'Economies of Scope'", 20],
+    ["Any PESTEL summary, then build one for India's EV industry", 25],
+    ["Platform Revolution (Parker, Van Alstyne, Choudary), chapters 1–2", 60],
+    ["McKinsey Quarterly: 'Enduring Ideas: The 7-S Framework'", 20],
+    ["The 'how we work' pages of two consulting firms' websites", 30],
+    ["Run one casebook case as a group of four batchmates", 60]
+  ],
+  mkt: [
+    ["HBR: 'Marketing Myopia' (Theodore Levitt, 1960); Kotler & Keller, chapter 1", 45],
+    ["Kotler & Keller, Marketing Management: chapter 'Identifying Market Segments and Targets'", 60],
+    ["Kotler & Keller: chapter 'Crafting the Brand Positioning'", 45],
+    ["McKinsey: 'The consumer decision journey' (2009); Kotler & Keller: 'Analyzing Consumer Markets'", 45],
+    ["Effie India winners: note the insight behind three campaigns, then write three of your own", 30],
+    ["HBR: 'Know Your Customers' Jobs to Be Done' (Clayton Christensen, 2016)", 30],
+    ["Kotler & Keller: chapter 'Creating Brand Equity'", 60],
+    ["Aaker & Joachimsthaler: 'The Brand Relationship Spectrum' (California Management Review, 2000)", 40],
+    ["Kotler & Keller, 'Creating Brand Equity': the section on brand extensions", 30],
+    ["Kantar or Nielsen explainers on brand health tracking and the brand funnel", 30],
+    ["Kotler & Keller: the section on revitalising brands; one Indian brand-revival story on afaqs", 30],
+    ["Kotler & Keller, chapter 1 (marketing mix) and the services chapter", 30],
+    ["Investopedia: 'Product Life Cycle'", 25],
+    ["Kotler & Keller: chapter 'Introducing New Market Offerings'; Investopedia: 'Diffusion of Innovations'", 45],
+    ["Investopedia: 'Cannibalization'; HUL annual report, the sections on premiumisation", 30],
+    ["Kotler & Keller: chapter 'Developing Pricing Strategies and Programs'", 60],
+    ["HUL annual report, price-pack sections; afaqs articles on sachets and shrinkflation", 40],
+    ["Investopedia: 'Price Elasticity of Demand'; then work one breakeven-on-a-price-cut example", 30],
+    ["Kotler & Keller: chapter 'Designing and Managing Integrated Marketing Channels'; HUL annual report, distribution section", 60],
+    ["ET Retail or afaqs articles on quick commerce vs kiranas vs modern trade", 30],
+    ["A short Nielsen-style explainer on numeric vs weighted distribution", 20],
+    ["Kotler & Keller, marketing channels chapter: push vs pull and channel conflict", 30],
+    ["Kotler & Keller: chapter 'Designing and Managing Integrated Marketing Communications'", 45],
+    ["Hey Whipple, Squeeze This (Luke Sullivan), chapters 1–2", 45],
+    ["Kotler & Keller, media-planning section; an IPA or Binet & Field explainer on share of voice", 40],
+    ["afaqs and Social Samosa case studies on celebrity and influencer campaigns", 30],
+    ["Meta Blueprint's free measurement course; Lenny's Newsletter on LTV and CAC", 40],
+    ["Dave McClure's 'Startup Metrics for Pirates' (AARRR); Lenny's Newsletter on retention", 40],
+    ["HUL's latest quarterly results: the 'underlying volume growth' line; Investopedia: 'Gross Margin'", 30],
+    ["Solve three marketing cases from an IIM casebook; HUL's and ITC's brand portfolio pages", 90]
+  ],
+  fo: [
+    ["a16z: '16 Startup Metrics'; then build CM1–CM3 for one D2C brand", 45],
+    ["a16z: '16 Startup Metrics', the LTV and CAC sections", 30],
+    ["Draw traffic × conversion × order value for one D2C brand you use", 30],
+    ["a16z: '16 More Startup Metrics' (churn and net retention)", 30],
+    ["a16z: '13 Metrics for Marketplace Companies'", 30],
+    ["Amplitude: 'The North Star Playbook' (free)", 40],
+    ["Practise two metric-drop scenarios: check data, internal vs external, then segment", 30],
+    ["Investopedia: 'Burn Rate'", 20],
+    ["Y Combinator: 'A Guide to Seed Fundraising' (Geoff Ralston)", 40],
+    ["Venture Deals (Feld & Mendelson), the chapters on term sheets and valuation", 45],
+    ["Marc Andreessen: 'The only thing that matters'; Sean Ellis's 40% product-market-fit test", 30],
+    ["Traction (Weinberg & Mares), chapters 1–2", 45],
+    ["The Mom Test (Rob Fitzpatrick), chapters 1–3", 60],
+    ["Trustworthy Online Controlled Experiments (Kohavi, Tang, Xu), chapter 1", 30],
+    ["Intercom: 'RICE: Simple prioritization for product managers'", 20],
+    ["Measure What Matters (John Doerr), chapters 1–4", 60],
+    ["Write one five-line investor update: highlights, metrics, lowlights, asks", 30],
+    ["Look at one public startup board-deck template and outline your own", 30],
+    ["Atlassian's guide to the RACI chart", 20],
+    ["Who (Geoff Smart & Randy Street), chapters 1–3", 45],
+    ["Write a 30-60-90 plan for a startup you like; compare with two online examples", 30],
+    ["Investopedia: 'Reorder Point' and 'Safety Stock'", 25],
+    ["Inc42 or ET Retail articles on RTO and returns in Indian e-commerce", 30],
+    ["Zapier or n8n docs: build one simple automation", 45],
+    ["Inc42 and Entrackr: this month's funding roundups and three recent IPOs", 30]
+  ],
+  fin: [
+    ["Investopedia: 'Income Statement'; then read one listed company's P&L", 30],
+    ["Investopedia: 'Balance Sheet'", 30],
+    ["Investopedia: 'Cash Flow Statement'", 30],
+    ["An explainer on how the three statements link; do the depreciation walk-through", 40],
+    ["Investopedia: ROE, ROCE and debt-to-equity", 30],
+    ["Investopedia: 'DuPont Analysis'", 20],
+    ["Investopedia: 'Cash Conversion Cycle'", 20],
+    ["Investopedia: 'Operating Leverage'", 20],
+    ["Investopedia: 'Net Present Value' and 'Internal Rate of Return'", 40],
+    ["Investopedia: 'WACC' and 'CAPM'", 40],
+    ["The Little Book of Valuation (Aswath Damodaran), the chapters on intrinsic value", 60],
+    ["The Little Book of Valuation, the chapters on relative valuation", 45],
+    ["Investopedia: 'Enterprise Value'", 25],
+    ["Damodaran's free DCF spreadsheets (pages.stern.nyu.edu/~adamodar) and one company's annual report", 180],
+    ["Investopedia: 'Capital Budgeting'", 25],
+    ["Investopedia: 'Debt Financing vs Equity Financing'", 20],
+    ["Investopedia: 'Leveraged Buyout'", 30],
+    ["Investopedia: 'Synergy' and 'Accretion/Dilution'", 30],
+    ["NSE or SEBI investor-education pages on how an IPO works", 25],
+    ["Investopedia: 'Variance Analysis'", 20]
+  ],
+  eco: [
+    ["MoSPI's latest GDP press release", 30],
+    ["MoSPI's latest CPI release; Investopedia: 'Core Inflation'", 25],
+    ["RBI's latest monetary policy statement", 30],
+    ["Union Budget highlights on indiabudget.gov.in", 40],
+    ["PIB releases on the latest GST rate changes", 25],
+    ["Investopedia: 'Current Account'; RBI's weekly statistical supplement for reserves", 30],
+    ["Investopedia: 'Bond Yield'; the 10-year government bond yield on RBI's site", 25],
+    ["HUL's or Nestlé India's latest quarterly commentary on urban vs rural demand", 30],
+    ["NPCI's UPI statistics page; the ONDC website", 30],
+    ["PIB releases on PLI schemes", 30],
+    ["Mint's latest explainer on US–India trade and tariffs", 25],
+    ["A Mint or ET explainer on oil prices and India", 20],
+    ["NSE investor-education pages; Investopedia: 'Foreign Institutional Investor'", 25],
+    ["Write today's GDP growth, CPI, repo rate and fiscal deficit target from the official sources", 20],
+    ["Mint or ET, 15 minutes", 15]
+  ],
+  sec: [
+    ["HUL's latest investor presentation; IBEF FMCG page", 45],
+    ["DMart's and Eternal's (Blinkit) latest investor presentations", 45],
+    ["Nykaa's latest investor presentation; IBEF e-commerce page", 45],
+    ["Jubilant FoodWorks' latest investor presentation", 45],
+    ["Zee Entertainment's latest investor presentation; IBEF media page", 45],
+    ["HDFC Bank's latest investor presentation; IBEF banking page", 45],
+    ["Paytm's (One 97) latest shareholder letter; NPCI statistics", 45],
+    ["SBI Life's and ICICI Lombard's latest investor presentations", 45],
+    ["Maruti Suzuki's and Bajaj Auto's latest investor presentations", 45],
+    ["Bharti Airtel's latest quarterly report", 45],
+    ["TCS's or Infosys's latest quarterly results presentation", 45],
+    ["Dixon Technologies' latest investor presentation; IBEF electronics page", 45],
+    ["NTPC's latest investor presentation; IBEF power page", 45],
+    ["UltraTech Cement's latest investor presentation; IBEF real estate page", 45],
+    ["Apollo Hospitals' and Sun Pharma's latest investor presentations", 45],
+    ["IndiGo's (InterGlobe Aviation) latest investor presentation", 45]
+  ]
+};
+
 /* ---------- derived ---------- */
 const ITEMS = []; // {id, d, g, t, n}
-DOMAINS.forEach(d => { let n = 0; d.groups.forEach((g, gi) => g[1].forEach((t, i) => ITEMS.push({ id: d.id + "-" + gi + "-" + i, d: d.id, g: g[0], t, n: ++n }))); });
+DOMAINS.forEach(d => { let n = 0; d.groups.forEach((g, gi) => g[1].forEach((t, i) => { const rd = (READS[d.id] || [])[n] || ["", 30]; ITEMS.push({ id: d.id + "-" + gi + "-" + i, d: d.id, g: g[0], t, n: ++n, read: rd[0], min: rd[1] }); })); });
+const fmtMin = m => m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "") : m + " min";
 const BYID = Object.fromEntries(ITEMS.map(x => [x.id, x]));
 const DOM = Object.fromEntries(DOMAINS.map(d => [d.id, d]));
 const TOTAL = ITEMS.length;
@@ -353,7 +529,7 @@ function ring(n, total, label, big) {
 }
 function row(id, right) {
   const x = BYID[id], on = !!S.done[id], d = DOM[x.d];
-  return '<li><label class="item' + (on ? " on" : "") + '" for="c-' + id + '" style="--dc:var(--d-' + x.d + ')"><input type="checkbox" id="c-' + id + '" data-id="' + id + '"' + (on ? " checked" : "") + '><span class="t"><b>' + esc(x.t) + '</b><small><span class="dot"></span>' + esc(d.name) + " · " + esc(x.g) + '</small></span><span class="r">' + (right || "") + "</span></label></li>";
+  return '<li><label class="item' + (on ? " on" : "") + '" for="c-' + id + '" style="--dc:var(--d-' + x.d + ')"><input type="checkbox" id="c-' + id + '" data-id="' + id + '"' + (on ? " checked" : "") + '><span class="t"><b>' + esc(x.t) + '</b><small><span class="dot"></span>' + esc(d.name) + " · " + esc(x.g) + '</small><span class="rd">Read: ' + esc(x.read) + '</span></span><span class="r">' + (right ? right + "<br>" : "") + fmtMin(x.min) + "</span></label></li>";
 }
 function hrow(key, label, on) { const det = practiceDetail(key, today()); return '<li><label class="item' + (on ? " on" : "") + '" for="h-' + key + '"><input type="checkbox" id="h-' + key + '" data-habit="' + key + '"' + (on ? " checked" : "") + '><span class="t"><b>' + esc(label) + '</b></span><span class="r"></span></label>' + (det ? '<div class="practice">' + det + "</div>" : "") + "</li>"; }
 
@@ -375,7 +551,7 @@ function viewToday() {
     '<section class="card hero"><div><div class="eyebrow">' + esc(long(t)) + "</div><h1>" + h1 + '</h1><div class="stats"><span class="stat"><b>' + Math.max(0, daysBetween(t, S.plan.end)) + '</b> days left</span><span class="stat"><b>' + streak() + '</b> day streak</span><span class="stat"><b>' + doneCount(ITEMS) + "</b> of " + TOTAL + " concepts done</span></div></div>" + ring(cDone + hDone, todays.length + habits.length, "today") + "</section>";
   if (mode === "after") html += '<div class="banner">The plan has ended. Move the end date on the Plan page if your placements are later, and what\'s left will be spread across the new dates.</div>';
   if (mode !== "after" && mode !== "review") {
-    html += '<section class="card"><div class="head"><h2>' + (mode === "before" ? "Day 1 concepts" : "Study today") + '</h2><span class="meta">' + cDone + " of " + todays.length + ' done</span></div><ul class="list">' + (todays.length ? todays.map(id => row(id)).join("") : '<li class="empty">Nothing planned today.</li>') + "</ul>" +
+    html += '<section class="card"><div class="head"><h2>' + (mode === "before" ? "Day 1 concepts" : "Study today") + '</h2><span class="meta">' + cDone + " of " + todays.length + " done · about " + fmtMin(todays.reduce((a, id) => a + BYID[id].min, 0)) + '</span></div><ul class="list">' + (todays.length ? todays.map(id => row(id)).join("") : '<li class="empty">Nothing planned today.</li>') + "</ul>" +
       (over.length ? '<div class="sub">Carried over · ' + over.length + '</div><ul class="list">' + over.slice(0, 10).map(id => row(id, esc(short(P.at[id])))).join("") + "</ul>" + (over.length > 10 ? '<div class="empty">+ ' + (over.length - 10) + " more on the Plan page</div>" : "") : "") +
       (next.length ? '<div class="foot-row"><span class="muted">Ahead of plan? Next up:</span> ' + esc(BYID[next[0]].t) + "</div>" : "") + "</section>";
   }
@@ -395,7 +571,7 @@ function viewSyllabus() {
     '<div class="syl' + (hideDone ? " hide-done" : "") + '" style="display:flex;flex-direction:column;gap:16px">' + DOMAINS.map(d => {
       const l = ITEMS.filter(x => x.d === d.id), k = doneCount(l);
       return '<section class="card" id="d-' + d.id + '" style="--dc:var(--d-' + d.id + ')"><div class="dhead"><div class="row"><h2>' + esc(d.name) + '</h2><span class="meta">' + k + " of " + l.length + "</span></div><p>" + esc(d.note) + '</p><div class="bar"><i style="width:' + (100 * k / l.length) + '%"></i></div></div>' +
-        d.groups.map((g, gi) => { const ids = g[1].map((_, i) => d.id + "-" + gi + "-" + i); return '<div class="group' + (ids.every(id => S.done[id]) ? " empty" : "") + '">' + esc(g[0]) + '</div><ul class="list">' + ids.map(id => { const x = BYID[id], on = !!S.done[id]; return '<li><label class="item' + (on ? " on" : "") + '" for="c-' + id + '"><input type="checkbox" id="c-' + id + '" data-id="' + id + '"' + (on ? " checked" : "") + '><span class="no">' + x.n + '</span><span class="t"><b>' + esc(x.t) + '</b></span><span class="r">' + (on ? "Done " + esc(short(S.done[id])) : P.at[id] ? esc(short(P.at[id])) : "") + "</span></label></li>"; }).join("") + "</ul>"; }).join("") + "</section>";
+        d.groups.map((g, gi) => { const ids = g[1].map((_, i) => d.id + "-" + gi + "-" + i); return '<div class="group' + (ids.every(id => S.done[id]) ? " empty" : "") + '">' + esc(g[0]) + '</div><ul class="list">' + ids.map(id => { const x = BYID[id], on = !!S.done[id]; return '<li><label class="item' + (on ? " on" : "") + '" for="c-' + id + '"><input type="checkbox" id="c-' + id + '" data-id="' + id + '"' + (on ? " checked" : "") + '><span class="no">' + x.n + '</span><span class="t"><b>' + esc(x.t) + '</b><span class="rd">Read: ' + esc(x.read) + " · " + fmtMin(x.min) + '</span></span><span class="r">' + (on ? "Done " + esc(short(S.done[id])) : P.at[id] ? esc(short(P.at[id])) : "") + "</span></label></li>"; }).join("") + "</ul>"; }).join("") + "</section>";
     }).join("") + "</div>";
 }
 
