@@ -1,7 +1,7 @@
 {
-  "name": "Placement Prep Desk",
-  "short_name": "Prep Desk",
-  "description": "Daily placement prep for strategy, marketing and founder's office roles.",
+  "name": "Placement Prep",
+  "short_name": "Placement Prep",
+  "description": "Must-know concepts for MBA placements, with a tracker.",
   "start_url": "./#today",
   "scope": "./",
   "display": "standalone",
