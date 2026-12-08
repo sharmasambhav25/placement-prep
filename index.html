@@ -1,0 +1,1065 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Placement Prep Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a case-pad desk. Sidebar nav on desktop, bottom tabs on phones. Each view is one column of ruled cards; the Today hero sits on graph paper with a highlighter mark. */
+:root {
+  color-scheme: light;
+  --bg: #F5F5F3;
+  --surface: #FFFFFF;
+  --surface-2: #F7F7F5;
+  --ink: #16181D;
+  --muted: #5E6066;
+  --faint: #8E9096;
+  --line: #E4E4E0;
+  --grid: rgba(22, 24, 29, 0.05);
+  --accent: #16181D;
+  --accent-soft: #FFF6CF;
+  --on-accent: #FFFFFF;
+  --mark: #FFE45C;
+  --ok: #1E8A5A;
+  --ok-soft: #DDF2E7;
+  --warn: #A86400;
+  --warn-soft: #FBEFD6;
+  --bad: #C2374A;
+  --t-base: #5D6A7E;
+  --t-think: #7A4FD6;
+  --t-strat: #2E5BFF;
+  --t-mkt: #D23F72;
+  --t-fo: #0E8F67;
+  --t-fin: #B07000;
+  --t-sec: #0B87A0;
+  --shadow: 0 1px 2px rgba(22, 24, 29, .05), 0 6px 18px rgba(22, 24, 29, .05);
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* Shell */
+.app { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100dvh; }
+.side { position: sticky; top: env(safe-area-inset-top, 0px); height: 100dvh; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid var(--line); padding-block: 22px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; }
+.brand { padding: 0 10px 18px; display: flex; flex-direction: column; gap: 2px; }
+.brand b { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.brand b i { font-style: normal; background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%); padding: 0 2px; }
+.brand span { font-size: 12px; color: var(--muted); }
+.nav { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 600; }
+.nav svg { width: 18px; height: 18px; flex: none; }
+.nav:hover { background: var(--surface-2); color: var(--ink); }
+.nav[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.nav[aria-current="page"] svg { color: var(--ink); }
+.side-foot { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.side-foot .big { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1; }
+.sync { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.sync i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.sync.ok i { background: var(--ok); }
+.sync.warn i { background: var(--warn); }
+
+.main { min-width: 0; padding-block: 28px 64px; padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+.view { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+.tabbar { display: none; }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { display: none; }
+  .main { padding-block: 18px 104px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line); padding-top: 6px; padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 4px 0; border-radius: 8px; }
+  .tabbar a svg { width: 20px; height: 20px; }
+  .tabbar a[aria-current="page"] { color: var(--accent); }
+  .mobile-top { display: flex !important; }
+}
+.mobile-top { display: none; justify-content: space-between; align-items: center; gap: 10px; }
+.mobile-top b { font-family: var(--font-display); font-size: 19px; font-weight: 800; }
+
+/* Generic blocks */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sec-head h2 { font-size: 21px; }
+.sec-head .meta { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.page-head h1 { font-size: clamp(28px, 4.6vw, 40px); font-weight: 800; line-height: 1.08; }
+.page-head p { color: var(--muted); margin: 6px 0 0; max-width: 64ch; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.mark { background: linear-gradient(transparent 56%, var(--mark) 56%, var(--mark) 92%, transparent 92%); padding: 0 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 8px 13px; font-weight: 600; font-size: 14px; line-height: 1.2; }
+.btn:hover { border-color: var(--faint); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 6px 8px; }
+.btn.ghost:hover { color: var(--ink); background: var(--surface-2); }
+.btn.on { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+.btn:disabled { opacity: .5; cursor: default; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.tdot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--tc, var(--faint)); }
+.ttag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--tc); }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.field { width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 9px 11px; }
+.field:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+textarea.field { resize: vertical; min-height: 92px; line-height: 1.5; }
+.empty { padding: 18px; color: var(--muted); text-align: center; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; padding: 22px 22px 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center;
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px; background-position: -1px -1px; }
+.hero h1 { font-size: clamp(30px, 5.4vw, 46px); font-weight: 800; line-height: 1.02; margin-top: 6px; }
+.hero h1 small { font-size: .5em; color: var(--muted); font-weight: 700; }
+.hero .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.hero .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hero .stat b { color: var(--ink); font-weight: 700; }
+.ring { width: 96px; height: 96px; position: relative; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .lbl { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.ring .lbl b { font-family: var(--font-display); font-size: 22px; font-weight: 800; line-height: 1; }
+.ring .lbl span { font-size: 11px; color: var(--muted); }
+.banner { padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); display: flex; gap: 12px; align-items: flex-start; }
+.banner b { font-weight: 700; }
+@media (max-width: 520px) { .hero { grid-template-columns: 1fr; } .ring { width: 80px; height: 80px; } }
+
+/* Concept rows */
+.list { display: flex; flex-direction: column; }
+.crow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
+.list > .crow:first-child { border-top: 0; }
+.crow .open { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.crow .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.crow .t { font-weight: 600; }
+.crow .sub { font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.crow.done .t { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.crow .right { font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; }
+.st:hover { border-color: var(--faint); }
+.st svg { width: 14px; height: 14px; }
+.st.learning { border-color: var(--warn); background: linear-gradient(90deg, var(--warn-soft) 50%, var(--surface) 50%); }
+.st.done { border-color: var(--ok); background: var(--ok); color: var(--surface); }
+.subhead { padding: 10px 16px 6px; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--warn); border-top: 1px solid var(--line); }
+
+/* Drills */
+.drills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.drill { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.drill.wide { grid-column: 1 / -1; }
+.drill-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.drill-top h3 { font-size: 17px; }
+.drill-top .min { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.drill.is-done { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.pad { background-color: var(--surface-2); background-image: linear-gradient(var(--grid) 1px, transparent 1px); background-size: 100% 26px; border-radius: 10px; padding: 12px 14px; font-size: 15.5px; line-height: 26px; }
+.pad .tag { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); line-height: 18px; margin-bottom: 4px; }
+.coach-out { white-space: pre-wrap; font-size: 14px; line-height: 1.55; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 10px 12px; }
+.news-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.news-list li { font-size: 14px; border-left: 3px solid var(--mark); padding-left: 10px; }
+.news-list li b { display: block; font-weight: 600; }
+.news-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; }
+@media (max-width: 720px) { .drills { grid-template-columns: 1fr; } .news-form { grid-template-columns: 1fr; } }
+
+/* Syllabus */
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.toolbar .field { flex: 1 1 240px; width: auto; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; padding: 8px 12px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.trackbar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.trackbar a { flex: none; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font-size: 13px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+.trackbar a span { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.track { overflow: hidden; scroll-margin-top: 16px; }
+.track-head { padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
+.track-head .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.track-head h2 { font-size: 22px; display: flex; gap: 10px; align-items: center; }
+.track-head h2::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--tc); }
+.track-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
+.bar { height: 7px; border-radius: 99px; background: var(--surface-2); overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; }
+.bar .d { background: var(--tc, var(--ok)); }
+.bar .l { background: color-mix(in srgb, var(--tc, var(--ok)) 35%, transparent); }
+.module { border-top: 1px solid var(--line); }
+.track-head + .module { border-top: 0; }
+.module-head { padding: 14px 16px 4px; display: flex; flex-direction: column; gap: 2px; }
+.module-head h3 { font-size: 15.5px; }
+.module-head .res { font-size: 13px; color: var(--muted); }
+
+/* Sectors */
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.scard { all: unset; box-sizing: border-box; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.scard:hover { border-color: var(--faint); }
+.scard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scard h3 { font-size: 16.5px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.scard p { margin: 0; font-size: 13.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.scard .foot { display: flex; justify-content: space-between; font-size: 12px; color: var(--faint); }
+.scard.done { background: var(--ok-soft); border-color: transparent; }
+.tablewrap { overflow-x: auto; }
+table.dash { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+table.dash th { text-align: left; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+table.dash td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.dash tr:last-child td { border-bottom: 0; }
+table.dash .field { padding: 6px 9px; }
+table.dash td.src { font-size: 13px; color: var(--muted); }
+.anchors { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 14px 16px; }
+.anchor { display: flex; flex-direction: column; }
+.anchor b { font-family: var(--font-mono); font-size: 15px; }
+.anchor span { font-size: 13px; color: var(--muted); }
+
+/* Progress */
+.pgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 760px) { .pgrid { grid-template-columns: 1fr; } }
+.panel { padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel h2 { font-size: 18px; }
+.tline { display: grid; grid-template-columns: 150px minmax(0, 1fr) 64px; gap: 12px; align-items: center; font-size: 14px; }
+.tline .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+@media (max-width: 460px) { .tline { grid-template-columns: 110px minmax(0, 1fr) 54px; } }
+.skill { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.skill:first-of-type { border-top: 0; }
+.skill .nm { font-weight: 600; font-size: 14px; }
+.skill .why { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); }
+.dots { display: inline-flex; gap: 4px; }
+.dots button { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; font-weight: 700; color: var(--faint); padding: 0; font-variant-numeric: tabular-nums; }
+.dots button.f { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.dots button.tg { box-shadow: inset 0 -3px 0 var(--mark); }
+.skillgroup h3 { font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 10px 0 2px; }
+.heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 13px); gap: 3px; overflow-x: auto; }
+.heat i { width: 13px; height: 13px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); }
+.heat i.h1 { background: color-mix(in srgb, var(--ok) 30%, var(--surface)); border-color: transparent; }
+.heat i.h2 { background: color-mix(in srgb, var(--ok) 60%, var(--surface)); border-color: transparent; }
+.heat i.h3 { background: var(--ok); border-color: transparent; }
+.heat i.today { outline: 2px solid var(--accent); outline-offset: 1px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kpi { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+.kpi b { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 12.5px; color: var(--muted); }
+.focus-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.focus-list li { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 8px 10px; background: var(--warn-soft); border-radius: 8px; }
+.focus-list li span { color: var(--warn); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Plan */
+.settings { padding: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) ; gap: 12px; align-items: end; }
+.settings label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.settings .sum { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+.settings .sum b { color: var(--ink); }
+@media (max-width: 620px) { .settings { grid-template-columns: 1fr; } }
+.week { overflow: hidden; }
+.week-head { padding: 14px 16px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; border-bottom: 1px solid var(--line); }
+.week-head h3 { font-size: 17px; }
+.week-head span { font-size: 13px; color: var(--muted); }
+.day { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); align-items: start; }
+.week-head + .day { border-top: 0; }
+.day .dl { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; padding-top: 3px; }
+.day .dl small { display: block; font-weight: 500; color: var(--muted); }
+.day.is-today { background: var(--accent-soft); }
+.day.is-rest .dl, .day.is-rest .items { color: var(--muted); }
+.day .items { display: flex; flex-wrap: wrap; gap: 6px; }
+.pchip { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 4px 9px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--line); max-width: 100%; }
+.pchip:focus-visible { outline: 2px solid var(--accent); }
+.pchip.done { opacity: .55; text-decoration: line-through; }
+.pchip em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Drawer & modal */
+.scrim { position: fixed; inset: 0; background: rgba(8, 12, 20, .45); z-index: 40; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: var(--surface); z-index: 41; display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0, 0, 0, .18); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.dr-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.dr-body { overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 18px; }
+.dr-body h2 { font-size: 26px; font-weight: 800; line-height: 1.12; }
+.dr-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.dr-sec h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.dr-sec ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+.dr-sec p { margin: 0; }
+.say { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; font-weight: 600; font-size: 15.5px; }
+.say small { display: block; font-weight: 700; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.dw { border: 1px dashed var(--ok); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.dw small { display: block; font-weight: 700; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ok); margin-bottom: 2px; }
+.modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px; background: rgba(8, 12, 20, .55); }
+.mbox { background: var(--surface); border-radius: 16px; width: min(520px, 100%); padding: 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow); max-height: 100%; overflow-y: auto; }
+.mtop { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.mq { font-size: 21px; font-weight: 600; line-height: 1.35; min-height: 3em; }
+.mans { font-family: var(--font-mono); font-size: 24px; font-weight: 700; letter-spacing: .02em; }
+.mfb { font-size: 14.5px; min-height: 1.5em; }
+.mfb.ok { color: var(--ok); }
+.mfb.no { color: var(--bad); }
+.mprog { height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.mprog i { display: block; height: 100%; background: var(--accent); transition: width .2s ease; }
+.mscore { font-family: var(--font-display); font-size: 54px; font-weight: 800; line-height: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="app">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><b>Prep <i>Desk</i></b><span>Placements · YLC 2027</span></div>
+    <div id="side-nav"></div>
+    <div class="side-foot" id="side-foot"></div>
+  </nav>
+  <main class="main" id="main"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dr-title"></aside>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Math sprint"></div>
+
+<script>
+/* ============ CONTENT ============ */
+const TRACKS = [
+  { id: "base", name: "Foundation", blurb: "Counts for every role: how you speak, and the material only you have." },
+  { id: "think", name: "Thinking toolkit", blurb: "Mental models that make you sound like you've thought about it before. Fast instinct, slow checking." },
+  { id: "strat", name: "Strategy & consulting", blurb: "Case method, case types, quant, frameworks and the consulting job itself. Your lead track." },
+  { id: "mkt", name: "Marketing", blurb: "Brand, consumer, India's distribution realities, digital growth and marketing cases." },
+  { id: "fo", name: "Founder's office", blurb: "Startup money, metrics, operating cadence and the judgement founders hire for." },
+  { id: "fin", name: "Finance & economy", blurb: "Statements, valuation and India's macro picture: enough to hold your own in any case." },
+  { id: "sec", name: "Sectors", blurb: "Sixteen primers: how each industry makes money, what it measures, who leads, and what's live now." }
+];
+const MODULES = {
+  "base/speak": ["Speaking and presence", "The Pyramid Principle, Barbara Minto (chapters 1–3)"],
+  "base/mine": ["Your own material", "Your resume, portfolio and competition decks"],
+  "think/models": ["Mental models", "Thinking, Fast and Slow (Kahneman); Poor Charlie's Almanack (Munger)"],
+  "think/judge": ["Judgement and bias", "Thinking, Fast and Slow, parts 2–3; Superforecasting (Tetlock)"],
+  "strat/method": ["Case method", "Case in Point (Cosentino); IIM A, B, C and L casebooks"],
+  "strat/types": ["Case types", "IIM casebooks: solve three cases of each type"],
+  "strat/quant": ["Numbers", "The math sprint on Today; casebook guesstimate sections"],
+  "strat/fw": ["Frameworks as tools", "Good Strategy Bad Strategy (Rumelt); Competitive Strategy (Porter) summaries"],
+  "strat/firm": ["The consulting job", "Each firm's website and two of its recent India reports"],
+  "mkt/core": ["Marketing core", "Marketing Management (Kotler & Keller); Positioning (Ries & Trout)"],
+  "mkt/india": ["Indian market realities", "HUL, Marico and Dabur annual reports; afaqs and exchange4media"],
+  "mkt/digital": ["Digital and growth", "Meta and Google Ads help centres; Lenny's Newsletter on retention"],
+  "mkt/comms": ["Brand communication", "Effies India and Cannes Lions case films; afaqs ad reviews"],
+  "mkt/cases": ["Marketing cases", "Marketing sections of IIM casebooks; past HUL L.I.M.E. and ITC Interrobang cases"],
+  "fo/econ": ["Startup economics", "Your PastForward P&L; startup filings summarised on Entrackr and Inc42"],
+  "fo/ops": ["Operating the company", "High Output Management (Grove); The Mom Test (Fitzpatrick)"],
+  "fo/eco": ["India startup context", "Inc42, Entrackr, The Ken"],
+  "fin/corp": ["Corporate finance", "Damodaran Online (free); listed companies' annual reports"],
+  "fin/macro": ["India's economy", "RBI monetary policy statements; Economic Survey; Union Budget speech"],
+  "sec/primers": ["Sector primers", "Top two players' annual reports and investor presentations; IBEF sector pages"]
+};
+// [id, track, module, week, minutes, title, keyPoints[], sayItOutLoud, doneWhen]
+const C = [
+  ["b1","base","base/speak",1,20,"Answer first (Pyramid Principle)",["Lead with the answer, then two or three reasons, then evidence.","Group the reasons so they don't overlap (MECE).","Signpost out loud: 'Three reasons. First…'","If interrupted, restate the answer in one line and carry on."],"Why should we hire you? Answer in 45 seconds, conclusion first.","In a recorded two-minute reply, your first sentence is the answer."],
+  ["b2","base","base/speak",1,30,"Tell me about yourself",["Ninety seconds: who you are, three proof points, why this role now.","Choose proof points that fit the role in front of you.","End on the role, not on your school years.","Keep three versions: strategy, marketing, founder's office."],"Walk me through your resume.","Three timed versions, each under 90 seconds, recorded once."],
+  ["b3","base","base/speak",1,40,"Story bank",["Six to eight stories in situation, task, action, result, plus what you learned.","Cover leadership, teamwork, conflict, failure, persuasion, ambiguity, and impact with numbers.","Each story should answer three or four different questions.","Numbers in the result; 'I', not 'we', in the action."],"Tell me about a time you failed.","A one-line index of eight stories you can map to any behavioural question."],
+  ["b4","base","base/speak",2,25,"Why this role, why this company",["Why the role: what the work is, why you suit it, what you'll learn.","Why the company: one specific thing a website skim wouldn't give you.","Why not the other paths: honest, never dismissive."],"Why consulting and not marketing?","A 60-second answer for each of the three roles that doesn't run down the other two."],
+  ["b5","base","base/speak",3,25,"Group discussion",["Open only if you can frame the topic; otherwise enter early with a structure.","Add new points, build on others by name, summarise at the end.","Quality over airtime; never interrupt just to repeat.","Common topics: AI and jobs, quick commerce vs kiranas, a four-day week, India's growth."],"Open a GD on 'Quick commerce is bad for India's kiranas.'","You can give a 30-second structured opening on any topic."],
+  ["b6","base","base/speak",3,20,"Pushback and 'I don't know'",["Ask for 30 seconds to think; it reads as composure.","If you don't know a fact, say so and estimate from first principles.","When challenged, check whether the new point changes the answer. Hold if it doesn't, change if it does, and say why."],"The interviewer says: 'I think your answer is wrong.' What do you say?","In a mock, you handled one challenge without folding or getting defensive."],
+  ["b7","base","base/speak",6,15,"Questions to ask them",["Ask about the work, not the perks.","Good: 'What separates analysts who get staffed on strategy work early?'","Tie one question to something they said in the interview."],"Do you have any questions for us?","Three written questions for each target company."],
+  ["b8","base","base/mine",1,30,"One set of numbers",["Blue Tokai: Top 3 finalist. Your resume says First Runner Up; fix it.","PastForward revenue: pick one figure (₹1.5L or ₹1.7L+) and use it everywhere.","Innoventure: runner-up in the final at IIM Bangalore.","Armageddon: 4th place. Say 'finalist' only if you can back it up."],"How much revenue did PastForward make, and over what period?","Your resume, portfolio and LinkedIn all show the same figures."],
+  ["b9","base","base/mine",1,45,"Strategy-consulting resume",["Lead with Aqqrue, Innoventure, Armageddon and Consulting Consortium.","Every bullet: action verb, what you did, a number.","One page, with analytical bullets above creative ones."],"Which line on your resume are you proudest of, and why?","The PDF exists and a senior has reviewed it."],
+  ["b10","base","base/mine",3,30,"Marketing and founder's office resumes",["Marketing: lead with the Aqqrue brand build, Bla Bli Blu, Blue Tokai and GRAD 3.0.","Founder's office: lead with the PastForward P&L, the Aqqrue founding team and your builds.","Same facts, different order."],"What's the most commercial decision you've made yourself?","Two more PDFs, with the same numbers as the strategy version."],
+  ["b11","base","base/mine",1,20,"The Aqqrue spec-film story",["Problem: a final-round task. Action: you shot a cinematic spec film. Result: a founding-team offer outside placements.","Ninety seconds. Stop at the result, then one line on what it says about you."],"Tell me about something unconventional you did to get a result.","Told in under 90 seconds, twice in a row."],
+  ["b12","base","base/mine",2,25,"PastForward as an owner",["Revenue, COGS, CAC and ROAS, contribution margin per SKU.","The ₹931 ad test: 206,780 impressions, 1,821 clicks, zero add-to-carts. Where the funnel broke.","What you'd do differently with ₹1 lakh."],"Walk me through your venture's unit economics.","You can draw the P&L from memory."],
+  ["b13","base","base/mine",3,40,"Case-competition deep-dives",["Innoventure (Akshayakalpa, runner-up), Armageddon (Ironbridge turnaround, 4th), Consulting Consortium (Project Drishti, Top 20).","For each: the question, your structure, the recommendation, what you'd change.","Know the numbers in your own decks."],"Walk me through a case competition you're proud of.","Five minutes on each, without slides."],
+  ["b14","base","base/mine",2,20,"Weakness and failure answers",["A real weakness, what it cost, what you're doing about it, and evidence it's improving.","Avoid fake weaknesses such as 'I work too hard'."],"What's your biggest weakness?","One answer you'd be comfortable hearing played back."],
+  ["b15","base","base/mine",6,60,"Full mock interviews",["Three full mocks, one for each role, ideally with a senior or an alum.","Record them and watch each one back once.","Fix one thing per mock."],"Run a full 30-minute interview: fit, then a case.","Three mocks done and reviewed."],
+  ["b16","base","base/mine",6,40,"Company research pack",["For each company on your list: the business, recent news, the role, and people you've met.","One page each, read the night before."],"What do you know about us that isn't on our website?","One page per company that's coming to campus."],
+
+  ["t1","think","think/models",1,20,"Fast and slow thinking",["System 1 is fast and intuitive; System 2 is slow and deliberate (Kahneman).","Use System 1 for a first hypothesis, then System 2 to test it.","In interviews: instinct to open, structure to check, math to confirm.","Slow down when the stakes are high, numbers are involved, or the answer feels too easy."],"A bat and a ball cost ₹110. The bat costs ₹100 more than the ball. What does the ball cost, and why do people get it wrong?","You can explain when you'd trust your instinct in a case and when you wouldn't."],
+  ["t2","think","think/models",1,20,"First principles",["Break a problem into facts you know are true, then rebuild from them.","Ask: what must be true for this to work?","Useful when no framework fits or the case is unusual."],"From first principles, why are flights cheaper when booked early?","You rebuilt one industry's economics without a framework."],
+  ["t3","think","think/models",1,20,"Sanity checks",["Compare your answer with a known anchor: population, GDP, a company's revenue.","Check the order of magnitude before the decimals.","Say the check out loud in interviews."],"You estimated India sells 50 crore cars a year. What went wrong?","Every guesstimate this week ends with a spoken sanity check."],
+  ["t4","think","think/models",2,20,"Second-order thinking",["Ask 'and then what?' at least twice.","First order: lower prices raise volume. Second order: rivals match, and margins fall across the industry.","Interviewers reward the risk nobody else named."],"A city makes metro rides free. What happens in year two?","Your case closes include one second-order risk."],
+  ["t5","think","think/models",2,20,"Inversion and the pre-mortem",["Inversion: ask how to guarantee failure, then avoid those things (Munger).","Pre-mortem: imagine the project failed a year from now and list why.","Turns vague risk into a concrete list."],"Our new snack brand failed within 12 months. Why?","You ran a pre-mortem on one of your own projects."],
+  ["t6","think","think/judge",3,20,"Base rates and the outside view",["Before judging a case, ask how similar cases usually turn out.","Most new products fail, most acquisitions underdeliver, and most plans run late.","Adjust from the base rate using specifics, not optimism."],"A founder says they'll reach ₹100 crore revenue in three years. How would you judge that?","You can name three base rates relevant to business decisions."],
+  ["t7","think","think/models",3,15,"80/20 and prioritisation",["A few causes usually drive most of the effect.","In a case, find the biggest bucket first and go deep there.","Say what you're setting aside and why."],"Revenue fell across 40 SKUs. Where do you start?","In a mock, you deliberately dropped a branch and said why."],
+  ["t8","think","think/models",5,15,"Opportunity cost and trade-offs",["Every choice is made against the next best option.","Compare options on one measure: NPV, payback, or strategic fit.","Name what you give up in the recommendation."],"Should a company buy back shares or open 50 new stores?","Your recommendations state the trade-off."],
+  ["t9","think","think/models",4,15,"Incentives",["Ask who gains and who loses from each option.","Dealers, salespeople, platforms and regulators all have incentives that shape outcomes.","Many 'operations' problems are really incentive problems."],"Why might distributors resist a company's push into quick commerce?","You found an incentive problem in one case this week."],
+  ["t10","think","think/judge",4,20,"Causation and bias in data",["Correlation isn't causation; look for a third factor.","Survivorship bias: you only see the startups that survived.","Selection bias in surveys: in your n=93 GRAD survey, who answered?"],"Stores with more staff sell more. Should we hire more staff?","You can name the flaw in two misleading charts."],
+  ["t11","think","think/judge",5,20,"Decision biases",["Anchoring, confirmation bias, sunk cost, overconfidence, availability.","Counter them: set criteria in advance, seek data that disagrees, ignore sunk costs."],"A company has spent ₹200 crore on a failing plant. Should it spend ₹50 crore more?","You can give a business example of each bias."],
+  ["t12","think","think/models",5,20,"The so-what chain",["After every number, ask 'so what?' until you reach a decision.","Fact, then implication, then action.","This is what turns analysis into insight."],"Market share fell two points. So what?","Every exhibit you read this week gets a so-what line."],
+
+  ["s1","strat","strat/method",1,20,"Clarify and restate",["Restate the problem in your own words and confirm the objective: profit or share, and by when.","Ask two or three questions that change your structure: geography, business model, constraints.","Don't ask questions you'd only need later."],"The client says: 'Our profits are down.' What do you ask first?","Your clarifying questions take under 90 seconds."],
+  ["s2","strat","strat/method",1,30,"Issue trees and MECE",["Mutually exclusive, collectively exhaustive: no overlaps, no gaps.","Split by math first (revenue and cost), then by logic (internal and external; customer, company, competition).","Three or four buckets at the top, two or three levels deep.","Make it specific to the client; generic trees score low."],"Build a tree for: should Blue Tokai open 100 stores in Tier-2 cities?","You can draw a client-specific tree in 60 seconds, cold."],
+  ["s3","strat","strat/method",1,20,"Hypothesis-led solving",["State your best guess early: 'I suspect the drop is in rural volume.'","Use the tree to test it, and drop it if the data disagrees.","It saves time and shows judgement."],"Give a hypothesis for why a bank's credit-card arm is losing money.","In every case this week, you stated a hypothesis in the first two minutes."],
+  ["s4","strat","strat/method",2,20,"Driving the case",["In candidate-led cases (Deloitte, Strategy&), you choose what to analyse next.","Ask for specific data: 'Do we have price and volume by region?'","Summarise every five to seven minutes: what we know, what's next."],"You've found that volume fell in the north. What next?","A mock partner said you led without prompting."],
+  ["s5","strat","strat/method",2,20,"Reading exhibits",["Read the title, axes and units, then look for the outlier.","Say the one insight in 30 seconds, then the implication.","Notice what the chart doesn't show."],"Pick any chart in today's business paper. What's the one insight?","You read ten charts this week in under 30 seconds each."],
+  ["s6","strat","strat/method",2,20,"Synthesis and the close",["Answer, three reasons, one risk, next steps.","Recommend even with incomplete data, and state the conditions.","Forty-five seconds, no new analysis."],"Close a case on whether a dairy should launch flavoured milk.","Every mock ends with a timed close."],
+  ["s7","strat","strat/types",1,30,"Profitability",["Profit = price × volume − (fixed + variable costs).","Split revenue by product, customer, region and channel; split costs into fixed and variable, and by value-chain step.","Find out whether the problem is industry-wide or specific to the company."],"A QSR chain's revenue rose, but profit fell 20%. Diagnose.","Solved three casebook profitability cases."],
+  ["s8","strat","strat/types",2,30,"Market entry",["Market attractiveness (size, growth, margins), competition, company fit, financial viability.","Entry mode: build, buy, partner, or franchise.","India specifics: regulation, FDI rules, access to distribution."],"Should a European premium coffee chain enter India?","Solved three market-entry cases."],
+  ["s9","strat","strat/types",2,30,"Growth strategy",["Ansoff: existing or new products × existing or new markets.","Organic vs inorganic; core vs adjacent.","Prioritise by size of the prize, ability to win and time to impact."],"A regional dairy wants to double revenue in five years. How?","Solved two growth cases, each ending in a ranked list of options."],
+  ["s10","strat","strat/types",3,30,"Pricing",["Three anchors: cost-plus, competitor-based, value-based.","Estimate elasticity: how much volume do you lose at +10%?","India: price points (₹10, ₹20), pack sizes, discounting norms."],"How should a new OTT service price itself in India?","You can work out the volume change that breaks even on a price cut."],
+  ["s11","strat","strat/types",3,35,"M&A and commercial due diligence",["Market attractiveness, the target's position, financial upside, key risks.","Synergies: revenue and cost. Be sceptical of revenue synergies.","Think like an investor: thesis, downside, exit."],"A PE fund wants to buy a chain of diagnostic labs. Should it?","Solved two due diligence cases, each ending in invest or don't invest."],
+  ["s12","strat","strat/types",3,30,"Cost reduction and operations",["Map costs along the value chain and find the biggest buckets.","Fixed vs variable; benchmark against peers.","Levers: procurement, process, footprint, mix, automation."],"An FMCG firm's reverse-logistics cost rose 30%. Why?","Solved two cost cases (Oblivion counts as one)."],
+  ["s13","strat","strat/types",4,30,"Product launch (strategy view)",["Is there a need? Can we win? Will it make money?","Target segment, positioning, channel, pricing, launch plan.","Check cannibalisation of existing products."],"Should a two-wheeler maker launch an electric scooter?","Solved two launch cases."],
+  ["s14","strat","strat/types",4,30,"Turnaround and transformation",["Stabilise cash first, then fix operations, then grow.","Digital transformation starts from the business problem, not the technology.","Sequencing and change management matter more than the plan."],"An industrial group's margins have fallen for three years. Design a turnaround.","You can explain your Armageddon recommendation in this structure."],
+  ["s15","strat","strat/types",4,30,"AI implementation cases",["Strategic fit: which business problem does AI solve?","Rank use cases by value and feasibility; pilot two or three.","Feasibility: data, technology (build, buy or partner), talent.","Business case: costs vs benefits and payback. Risks: hallucination, bias, data leakage, model drift.","Say when ordinary rules-based software is enough."],"Should a large private bank use GenAI in customer service?","Solved two AI cases, each with a payback number."],
+  ["s16","strat","strat/types",5,20,"Unusual cases",["When no framework fits, structure by stakeholders, objectives and options.","Social-sector cases: impact, cost, feasibility, fairness.","Staying calm and structured is exactly what's being tested."],"Should a famous temple charge an entry fee?","Solved three abstract cases."],
+  ["s17","strat","strat/quant",1,20,"Mental math tricks",["Percentages: take 10%, then adjust (17% = 10% + 5% + 2%).","Divide by rounding: 4,860 ÷ 6 ≈ 810.","Work in powers of ten and Indian units: 1 lakh = 10⁵, 1 crore = 10⁷.","Write the zeros down to keep track of them."],"What is 18% of ₹3.4 crore, in lakhs?","A math sprint score of 9/10 in under four minutes."],
+  ["s18","strat","strat/quant",1,25,"Case formulas",["Breakeven units = fixed cost ÷ (price − variable cost).","Margin = profit ÷ price; markup = profit ÷ cost.","CAGR = (end ÷ start)^(1/years) − 1. Rule of 72: years to double ≈ 72 ÷ growth rate.","Payback = investment ÷ annual cash flow."],"A ₹50 lakh store makes ₹1.25 lakh profit a month. What's the payback?","You can derive each formula, not just recite it."],
+  ["s19","strat","strat/quant",1,30,"Guesstimate method",["Clarify scope: units, geography, time period.","Choose top-down (population, then segments) or bottom-up (supply side: stores × sales per store).","Segment where behaviour differs: urban and rural, income bands.","Round hard, then sanity-check."],"How many cups of chai are sold in Mumbai each day?","One guesstimate a day for two weeks."],
+  ["s20","strat","strat/quant",1,20,"India anchors",["Rough anchors for estimating. Check them before quoting them as facts.","Population ≈ 145 crore; households ≈ 30 crore; urban share ≈ 35–37%.","Smartphone users ≈ 65–75 crore; kirana stores ≈ 1.2–1.3 crore.","Mumbai metro region ≈ 2.5 crore people; Delhi NCR ≈ 3–3.5 crore."],"Estimate the number of two-wheelers sold in India each year.","You can say the anchors without notes."],
+  ["s21","strat","strat/quant",2,30,"Online tests",["Numerical: charts, ratios and percentages under time pressure.","Verbal: reading comprehension and critical reasoning.","Logical: patterns and sequences.","Situational judgement: pick the most and least effective actions."],"In 20 minutes, how many numerical questions can you answer accurately?","Two full timed practice sets done."],
+  ["s22","strat","strat/quant",3,25,"Deal math",["Enterprise value = equity value + net debt.","EV/EBITDA multiple × EBITDA ≈ enterprise value.","A 2x money multiple in five years ≈ 15% IRR; 3x ≈ 25%.","Use payback and IRR for capex decisions."],"You buy at 10x an EBITDA of ₹50 crore. EBITDA grows to ₹80 crore and you exit at 10x. What's the money multiple before debt?","You can work out a rough IRR out loud."],
+  ["s23","strat","strat/fw",2,25,"Porter's Five Forces",["Rivalry, threat of entry, substitutes, buyer power, supplier power.","Explains why an industry's profits are high or low.","Fits industry-attractiveness questions; fits badly when one company's profit has dropped."],"Why do Indian airlines make thin profits?","Applied it to two industries, and named one where it misleads."],
+  ["s24","strat","strat/fw",2,20,"3Cs and the value chain",["3Cs: customer, company, competition (Ohmae).","Value chain: inbound logistics, operations, outbound logistics, marketing and sales, service, plus support activities.","The value chain shows where cost or margin sits."],"Where in the value chain does a D2C brand make or lose money?","Used both in a case this week."],
+  ["s25","strat","strat/fw",4,20,"Ansoff and the BCG matrix",["Ansoff: penetration, market development, product development, diversification (the riskiest).","BCG: market growth × relative share gives stars, cash cows, question marks and dogs.","BCG is about how cash flows across a portfolio."],"Place ITC's businesses on a BCG matrix.","You can explain the BCG matrix's limits."],
+  ["s26","strat","strat/fw",3,25,"Competitive advantage and moats",["Porter's generic strategies: cost leadership, differentiation, focus.","Moats: brand, network effects, switching costs, scale, regulation.","Test: could a well-funded rival copy this within two years?"],"What is Asian Paints' moat, and is it under threat?","Named the moats of five Indian companies."],
+  ["s27","strat","strat/fw",4,20,"PESTEL and scenario thinking",["Political, economic, social, technological, environmental, legal.","Use it to list external drivers, then build two or three scenarios.","Don't walk through all six letters in a case; pick the ones that matter."],"Which external forces matter most for India's electric two-wheeler market?","Built a two-axis scenario for one industry."],
+  ["s28","strat","strat/fw",5,20,"Platforms and network effects",["Two-sided markets: each side's value grows with the other side's size.","The chicken-and-egg problem: subsidise the harder side.","Key ideas: take rate, liquidity, multi-homing."],"Why did food delivery in India settle into two big players?","Explained network effects with an Indian example."],
+  ["s29","strat","strat/fw",6,15,"7S and change management",["McKinsey 7S: strategy, structure, systems, shared values, style, staff, skills.","Change fails on people more often than on plans."],"Why do mergers often fail on culture?","You can use the 7S model in a post-merger question."],
+  ["s30","strat","strat/firm",4,20,"How consulting works",["The pyramid: analyst, consultant, manager, partner.","An engagement: proposal, diagnostic, recommendations, implementation.","Revenue = billable people × rate × utilisation.","Big 4 strategy arms: Monitor Deloitte, Strategy&, EY-Parthenon, KPMG's strategy group."],"Why do clients hire consultants when their own people know the industry better?","You can answer that question in 60 seconds."],
+  ["s31","strat","strat/firm",5,30,"Group and written cases",["Read the packet fast: skim the exhibits first.","Propose a structure early, and build on others by name.","Present in 15 minutes: answer first, about three slides' worth."],"You have 30 minutes and a 20-page packet. What do you do in the first five?","Did one group case with batchmates."],
+
+  ["m1","mkt","mkt/core",1,25,"Segmentation, targeting, positioning",["Segment by needs and behaviour, not just demographics.","Choose targets on size, growth, fit and competition.","Position on one clear reason to choose you.","HUL interviewers have credited need-based clusters over demographic ones."],"Create consumer clusters for instant coffee in India.","Segmented three categories by need."],
+  ["m2","mkt","mkt/core",1,20,"Positioning statement, points of parity and difference",["For [target] who [need], [brand] is the [frame of reference] that [benefit] because [reason to believe].","Points of parity are what you must match; points of difference are why you win."],"Write a positioning statement for a premium atta brand.","Wrote statements for five real brands."],
+  ["m3","mkt","mkt/core",2,20,"4Ps and 7Ps",["Product, price, place, promotion. Services add people, process and physical evidence.","Use the mix to check a plan is complete, not to structure a diagnosis."],"Use the marketing mix to launch a men's sunscreen.","Applied it to one launch."],
+  ["m4","mkt","mkt/core",5,20,"Product life cycle",["Introduction, growth, maturity, decline.","Strategy changes by stage: build awareness, win share, defend and extend, harvest.","Extend the cycle with new uses, users or formats."],"Where is instant noodles in India on the life cycle, and what comes next?","Placed five categories on the curve."],
+  ["m5","mkt","mkt/core",2,25,"Brand equity",["Keller's pyramid: salience, then performance and imagery, then judgements and feelings, then resonance.","Aaker: awareness, perceived quality, associations, loyalty.","Measured by brand health tracking: awareness, consideration, preference."],"Why is Amul's brand so strong?","Explained one brand on Keller's pyramid."],
+  ["m6","mkt","mkt/core",5,20,"Brand architecture",["Branded house (one master brand) vs house of brands (P&G, HUL).","Endorsed brands and sub-brands sit between the two.","The choice depends on how different the segments are."],"Should Tata use the Tata name on a new quick-service food brand?","Classified the portfolios of HUL, Tata and ITC."],
+  ["m7","mkt","mkt/core",2,20,"Consumer decision journey",["The funnel: awareness, consideration, preference, purchase, loyalty.","Find where people drop off and fix the leakiest stage first.","Digital journeys loop rather than run straight down a funnel."],"Our brand has high awareness but low trial. What's wrong?","Diagnosed one brand's funnel."],
+  ["m8","mkt","mkt/core",3,25,"Consumer behaviour and jobs to be done",["People hire products to get a job done (Christensen).","Jobs can be functional, emotional or social.","The job tells you who you really compete with."],"What job does a ₹10 chocolate do for a teenager, and who does it compete with?","Wrote the job for five products."],
+  ["m9","mkt","mkt/core",4,25,"Market research",["Qualitative (interviews, focus groups) finds why; quantitative (surveys) sizes how many.","Know U&A studies, conjoint analysis for trade-offs, NPS and brand health trackers.","Watch for bias: leading questions and unrepresentative samples."],"How would you find out why a shampoo is losing share?","Designed a ten-question survey with no leading questions."],
+  ["m10","mkt","mkt/india",3,25,"Price-pack architecture and sachets",["Price points (₹1, ₹5, ₹10, ₹20) matter more than price per gram.","Low unit packs widen reach; bigger packs raise value per user.","Cutting grammage at a fixed price point is a common lever when costs rise."],"Design the pack ladder for a new face wash.","Mapped two brands' pack ladders in a real store."],
+  ["m11","mkt","mkt/india",3,30,"Distribution in India",["General trade: company → C&FA → distributor → kirana, with a margin at each step.","Modern trade, e-commerce and quick commerce are growing fast in cities.","Measures: numeric and weighted distribution, outlets reached.","Beat plans and salesman productivity."],"How should a brand split effort between kiranas and quick commerce?","Drew the distribution chain with margins."],
+  ["m12","mkt","mkt/india",4,20,"Trade marketing and retail execution",["Visibility, shelf share, planograms, retailer schemes.","Trade spend vs consumer spend.","On quick commerce, listings, search rank and ads are the new shelf."],"How would you win shelf space in a kirana?","Explained trade schemes with an example."],
+  ["m13","mkt","mkt/india",5,20,"Rural marketing",["Different media, distribution and pack sizes.","Haats, vans, wall paintings, local influencers.","The 4As: affordability, availability, acceptability, awareness."],"Grow a toothpaste brand in rural Uttar Pradesh.","Built a rural plan using the 4As."],
+  ["m14","mkt","mkt/digital",2,20,"Performance marketing metrics",["CPM, CTR, CPC, conversion rate, CAC, ROAS.","ROAS = revenue ÷ ad spend. Judge it against contribution margin, not revenue.","Creative is the biggest lever on Meta ads today."],"ROAS is 3x and margin is 40%. Are we making money on ads?","You can explain your PastForward ad numbers in these terms."],
+  ["m15","mkt","mkt/digital",3,25,"AARRR and retention",["Acquisition, activation, retention, referral, revenue.","Cohort retention curves: does the curve flatten out?","Retention drives LTV more than acquisition does."],"Only 12% of first-time buyers come back. What do you do?","Drew a cohort chart from sample data and read it."],
+  ["m16","mkt","mkt/digital",4,20,"Content, social and influencers",["Organic reach, engagement rate, share of voice.","Influencer tiers from nano to mega; cost per engagement.","Measure beyond views: saves, shares, search lift."],"Influencers or TV for a mass launch?","Explained your Aqqrue content numbers with these metrics."],
+  ["m17","mkt","mkt/digital",5,25,"Attribution and marketing mix modelling",["Last-click attribution over-credits search and retargeting.","Marketing mix models use regression on spend against sales over time.","Holdout tests give the truest read of incremental impact."],"How do you prove a TV campaign worked?","Explained the paid-vs-organic test you ran."],
+  ["m18","mkt","mkt/digital",5,25,"The D2C playbook",["Launch on your own site and on marketplaces, scale with performance ads, then go offline.","Watch CAC inflation, RTO and repeat rate.","Many Indian D2C brands go omnichannel to keep growing."],"Why do D2C brands open offline stores?","Compared two D2C brands' channel mix."],
+  ["m19","mkt","mkt/comms",4,25,"Insight to idea",["Insight: a human truth that creates tension.","Idea: a creative way for the brand to resolve it.","Brief: objective, audience, insight, single-minded proposition, mandatories."],"Write a one-line insight for a sunscreen campaign in India.","Wrote a creative brief for one brand."],
+  ["m20","mkt","mkt/comms",4,20,"Media planning",["Reach, frequency, and GRPs (reach × frequency).","TV for reach, digital for targeting, outdoor for local presence.","Effective frequency and creative wear-out."],"You have ₹10 crore for a Diwali campaign. How do you split it?","Built a simple media plan."],
+  ["m21","mkt","mkt/comms",6,30,"Campaign library",["Know five Indian campaigns cold: brand, objective, insight, idea, result.","Include one you would criticise.","Bla Bli Blu's Teen Alfaaz is yours; know it best."],"Tell me about an ad campaign you love.","Five campaigns written up, one line each."],
+  ["m22","mkt","mkt/cases",2,30,"New product launch case",["Market, consumer, product, the 4Ps, launch plan, metrics.","Decide target and positioning before channels.","Close with what success looks like at 3 and 12 months."],"Launch a ready-to-drink cold coffee brand in India.","Solved three launch cases."],
+  ["m23","mkt","mkt/cases",3,30,"Declining sales diagnosis",["Is it the market or the brand? Volume or price? Which region, channel, SKU?","Check distribution before demand.","Split fixes into quick wins and structural changes."],"Sales of a shampoo fell 15% in rural India. Why?","Solved three decline cases."],
+  ["m24","mkt","mkt/cases",5,25,"Repositioning and revival",["Why did the brand lose relevance: product, image, or channel?","Keep the core equity and change how it's expressed."],"Revive a heritage biscuit brand for Gen Z.","Solved two revival cases."],
+
+  ["f1","fo","fo/econ",1,30,"Unit economics and contribution margins",["CM1 = revenue − COGS. CM2 = CM1 − fulfilment and payment costs. CM3 = CM2 − marketing.","Get unit economics right before scaling.","Know your PastForward contribution margins per SKU."],"Walk me through the unit economics of one cloud-kitchen order.","Built CM1 to CM3 for a business you use."],
+  ["f2","fo","fo/econ",2,25,"LTV, CAC and payback",["LTV ≈ AOV × gross margin × orders per year × years retained.","An LTV:CAC above about 3 is a common rule of thumb.","CAC payback in months often matters more than the ratio."],"CAC is ₹800, AOV is ₹1,200 at a 40% margin, and customers order twice a year. Is it working?","You can calculate payback for any business."],
+  ["f3","fo","fo/econ",2,25,"The D2C KPI tree",["Revenue = traffic × conversion × AOV.","Underneath: CAC, ROAS, repeat rate, RTO, returns, contribution margin.","Know which metric moves which."],"Revenue is flat, but traffic is up 20%. What happened?","Drew the tree from memory."],
+  ["f4","fo","fo/econ",3,20,"SaaS and marketplace metrics",["SaaS: ARR, net revenue retention, logo and revenue churn, CAC payback, burn multiple.","Marketplaces: GMV, take rate, liquidity, repeat rate."],"Net revenue retention is 120%. What does that mean for growth?","Explained five metrics with examples."],
+  ["f5","fo","fo/econ",3,25,"Burn, runway and fundraising",["Burn = cash out minus cash in, per month. Runway = cash ÷ burn.","Rounds: pre-seed, seed, Series A (evidence of product-market fit), Series B (scaling).","Start raising with 12–18 months of runway left."],"We have ₹6 crore and burn ₹50 lakh a month. When do we raise?","You can explain dilution in a round."],
+  ["f6","fo","fo/econ",5,20,"Cap table and dilution",["Post-money = pre-money + new money. Investor's stake = new money ÷ post-money.","ESOP pools and founder dilution across rounds."],"You raise ₹10 crore at a ₹40 crore pre-money valuation. What does the investor own?","Built a three-round cap table."],
+  ["f7","fo","fo/ops",4,20,"North-star metric and metric trees",["One metric that captures the value delivered, such as weekly orders.","Break it into inputs that teams can move."],"What's the north-star metric for a cloud-kitchen brand?","Built a metric tree for Juno."],
+  ["f8","fo","fo/ops",2,25,"Diagnosing a metric drop",["Is it real? Check tracking and definitions first.","Internal or external? Sudden or gradual?","Split by platform, geography, cohort and channel.","Form a hypothesis, test it, report back."],"Conversion fell 30% after a UI change.","Ran the drill on five scenarios."],
+  ["f9","fo","fo/ops",3,25,"Experiment design",["Hypothesis, metric, control vs test, sample size, duration.","Run for at least one full weekly cycle.","Beware of peeking early and of novelty effects."],"How would you test a 10% price increase?","Wrote one test plan."],
+  ["f10","fo","fo/ops",5,15,"Prioritisation frameworks",["RICE: reach × impact × confidence ÷ effort.","ICE scoring; the impact-vs-effort 2×2.","Say what you'll stop doing."],"The founder gives you ten projects. Which three do you pick?","Ranked a real backlog with RICE."],
+  ["f11","fo","fo/ops",4,30,"Writing for founders",["Memos: answer first, one page.","Investor updates: highlights, metrics, lowlights, asks.","Board decks: what happened, what's next, decisions needed."],"Write a five-line investor update for a flat month.","Wrote one investor update and one memo."],
+  ["f12","fo","fo/ops",4,20,"Operating cadence",["OKRs: objectives with three or four measurable key results.","Weekly business review: the same five to eight metrics every week.","An owner and a deadline on every action."],"Set next quarter's OKRs for a D2C brand.","Drafted OKRs for Juno or PastForward."],
+  ["f13","fo","fo/ops",4,25,"Supply chain and inventory basics",["Reorder point = daily demand × lead time + safety stock.","Inventory days, fill rate, stockouts, RTO and returns.","Plan for the monsoon and the festive season."],"Your bestseller will stock out in two weeks. What now?","Calculated a reorder point."],
+  ["f14","fo","fo/ops",5,20,"Hiring and team basics",["Define the role's outcomes before writing the job description.","Use structured interviews and a work test.","The first hires shape the culture."],"Hire a city manager for a new city in 30 days.","Wrote a scorecard for one role."],
+  ["f15","fo","fo/ops",5,25,"Stakeholder and project management",["RACI: responsible, accountable, consulted, informed.","Weekly status: done, next, blocked.","Escalate early, and bring options."],"Two teams disagree on a launch date and the founder is travelling.","Used RACI on a real project."],
+  ["f16","fo","fo/ops",5,25,"The 30-60-90 day plan",["30 days: learn the people, numbers and customers.","60 days: own one project and ship it.","90 days: one measurable improvement."],"What would you do in your first 90 days here?","One plan written for a real startup."],
+  ["f17","fo","fo/ops",5,20,"AI and automation in operations",["Map repetitive tasks and automate the highest-volume one first.","Tools: LLM workflows, no-code automations, dashboards.","Your Flask dashboard and lead-gen agent are evidence."],"Where would you use AI first at a 30-person D2C brand?","Demoed one build in two minutes."],
+  ["f18","fo","fo/eco",6,20,"India's startup ecosystem",["Funding cycles, and the push for profitability since the 2022 slowdown.","The big categories: fintech, quick commerce, SaaS, D2C, AI.","Recent IPOs: know three and how they've done since listing (look them up)."],"Name an Indian startup you admire and its biggest risk.","You can talk for two minutes on the ecosystem with current examples."],
+
+  ["n1","fin","fin/corp",2,30,"Three statements and how they link",["Net income flows from the P&L into retained earnings and the cash-flow statement.","Depreciation is an expense on the P&L, added back in cash flow, and it reduces fixed assets.","Working-capital changes affect cash, not profit."],"Depreciation rises by ₹10 and tax is 25%. Walk me through the three statements.","You can answer the depreciation question cleanly."],
+  ["n2","fin","fin/corp",4,25,"Ratios and DuPont",["ROE = net margin × asset turnover × equity multiplier.","Liquidity: current ratio. Leverage: debt-to-equity, interest cover.","Margins: gross, EBITDA, PAT."],"Two companies both earn 20% ROE. Why might one be riskier?","Ran DuPont on two listed companies."],
+  ["n3","fin","fin/corp",3,20,"Working capital and the cash cycle",["Cash conversion cycle = inventory days + receivable days − payable days.","FMCG companies often run negative working capital."],"Why can a fast-growing, profitable company run out of cash?","Calculated the cash cycle for one company."],
+  ["n4","fin","fin/corp",3,35,"DCF and WACC",["Forecast free cash flow, discount at WACC, add a terminal value.","Terminal value is often most of the total; check the growth assumption.","WACC weights the cost of equity (CAPM) and the after-tax cost of debt."],"What drives a DCF value the most?","You can explain each input and its sensitivity."],
+  ["n5","fin","fin/corp",4,25,"Relative valuation",["Comparable companies (trading multiples) vs precedent transactions (which include a control premium).","EV/EBITDA for capital-heavy businesses, P/E for steady earners, EV/revenue for loss-making growth companies."],"Why is a quick-commerce company valued on revenue, not earnings?","Built a five-company comps table."],
+  ["n6","fin","fin/corp",5,120,"Build one full DCF",["Pick a listed company you know, such as Marico or Jubilant FoodWorks.","Five-year forecast, WACC, terminal value, sensitivity table.","Compare your value with the market price and explain the gap."],"What's your DCF value, and why does it differ from the market's?","The model exists and you can defend it."],
+  ["n7","fin","fin/corp",5,20,"LBO basics",["Buy mostly with debt. Returns come from EBITDA growth, paying down debt, and a higher exit multiple.","Private equity likes stable cash flows."],"What makes a good LBO target?","You can explain the three return drivers."],
+  ["n8","fin","fin/macro",1,25,"Reading India's macro",["Real GDP growth, nominal GDP, CPI inflation, repo rate, fiscal deficit, current account.","Fill in the India dashboard on the Sectors page with today's values and dates.","Know what moved last quarter and why."],"Where is India's economy right now? Answer in 60 seconds.","The dashboard is filled in and you can explain each number."],
+  ["n9","fin","fin/macro",5,20,"Monetary and fiscal policy",["The RBI's Monetary Policy Committee sets the repo rate to keep CPI inflation at 4%, within a 2–6% band.","Rate cuts lower borrowing costs, but transmission takes time.","Fiscal policy: government spending, taxes, the deficit and borrowing."],"What does a repo rate cut do for an auto company?","Explained rate transmission to a friend."],
+  ["n10","fin","fin/macro",5,20,"Budget and GST",["The Budget: capex push, tax changes, the fiscal deficit path.","GST: rate slabs and how changes move category prices.","Read the latest Budget highlights."],"Which sector gained most from the last Union Budget?","A one-page note on the last Budget."],
+  ["n11","fin","fin/macro",6,25,"India's growth story",["Demographics, urbanisation, rising consumption.","Digital public infrastructure: Aadhaar, UPI, ONDC.","The manufacturing push: PLI schemes, China+1, electronics exports.","Risks: jobs, private capex, global trade."],"Give the bull and bear case for India over the next five years.","A two-minute bull case and bear case."],
+  ["n12","fin","fin/macro",6,20,"Global context",["US tariffs and trade deals, oil prices, the dollar, China's slowdown.","How each one hits Indian sectors."],"How do higher oil prices affect India?","Linked three global events to Indian sectors."]
+];
+// Sector primers
+const SEC = [
+  { id:"sec-fmcg", wk:1, t:"FMCG", model:"Sell high volumes at low prices. Profit comes from brand premium, manufacturing scale, and reach into millions of small shops.", metrics:["Underlying volume growth vs price growth","Gross and EBITDA margin","Advertising and promotion as % of sales","Direct reach (outlets served directly)","Market share (Nielsen or Kantar)"], players:["Hindustan Unilever","ITC","Nestlé India","Britannia","Dabur","Marico","Godrej Consumer","Tata Consumer"], chain:"Factory → C&FA → distributor → wholesaler or retailer (kirana, modern trade) → consumer. E-commerce and quick commerce increasingly buy direct.", live:["How much urban FMCG volume now goes through quick commerce, and what does that do to margins and distributors?","Is rural demand growing faster or slower than urban this year?","What did the 2025 GST rate changes do to FMCG prices and volumes?","Which D2C challengers are taking share from the majors?"], q:"Pick an FMCG company. How does it make money, and what's its biggest threat?" },
+  { id:"sec-retail", wk:1, t:"Retail and quick commerce", model:"Retailers earn the gap between buying and selling prices on fast-turning stock. Quick commerce delivers in 10–15 minutes from dark stores, so profit depends on orders per store per day and order value.", metrics:["Same-store sales growth","Revenue per square foot","Inventory turns","Quick commerce: orders per dark store per day, average order value, contribution per order"], players:["Reliance Retail","Avenue Supermarts (DMart)","Trent (Westside, Zudio)","Blinkit (Eternal)","Swiggy Instamart","Zepto","Flipkart Minutes","BigBasket"], chain:"Brand → distributor or direct → warehouse → store or dark store → customer. Quick commerce compresses this to brand → dark store → doorstep.", live:["Are dark stores profitable yet, and at what order volume?","How are kiranas responding to quick commerce?","Why has Zudio grown so fast on low prices?","What are the rules on foreign investment in inventory-led e-commerce?"], q:"Is quick commerce a good business? Argue both sides." },
+  { id:"sec-bank", wk:2, t:"Banking and NBFCs", model:"Banks borrow cheaply through deposits and lend at higher rates. Profit = net interest income + fees − operating costs − credit losses.", metrics:["Net interest margin","CASA ratio (cheap current and savings deposits)","Gross and net NPA","Credit cost","Capital adequacy ratio","ROA and ROE","Credit-deposit ratio"], players:["SBI","HDFC Bank","ICICI Bank","Axis Bank","Kotak Mahindra Bank","Bajaj Finance (NBFC)","Shriram Finance","Muthoot Finance"], chain:"Deposits and borrowings → lending (retail, MSME, corporate) → collections. NBFCs borrow from banks and markets instead of taking deposits.", live:["Is deposit growth keeping up with loan growth?","How are recent rate moves affecting bank margins?","Is stress building in unsecured personal loans or microfinance?","Why do NBFCs grow faster than banks in some segments?"], q:"Why does CASA matter so much to a bank's profitability?" },
+  { id:"sec-fintech", wk:2, t:"Fintech and payments", model:"Most UPI payments earn almost nothing (zero MDR), so payment apps make money by cross-selling loans, insurance, investments and merchant services.", metrics:["Total payment value","Take rate","Loan book and disbursals","Monthly transacting users","Cost per transaction","Credit losses on lending"], players:["PhonePe","Google Pay","Paytm","Razorpay","CRED","Groww","Zerodha","Pine Labs"], chain:"User → app → bank, over NPCI's rails → merchant. Lending runs through partner banks or NBFCs.", live:["How do UPI apps plan to make money, and where does the debate on charging MDR stand?","Is there a market-share cap on UPI apps, and when does it apply?","What do the RBI's digital lending rules require?","How have recent fintech IPOs performed?"], q:"PhonePe processes billions of free UPI payments. How does it make money?" },
+  { id:"sec-ecom", wk:4, t:"E-commerce", model:"Marketplaces earn commissions, ads and logistics fees on sellers' sales (the take rate on GMV). Foreign-owned players in India must run marketplaces rather than hold their own inventory.", metrics:["GMV","Take rate","Contribution margin per order","CAC and repeat rate","Return-to-origin (RTO) and cash-on-delivery share"], players:["Flipkart","Amazon India","Meesho","Myntra","Nykaa","FirstCry"], chain:"Seller → marketplace listing → warehouse or seller fulfilment → courier → customer, with returns flowing back.", live:["How is Meesho's low-cost model different from Flipkart's?","Is ONDC changing anything in practice?","How much e-commerce now comes from Tier-2 and smaller towns?","How are ads becoming a bigger profit source for marketplaces?"], q:"Why does a high cash-on-delivery share hurt an e-commerce business?" },
+  { id:"sec-auto", wk:3, t:"Auto and EV", model:"Carmakers and two-wheeler makers earn on volume and price mix. Profit swings with commodity costs, capacity use and model cycles. EVs shift value toward batteries and software.", metrics:["Volumes by segment (passenger vehicles, two-wheelers, commercial vehicles, tractors)","Average realisation per vehicle","EBITDA per vehicle","Capacity utilisation","Dealer inventory days","EV share of sales"], players:["Maruti Suzuki","Mahindra","Tata Motors","Hyundai India","Hero MotoCorp","Bajaj Auto","TVS Motor","Ola Electric","Ather"], chain:"Raw materials → tier-2 and tier-1 suppliers → OEM plant → dealers → customer, with vehicle finance alongside.", live:["What share of two-wheeler sales is electric now, and who leads?","Why are SUVs taking share from small cars?","Which EV incentives apply under current schemes?","How do rare-earth or chip shortages affect production?"], q:"Why has EV adoption been faster in two-wheelers than in cars in India?" },
+  { id:"sec-telecom", wk:5, t:"Telecom", model:"High fixed costs (spectrum, towers, fibre) are spread over hundreds of millions of users. Profit depends on ARPU and keeping churn low.", metrics:["ARPU (average revenue per user)","Subscriber base and net additions","Churn","Data use per user","Capex as % of revenue","EBITDA margin","Net debt"], players:["Reliance Jio","Bharti Airtel","Vodafone Idea","BSNL","Indus Towers"], chain:"Spectrum and towers → network → retail and digital channels → subscribers, with enterprise and broadband alongside.", live:["When were tariffs last raised, and what happened to ARPU?","Can Vodafone Idea survive as a third player?","How will 5G make money?","Where does satellite broadband fit?"], q:"Why does Indian telecom tend toward three players or fewer?" },
+  { id:"sec-food", wk:3, t:"Food services and QSR", model:"A restaurant makes money when each outlet's daily sales cover food, staff, rent and delivery commissions. Chains win on site selection and supply chain.", metrics:["Same-store sales growth","Average daily sales per store","Average order value","Food cost % (gross margin)","Aggregator commission and delivery share","Store payback period"], players:["Jubilant FoodWorks (Domino's)","Devyani International (KFC, Pizza Hut)","Sapphire Foods","Westlife Foodworld (McDonald's, west and south)","Rebel Foods","Haldiram's","Swiggy and Zomato as channels"], chain:"Suppliers → central kitchen → outlets or cloud kitchens → dine-in, takeaway or aggregator delivery.", live:["How much do aggregators charge restaurants, and are brands pushing back?","Are cloud kitchens profitable on their own?","Why have QSR same-store sales been weak or strong lately?","What did the Juno Food Lab work teach you about unit economics?"], q:"Walk me through the P&L of a pizza outlet." },
+  { id:"sec-health", wk:4, t:"Healthcare and pharma", model:"Hospitals earn per occupied bed. Pharma earns on branded generics in India and generic exports to the US, with R&D and regulatory compliance as major costs.", metrics:["Hospitals: revenue per occupied bed, occupancy, average length of stay","Pharma: India vs US revenue mix, R&D as % of sales, USFDA inspection outcomes","Diagnostics: tests per patient, revenue per test"], players:["Apollo Hospitals","Max Healthcare","Fortis","Narayana Health","Sun Pharma","Dr. Reddy's","Cipla","Lupin","Dr Lal PathLabs"], chain:"Pharma: API → formulation → distributor → chemist → patient. Hospitals: doctors and beds → insurance or cash → patient.", live:["What happens when popular drugs, such as GLP-1 weight-loss drugs, go off patent in India?","How do US tariff or drug-pricing policies affect Indian pharma?","Why are hospital chains adding beds in Tier-2 cities?","How is health insurance changing hospital demand?"], q:"What drives profitability for a hospital chain?" },
+  { id:"sec-it", wk:4, t:"IT services", model:"IT firms sell engineers' time and managed services to global clients. Profit depends on pricing, utilisation and how much work is done offshore.", metrics:["Constant-currency revenue growth","Deal wins (total contract value)","EBIT margin","Utilisation","Attrition","Headcount change"], players:["TCS","Infosys","HCLTech","Wipro","Tech Mahindra","LTIMindtree","Global capability centres (GCCs) of foreign firms"], chain:"Client contract → delivery teams offshore and onsite → billing on time-and-materials or fixed price.", live:["Is GenAI shrinking deal sizes for IT services?","Why are global capability centres growing so fast in India?","How do US visa changes affect onsite costs?","Which verticals, such as banking or retail, are spending again?"], q:"Is AI good or bad for Indian IT services companies?" },
+  { id:"sec-energy", wk:4, t:"Energy and renewables", model:"Power generators earn on capacity and units sold under long-term power purchase agreements. Oil companies earn refining and marketing margins.", metrics:["Installed capacity (GW) and plant load factor","Tariff per unit (₹/kWh)","Cost per MW of new capacity","Gross refining margin","Debt and interest cost"], players:["NTPC","Tata Power","Adani Green","ReNew","JSW Energy","Reliance Industries","ONGC","Indian Oil"], chain:"Generation → transmission → distribution companies (discoms) → consumers. Discom finances are the weak link.", live:["How close is India to its target of 500 GW non-fossil capacity by 2030?","Why is battery storage now the bottleneck?","How healthy are state discoms?","How do oil prices move inflation and the rupee?"], q:"Why is battery storage the next big opportunity in Indian power?" },
+  { id:"sec-ins", wk:5, t:"Insurance", model:"Insurers collect premiums now and pay claims later. Profit comes from underwriting (premiums minus claims and costs) and from investing the money in between.", metrics:["Gross written premium","Life: value of new business margin, persistency","General: combined ratio, claims ratio","Solvency ratio","Insurance penetration (premium as % of GDP)"], players:["LIC","SBI Life","HDFC Life","ICICI Prudential Life","ICICI Lombard","New India Assurance","Star Health","Policybazaar","Acko"], chain:"Product → distribution (agents, banks through bancassurance, brokers, online) → policyholder → claims.", live:["Why is insurance penetration in India still low?","What is the 'Insurance for All by 2047' agenda?","How are bancassurance rules changing?","Why are health insurers facing rising claims?"], q:"Why do most Indians buy insurance through banks and agents rather than online?" },
+  { id:"sec-air", wk:6, t:"Aviation", model:"Airlines run thin margins: revenue per seat-kilometre must beat cost per seat-kilometre, and fuel and leases dominate costs.", metrics:["RASK and CASK (revenue and cost per available seat-kilometre)","Load factor","Yield (fare per passenger-km)","Fuel as % of costs","Fleet size and grounded aircraft"], players:["IndiGo","Air India group","Akasa Air","SpiceJet","Airport operators: GMR, Adani Airports"], chain:"Aircraft makers and lessors → airline → airports → passengers, with fuel and engines as big inputs.", live:["Why is Indian aviation close to a duopoly?","How are engine problems and aircraft delivery delays grounding planes?","What do the new Navi Mumbai and Noida airports change?","How do rupee and oil moves hit airline profits?"], q:"Why do airlines make so little money even when the planes are full?" },
+  { id:"sec-media", wk:6, t:"Media, OTT and gaming", model:"Revenue comes from subscriptions and ads, and profit depends on content cost per viewer. Scale and sports rights decide the winners.", metrics:["Subscribers and ARPU","Monthly active users and watch time","Ad revenue","Content cost amortisation","Churn"], players:["JioStar (JioHotstar)","Netflix","Amazon Prime Video","Zee","Sony","Spotify","JioSaavn","Nazara (gaming)"], chain:"Creators and rights holders → platform → distribution (apps, telecom bundles, TV) → viewers and advertisers.", live:["What did the JioStar merger change in Indian streaming?","How much do IPL rights shape the market?","What did the 2025 online gaming law do to real-money gaming companies?","Is ad-supported or subscription streaming winning in India?"], q:"How should a new OTT platform compete in India?" },
+  { id:"sec-mfg", wk:6, t:"Manufacturing and electronics", model:"Assemblers and component makers earn thin margins on high volumes. Government incentives (PLI) and China+1 sourcing drive investment.", metrics:["Capacity utilisation","Capex and asset turns","Exports as % of revenue","Local value addition","EBITDA margin"], players:["Dixon Technologies","Tata Electronics","Foxconn India","Larsen & Toubro","Bharat Electronics","Kaynes Technology"], chain:"Components (often imported) → assembly → brand owner → domestic sale or export.", live:["How much iPhone production now happens in India?","Which PLI schemes have worked, and which haven't?","Where do India's semiconductor projects stand?","Do US tariffs on China help or hurt Indian manufacturing?"], q:"Can India become a manufacturing hub like China? What's missing?" },
+  { id:"sec-realty", wk:6, t:"Real estate, cement and infrastructure", model:"Cement is regional and freight-heavy, so profit per tonne depends on prices and energy costs. Developers earn on pre-sales and on land bought cheaply.", metrics:["Cement: capacity (MTPA), utilisation, EBITDA per tonne, realisation per tonne","Real estate: pre-sales, collections, months of unsold inventory","Infrastructure: order book and execution"], players:["UltraTech","Ambuja (Adani)","Shree Cement","Dalmia Bharat","DLF","Godrej Properties","Lodha","Larsen & Toubro"], chain:"Limestone and coal → plant → dealers → builders and individual home builders. Developers: land → approvals → construction → sales.", live:["Why is the cement industry consolidating?","Is luxury housing outselling affordable housing, and why?","How much is government capex driving infrastructure demand?","How do interest rates affect home sales?"], q:"Why do cement companies build plants close to their markets?" }
+];
+const NUMBERS = [
+  ["gdpq","Real GDP growth, latest quarter","MoSPI","https://www.mospi.gov.in/"],
+  ["gdpy","Real GDP growth, last full year","MoSPI","https://www.mospi.gov.in/"],
+  ["ngdp","Nominal GDP (US$ trillion)","IMF World Economic Outlook","https://www.imf.org/en/Publications/WEO"],
+  ["cpi","CPI inflation, latest month","MoSPI","https://www.mospi.gov.in/"],
+  ["repo","RBI repo rate","RBI","https://www.rbi.org.in/"],
+  ["fd","Fiscal deficit target, this year (% of GDP)","Union Budget","https://www.indiabudget.gov.in/"],
+  ["fx","Forex reserves (US$ billion)","RBI","https://www.rbi.org.in/"],
+  ["upi","UPI transactions, last month (crore)","NPCI","https://www.npci.org.in/"],
+  ["gst","GST collections, last month (₹ lakh crore)","PIB","https://pib.gov.in/"],
+  ["inr","US$ to ₹","RBI reference rate","https://www.rbi.org.in/"],
+  ["brent","Brent crude (US$ per barrel)","Any markets page",""],
+  ["nifty","Nifty 50","NSE","https://www.nseindia.com/"]
+];
+const ANCHORS = [["≈ 145 crore","Population"],["≈ 30 crore","Households"],["≈ 35–37%","Urban share"],["≈ 65–75 crore","Smartphone users"],["≈ 1.2–1.3 crore","Kirana stores"],["≈ 2.5 crore","Mumbai metro region"],["≈ 3–3.5 crore","Delhi NCR"],["≈ 70 years","Life expectancy"]];
+
+const GUESS = ["How many cups of chai are sold in Mumbai each day?","How many two-wheelers are sold in India each year?","What is the annual sunscreen market in urban India, in ₹ crore?","How many food delivery orders does Bengaluru place on a weekday?","What is the monthly revenue of a Blue Tokai café in Gurugram?","How many weddings happen in India each year?","How many smartphones are sold in India each year?","What is the annual revenue of one multiplex screen?","How many diapers are used in India each day?","How many dark stores does quick commerce need to cover Delhi NCR?","What is the Delhi Metro's daily ticket revenue?","How many hair salons are there in Mumbai?","What is the market for packaged pet food in India?","How many flights take off from Delhi airport each day?","How many litres of paint are sold in India each year?","How much does a 30-seat QSR outlet at Cyber Hub take in a day?","How many active gym memberships are there in Gurugram?","How many EV charging points will Bengaluru need by 2030?","How many laptops are sold in India each year?","What is the annual market for JEE coaching, in ₹ crore?","How many tubes of toothpaste are sold in India each year?","How many delivery riders work for food and quick-commerce apps in India?","How many UPI payments does a busy Gurugram kirana take in a day?","How much is spent on IPL advertising in one season?","How many ATMs does India need?"];
+const CASES = [["Profitability","A Mumbai QSR chain grew revenue 15% but profit fell 20% in two years. Find out why and fix it."],["Market entry","Should a European premium coffee chain enter India, and if so, how?"],["Growth","A regional dairy cooperative wants to double revenue in five years. Build the plan."],["Pricing","A new OTT platform is launching in India. How should it price?"],["Due diligence","A PE fund wants to buy a chain of 60 diagnostic labs in North India. Should it?"],["Cost","An FMCG company's reverse-logistics cost has risen 30% in a year. Diagnose and fix."],["AI","Should a large private bank use generative AI in customer service? Where first?"],["Profitability","A private bank's credit-card business is losing money. Why?"],["Market entry","Should an Indian quick-commerce company expand to Tier-2 cities?"],["Launch","Should a large two-wheeler maker launch an electric scooter now?"],["Turnaround","A diversified industrial group's margins have fallen for three years. Design a turnaround."],["Unusual","Should a famous temple charge an entry fee?"],["Profitability","An airline's profit per flight has halved in two years. Diagnose."],["Market entry","Should a building-materials company enter the bath-fittings market?"],["Growth","A listed paint company wants to grow beyond paints. Where should it go?"],["Pricing","A pharma company's best-selling drug goes off patent next year. What's the pricing strategy?"],["M&A","An FMCG major wants to acquire a fast-growing D2C snack brand. Should it, and at what price?"],["Cost","A hospital chain's cost per bed is rising faster than revenue. What do you do?"],["AI","A retailer wants AI-based demand forecasting. Build the business case."],["Unusual","How would you reduce traffic congestion in Gurugram?"],["Profitability","A cement company in North India has falling margins. Why?"],["Launch","Launch a ready-to-drink cold coffee brand in India."],["Growth","An edtech company's growth has stalled. How does it restart?"],["Market entry","Should a large FMCG company enter the pet-food market?"],["Operations","An e-commerce firm has a 25% return-to-origin rate on cash-on-delivery orders. Fix it."],["M&A","A telecom operator is considering buying a fibre broadband company. Should it?"],["Turnaround","A state road transport corporation is loss-making. What would you do?"],["Unusual","Should the IPL add two more teams?"],["Profitability","A D2C skincare brand's contribution margin turned negative after it scaled ads. Diagnose."],["Growth","A jewellery brand wants to win Gen Z customers without losing its core buyers."]];
+const MKTQ = ["Pick a brand you admire and tell me why it works.","Position a new premium atta brand.","Bru vs Nescafé: how is each perceived, and who buys each one?","Why do sachets work in India? What's the next sachet?","Sales of a shampoo brand are falling in rural India. Diagnose.","How would you market a product to Gen Z in Tier-2 India?","Should Maggi launch a premium range?","Pick an ad you saw this week. What was the brief behind it?","How would you measure brand health?","Launch a sunscreen for men.","Why has Amul's marketing lasted so long?","Set the price points for a new biscuit brand.","How should a brand change its marketing for Blinkit and Zepto?","Revive a heritage health-drink brand that young users are leaving.","Should a launch use influencers or TV in India?","How do you measure the ROI of a brand campaign?","Create consumer clusters for instant noodles.","Which Indian brand has the sharpest positioning, and why?","Grow sales of a floor cleaner in urban India.","How should a premium chocolate brand win Diwali gifting?","You have ₹1 crore to launch a new D2C brand. How do you spend it?","Liquid detergent adoption is low in India. Why, and how would you grow it?"];
+const FOQ = ["CAC is up 25% week on week. What do you check first?","RTO has reached 20% on cash-on-delivery orders. What do you do?","Conversion fell after a UI change. Walk me through it.","The bestseller will stock out in two weeks. What now?","Two teams disagree on a launch date and the founder is travelling. What do you do?","Runway is nine months. Should we raise now or in six months?","The investor update is due tomorrow and growth was flat this month. What do you write?","Hire a city manager for a new city. Design the process.","A key supplier raises prices 15%. What do you do?","Marketplace ratings dropped below 4.0. Fix it.","The founder wants to enter a new category. Write the one-pager.","Which five numbers go in the weekly business review?","Churn rose in a SaaS product last quarter. Diagnose.","Expand a cloud-kitchen brand from Gurugram to Bengaluru. Plan it.","Support tickets doubled after a launch. What do you do?","Cut burn by 30% without killing growth.","How would you test a price increase on the core SKU?","The founder wants a competitor teardown by end of day. Structure it.","Amazon or our own website: where should we grow next?","Only 12% of first-time buyers come back. What do you do?","The board meeting is in three days. Structure the deck.","Should we build our own CRM or buy one?"];
+const THINKQ = ["Inversion: list five ways to guarantee a new café in Gurugram fails. Turn each into a rule.","Second-order: GST on a category is cut. What happens in month one, and in year one?","First principles: why does a café coffee cost ₹250? Break the price into its parts.","Base rates: what share of new FMCG launches survive three years? How would you find out?","So-what chain: take one number from today's news and push it through three 'so whats' to a decision.","Incentives: why do kirana owners push some brands over others?","Pre-mortem: your placement prep fails. Write the three most likely reasons.","Causation: cities with more gyms have more cafés. Explain it without causation.","Opportunity cost: ₹100 crore on ads, or 200 new stores? How do you choose?","80/20: which 20% of your prep will drive 80% of your interview results?","Steelman: give the strongest case for a view on quick commerce that you disagree with.","Fast then slow: 5 machines make 5 widgets in 5 minutes. How long do 100 machines take to make 100 widgets? Answer instantly, then check.","Survivorship: why might stories of founders who dropped out of college mislead?","Anchoring: a seller opens at ₹10 lakh. How do you avoid being anchored?"];
+const STORIES = ["The Aqqrue spec film that turned into a founding-team offer","PastForward: first revenue within five days","Leading a 100+ person team at Tremor","Blue Tokai: presenting to the CMO as a Top 3 finalist","Innoventure: runner-up in the final at IIM Bangalore","Armageddon: the Ironbridge turnaround recommendation","A failure: the PastForward ad test with zero add-to-carts","Bla Bli Blu: building a working prototype for a marketing case","FRAMD: an AI film made from nothing","Juno: building a food brand from zero for the Food Lab challenge"];
+const WEEK_THEMES = ["Foundations: structure, math and your story","Core case types and marketing basics","Harder cases, distribution and startup money","Transformation, AI cases and running a company","Valuation, growth and the finishing layer","Sectors, mocks and company research"];
+const REVIEW = [["mock","Full mock case with a batchmate (60 min)"],["relearn","Re-explain every concept marked Learning, out loud"],["rate","Rate your skills on the Progress page"],["catch","Clear the carried-over concepts"],["next","Look at next week's plan and the companies coming"]];
+const SKILLS = [
+  ["Problem solving", [["structuring","Structuring and MECE",5],["hypothesis","Hypothesis-led thinking",4],["case-math","Case math under pressure",5],["sizing","Market sizing",5],["synthesis","Synthesis and the so-what",5]]],
+  ["Communication", [["topdown","Top-down communication",5],["pei","Fit stories",5],["presence","Presence under pressure",5],["slides","Slide writing",4]]],
+  ["Business acumen", [["statements","Financial statements",4],["unitecon","Unit economics and profit drivers",5],["breadth","Industry breadth and current affairs",4],["frameworks","Competitive strategy frameworks",4]]],
+  ["Marketing", [["gtm","Brand and GTM strategy",5],["perfmkt","Performance marketing and analytics",4],["insight","Consumer insight and research",4]]],
+  ["Founder's office and finance", [["zerotoone","Zero-to-one execution",5],["aileverage","AI leverage and tooling",5],["valuation","Valuation and modelling",3]]]
+];
+
+/* ============ DERIVED ============ */
+const TRACK = Object.fromEntries(TRACKS.map(t => [t.id, t]));
+const ALL = C.map(a => ({ id:a[0], tr:a[1], mod:a[2], wk:a[3], min:a[4], t:a[5], keys:a[6], q:a[7], dw:a[8] }))
+  .concat(SEC.map(s => Object.assign({ tr:"sec", mod:"sec/primers", min:30, dw:"You can explain the business model, three metrics and one live issue in two minutes, without notes." }, s)));
+const BYID = Object.fromEntries(ALL.map(c => [c.id, c]));
+const TOTAL = ALL.length;
+const ROLE = { base:"MBA placement", think:"strategy consulting", strat:"strategy consulting", mkt:"FMCG and brand marketing", fo:"startup founder's office", fin:"strategy and finance", sec:"strategy consulting" };
+
+/* ============ UTIL ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const pad2 = n => String(n).padStart(2, "0");
+const keyOf = d => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+const parseK = k => { const p = String(k).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+const addDays = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; };
+const diffDays = (a, b) => Math.round((parseK(b) - parseK(a)) / 864e5);
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], DOWL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], MONL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmtShort = k => { const d = parseK(k); return DOW[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()]; };
+const fmtLong = k => { const d = parseK(k); return DOWL[d.getDay()] + ", " + d.getDate() + " " + MONL[d.getMonth()]; };
+const fmtMin = m => m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " m" : "") : m + " m";
+const todayK = () => keyOf(new Date());
+const dayNum = k => Math.floor(parseK(k).getTime() / 864e5);
+const ICON = {
+  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  syllabus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>',
+  sectors: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  progress: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  close: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+const VIEWS = [["today","Today"],["syllabus","Syllabus"],["sectors","Sectors"],["progress","Progress"],["plan","Plan"]];
+
+/* ============ STATE ============ */
+const LS = "prepdesk-v1";
+const DEFAULT_PLAN = { start: "2026-12-08", target: "2027-01-16", rest: 0 };
+let S = { concepts: {}, days: {}, skills: {}, plan: Object.assign({}, DEFAULT_PLAN), numbers: {} };
+try { const j = JSON.parse(localStorage.getItem(LS) || "null"); if (j && typeof j === "object") { S = Object.assign(S, j); S.plan = Object.assign({}, DEFAULT_PLAN, j.plan || {}); } } catch (e) {}
+let db = null, coach = null, syncState = "local";
+let lsTimer = null;
+function saveLocal() { clearTimeout(lsTimer); lsTimer = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }, 200); }
+const Q = {}, T = {};
+function put(path, data) {
+  saveLocal();
+  if (!db) return;
+  const body = JSON.parse(JSON.stringify(data));
+  Q[path] = (Q[path] || Promise.resolve()).then(() => db.doc(path).set(body)).catch(() => setSync("local"));
+}
+function putLater(path, getData, ms) { clearTimeout(T[path]); saveLocal(); T[path] = setTimeout(() => put(path, getData()), ms || 700); }
+const status = id => (S.concepts[id] && S.concepts[id].s) || "todo";
+function setStatus(id, s) {
+  const prev = S.concepts[id] || {};
+  S.concepts[id] = Object.assign({}, prev, { s: s, at: todayK() });
+  put("concepts/" + id, S.concepts[id]);
+  rerender();
+}
+function cycle(id) { const s = status(id); setStatus(id, s === "todo" ? "learning" : s === "learning" ? "done" : "todo"); }
+function day(k) { if (!S.days[k]) S.days[k] = { d: {} }; if (!S.days[k].d) S.days[k].d = {}; return S.days[k]; }
+function putDay(k) { put("days/" + k, S.days[k]); }
+function toggleDrill(id, val) { const k = todayK(), D = day(k); D.d[id] = val === undefined ? !D.d[id] : val; putDay(k); rerender(); }
+
+/* ============ PLAN ============ */
+let planCache = null, planSig = "";
+function getPlan() {
+  const p = S.plan, sig = p.start + "|" + p.target + "|" + p.rest;
+  if (planCache && planSig === sig) return planCache;
+  const days = [];
+  const s = parseK(p.start), e = parseK(p.target);
+  for (let d = s, i = 0; d <= e && i < 400; d = addDays(d, 1), i++) if (d.getDay() !== Number(p.rest)) days.push(keyOf(d));
+  const out = {}, assign = {}, order = [];
+  const N = days.length;
+  if (N) {
+    const trOrder = ["base","strat","think","mkt","fo","fin","sec"];
+    for (let w = 1; w <= 6; w++) {
+      const groups = trOrder.map(t => ALL.filter(c => c.wk === w && c.tr === t));
+      const list = [];
+      for (let i = 0; groups.some(g => g.length > i); i++) groups.forEach(g => { if (g[i]) list.push(g[i]); });
+      const a = Math.floor((w - 1) * N / 6), b = Math.max(a + 1, Math.floor(w * N / 6)), span = b - a;
+      list.forEach((c, i) => { const di = Math.min(N - 1, a + Math.floor(i * span / list.length)); const k = days[di]; (out[k] = out[k] || []).push(c.id); assign[c.id] = k; order.push(c.id); });
+    }
+  }
+  planCache = { days, out, assign, order }; planSig = sig;
+  return planCache;
+}
+
+/* ============ STATS ============ */
+function activity(k) {
+  const D = S.days[k]; let n = 0;
+  if (D && D.d) n += Object.values(D.d).filter(Boolean).length;
+  for (const id in S.concepts) { const c = S.concepts[id]; if (c.at === k && c.s === "done") n++; }
+  return n;
+}
+function streak() {
+  let k = todayK(), n = 0;
+  if (!activity(k)) k = keyOf(addDays(parseK(k), -1));
+  for (let i = 0; i < 400 && activity(k); i++) { n++; k = keyOf(addDays(parseK(k), -1)); }
+  return n;
+}
+function trackStats(tr) {
+  const list = ALL.filter(c => !tr || c.tr === tr);
+  let d = 0, l = 0; list.forEach(c => { const s = status(c.id); if (s === "done") d++; else if (s === "learning") l++; });
+  return { total: list.length, done: d, learning: l };
+}
+
+/* ============ RENDER: SHELL ============ */
+let route = "today";
+function navHTML(cls) { return VIEWS.map(v => '<a class="' + cls + '" href="#' + v[0] + '" ' + (route === v[0] ? 'aria-current="page"' : "") + ">" + ICON[v[0]] + "<span>" + v[1] + "</span></a>").join(""); }
+function renderShell() {
+  $("#side-nav").innerHTML = navHTML("nav");
+  $("#tabbar").innerHTML = navHTML("");
+  const t = todayK(), left = diffDays(t, S.plan.target);
+  $("#side-foot").innerHTML = '<div class="big">' + (left >= 0 ? left : 0) + '</div><div>days to ' + esc(fmtShort(S.plan.target)) + '</div>' + syncHTML();
+}
+function syncHTML() {
+  const m = { synced: ["ok","Synced"], connecting: ["","Connecting…"], slow: ["warn","Can't reach sync yet"], local: ["","Saved on this device"] }[syncState] || ["","Saved on this device"];
+  return '<span class="sync ' + m[0] + '"><i></i>' + m[1] + "</span>";
+}
+function setSync(s) { syncState = s; const f = $("#side-foot"); if (f) renderShell(); }
+
+/* ============ RENDER: CONCEPT ROW ============ */
+function stBtn(id) {
+  const s = status(id), lbl = { todo: "Not started", learning: "Learning", done: "Done" }[s];
+  return '<button class="st ' + s + '" data-act="cycle" data-id="' + id + '" aria-label="' + lbl + '. Change status" title="' + lbl + ' (click to change)">' + (s === "done" ? ICON.check : "") + "</button>";
+}
+function crow(id, extra) {
+  const c = BYID[id], s = status(id), tr = TRACK[c.tr];
+  return '<div class="crow ' + s + '" style="--tc:var(--t-' + c.tr + ')">' + stBtn(id) +
+    '<button class="open" data-act="open" data-id="' + id + '"><span class="t">' + esc(c.t) + '</span><span class="sub"><span class="ttag"><span class="tdot"></span>' + esc(tr.name) + '</span><span>' + esc(MODULES[c.mod][0]) + "</span>" + (extra ? "<span>" + extra + "</span>" : "") + '</span></button><span class="right">' + c.min + " min</span></div>";
+}
+
+/* ============ RENDER: TODAY ============ */
+const draft = {}, coachOut = {}, promptOffset = {};
+function todayModel() {
+  const t = todayK(), P = getPlan(), p = S.plan;
+  let mode = "study", dayKey = t;
+  if (!P.days.length) mode = "after";
+  else if (t < P.days[0]) { mode = "before"; dayKey = P.days[0]; }
+  else if (t > p.target) mode = "after";
+  else if (parseK(t).getDay() === Number(p.rest)) mode = "review";
+  const assigned = (mode === "study" || mode === "before") ? (P.out[dayKey] || []) : [];
+  const overdue = mode === "before" ? [] : P.order.filter(id => P.assign[id] < t && status(id) !== "done" && assigned.indexOf(id) < 0);
+  const after = mode === "before" ? dayKey : t;
+  const next = P.order.filter(id => P.assign[id] > after && status(id) !== "done").slice(0, 1);
+  const dayIdx = P.days.filter(k => k <= (mode === "before" ? dayKey : t)).length;
+  return { t, P, mode, dayKey, assigned, overdue, next, dayIdx };
+}
+function rotating(t) {
+  const w = parseK(t).getDay();
+  return [null, ["rep-story","Story rep", STORIES, "Tell it in situation, action, result, learning. Time it: under two minutes.", "base"], ["rep-mkt","Marketing question", MKTQ, "", "mkt"], ["rep-fo","Founder's office scenario", FOQ, "", "fo"], ["rep-think","Thinking rep", THINKQ, "", "think"], ["rep-mkt","Marketing question", MKTQ, "", "mkt"], ["rep-fo","Founder's office scenario", FOQ, "", "fo"]][w] || ["rep-think","Thinking rep", THINKQ, "", "think"];
+}
+function pick(bank, key, mult) { const n = dayNum(todayK()); const off = promptOffset[key] || 0; return bank[((n * (mult || 1) + off) % bank.length + bank.length) % bank.length]; }
+function drillList(t) {
+  const r = rotating(t);
+  return [
+    { id: "math", name: "Math sprint", min: 15 },
+    { id: "guess", name: "Guesstimate", min: 10, prompt: pick(GUESS, "guess", 1), tag: "Guesstimate", role: "strategy consulting" },
+    { id: "case", name: "Case of the day", min: 40, prompt: pick(CASES, "case", 7)[1], tag: pick(CASES, "case", 7)[0] + " case", role: "strategy consulting", wide: true },
+    { id: "news", name: "News and so-what", min: 15, wide: true },
+    { id: "rep", name: r[1], min: 10, prompt: pick(r[2], "rep", 3), tag: r[1], role: ROLE[r[4]], hint: r[3] }
+  ];
+}
+function coachBlock(key, role, prompt) {
+  if (!coach) return "";
+  const out = coachOut[key];
+  return '<div class="coach" data-key="' + key + '"><label class="muted" for="ans-' + key + '" style="font-size:13px;font-weight:600">Your structure or answer</label>' +
+    '<textarea class="field" id="ans-' + key + '" data-draft="' + key + '" placeholder="Type your structure, or the answer you would say out loud">' + esc(draft[key] || "") + '</textarea>' +
+    '<div class="row-actions" style="margin-top:8px"><button class="btn primary" data-act="coach" data-key="' + key + '" data-role="' + esc(role) + '" data-q="' + esc(prompt) + '">Get feedback</button><button class="btn" data-act="model" data-key="' + key + '" data-role="' + esc(role) + '" data-q="' + esc(prompt) + '">Show a strong answer</button></div>' +
+    (out ? '<div class="coach-out" id="out-' + key + '" style="margin-top:10px">' + esc(out) + "</div>" : '<div class="coach-out" id="out-' + key + '" style="margin-top:10px" hidden></div>') + "</div>";
+}
+function drillCard(dr, t) {
+  const D = day(t), done = !!D.d[dr.id];
+  let body = "";
+  if (dr.id === "math") {
+    const ms = D.ms;
+    body = '<p class="muted" style="margin:0">Ten questions in lakhs, crores and percentages. No calculator. Answers within 2% count.</p>' +
+      (ms ? '<div class="pad"><span class="tag">Today\'s best</span><b>' + ms.c + "/" + ms.n + "</b> in " + Math.floor(ms.t / 60) + ":" + pad2(ms.t % 60) + "</div>" : "") +
+      '<div class="row-actions"><button class="btn primary" data-act="math">' + (ms ? "Run again" : "Start sprint") + "</button></div>";
+  } else if (dr.id === "news") {
+    const list = D.news || [];
+    body = '<p class="muted" style="margin:0">Read business news for 15 minutes. Log one headline, and the decision it implies for some company.</p>' +
+      (list.length ? '<ul class="news-list">' + list.map((n, i) => "<li><b>" + esc(n.h) + "</b>" + esc(n.s) + ' <button class="btn ghost" data-act="news-del" data-i="' + i + '" aria-label="Remove">Remove</button></li>').join("") + "</ul>" : "") +
+      '<form class="news-form" data-form="news"><input class="field" id="news-h" placeholder="Headline" autocomplete="off" required><input class="field" id="news-s" placeholder="So what? Who should do what?" autocomplete="off" required><button class="btn primary" type="submit">Add</button></form>';
+  } else {
+    body = '<div class="pad"><span class="tag">' + esc(dr.tag) + "</span>" + esc(dr.prompt) + "</div>" + (dr.hint ? '<p class="muted" style="margin:0;font-size:13.5px">' + esc(dr.hint) + "</p>" : "") +
+      '<div class="row-actions"><button class="btn ghost" data-act="another" data-key="' + (dr.id === "rep" ? "rep" : dr.id) + '">Another prompt</button></div>' + coachBlock("d-" + dr.id + "-" + t, dr.role, dr.prompt);
+  }
+  return '<article class="card drill' + (dr.wide ? " wide" : "") + (done ? " is-done" : "") + '"><div class="drill-top"><div><h3>' + esc(dr.name) + '</h3><div class="min">' + dr.min + ' min</div></div><button class="btn ' + (done ? "on" : "") + '" data-act="drill" data-id="' + dr.id + '" aria-pressed="' + done + '">' + (done ? ICON.check.replace('aria-hidden="true"', 'aria-hidden="true" width="14" height="14"') + " Done" : "Mark done") + "</button></div>" + body + "</article>";
+}
+function ring(done, total, label, big, aria) {
+  const r = 40, c = 2 * Math.PI * r, f = total ? Math.min(1, done / total) : 0;
+  return '<div class="ring" role="img" aria-label="' + esc(aria || (done + " of " + total + " done today")) + '"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="8"/>' + (f > 0 ? '<circle cx="48" cy="48" r="' + r + '" fill="none" stroke="var(--ok)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (c * f) + " " + c + '"/>' : "") + '</svg><div class="lbl"><b>' + (big || (done + "/" + total)) + "</b><span>" + label + "</span></div></div>";
+}
+function renderToday() {
+  const m = todayModel(), t = m.t, D = day(t), drills = drillList(t);
+  const conceptIds = m.assigned;
+  const cDone = conceptIds.filter(id => status(id) === "done").length;
+  const dDone = drills.filter(d => D.d[d.id]).length;
+  const rvDone = REVIEW.filter(r => D.d["rv-" + r[0]]).length;
+  const total = m.mode === "review" ? REVIEW.length + drills.length : conceptIds.length + drills.length;
+  const doneN = m.mode === "review" ? rvDone + dDone : cDone + dDone;
+  const minLeft = conceptIds.filter(id => status(id) !== "done").reduce((s, id) => s + BYID[id].min, 0) + drills.filter(d => !D.d[d.id]).reduce((s, d) => s + d.min, 0);
+  const left = diffDays(t, S.plan.target), st = streak();
+  let h1, banner = "";
+  if (m.mode === "before") { h1 = 'Day 1 starts <span class="mark">' + esc(DOWL[parseK(m.dayKey).getDay()]) + "</span>"; banner = '<div class="banner"><div><b>Warm-up.</b> Your plan starts ' + esc(fmtLong(m.dayKey)) + ". The drills below work today, and you can tick off day 1's concepts early.</div></div>"; }
+  else if (m.mode === "review") h1 = '<span class="mark">Review day</span>';
+  else if (m.mode === "after") { h1 = "Plan complete"; banner = '<div class="banner"><div><b>The plan window has ended.</b> Move the end date on the Plan page if placements are later, and the remaining concepts will spread across the new dates.</div></div>'; }
+  else h1 = 'Day <span class="mark">' + m.dayIdx + "</span> <small>of " + m.P.days.length + "</small>";
+  let html = '<div class="mobile-top"><b>Prep Desk</b>' + syncHTML() + "</div>" +
+    '<section class="card hero"><div><div class="eyebrow">' + esc(fmtLong(t)) + "</div><h1>" + h1 + '</h1><div class="stats">' +
+    '<span class="stat"><b>' + Math.max(0, left) + "</b> days to placements</span>" +
+    '<span class="stat"><b>' + st + "</b> day streak</span>" +
+    '<span class="stat">About <b>' + fmtMin(minLeft) + "</b> left today</span></div></div>" + ring(doneN, total, "today") + "</section>" + banner;
+  if (m.mode === "review") {
+    html += '<section class="card"><div style="padding:16px 16px 6px" class="sec-head"><h2>Sunday review</h2><span class="meta">' + rvDone + "/" + REVIEW.length + ' done</span></div><div class="list">' +
+      REVIEW.map(r => { const dn = !!D.d["rv-" + r[0]]; return '<div class="crow ' + (dn ? "done" : "") + '"><button class="st ' + (dn ? "done" : "") + '" data-act="drill" data-id="rv-' + r[0] + '" aria-label="' + (dn ? "Done" : "Not done") + '">' + (dn ? ICON.check : "") + '</button><span class="open"><span class="t">' + esc(r[1]) + "</span></span><span></span></div>"; }).join("") + "</div></section>";
+  }
+  if (m.mode !== "after" || m.overdue.length) {
+    const title = m.mode === "before" ? "Day 1 concepts" : m.mode === "review" ? "Catch up" : "Finish today";
+    const mins = conceptIds.reduce((s, id) => s + BYID[id].min, 0);
+    let list = conceptIds.map(id => crow(id)).join("");
+    if (m.overdue.length) list += '<div class="subhead">Carried over · ' + m.overdue.length + "</div>" + m.overdue.slice(0, 12).map(id => crow(id, "planned " + esc(fmtShort(m.P.assign[id])))).join("") + (m.overdue.length > 12 ? '<div class="empty">+ ' + (m.overdue.length - 12) + ' more on the Plan page</div>' : "");
+    if (!list) list = '<div class="empty">Nothing scheduled. Pull the next concept below if you have time.</div>';
+    html += '<section class="card"><div style="padding:16px 16px 10px" class="sec-head"><h2>' + title + '</h2><span class="meta">' + (conceptIds.length ? cDone + "/" + conceptIds.length + " done · " + fmtMin(mins) : "") + '</span></div><div class="list" style="border-top:1px solid var(--line)">' + list + "</div>" +
+      (m.next.length ? '<div style="padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px"><span class="muted">Ahead of plan? Next up:</span><button class="btn" data-act="open" data-id="' + m.next[0] + '">' + esc(BYID[m.next[0]].t) + "</button></div>" : "") + "</section>";
+  }
+  html += '<section style="display:flex;flex-direction:column;gap:12px"><div class="sec-head"><h2>Daily drills</h2><span class="meta">' + dDone + "/" + drills.length + " done · about 1 h 30 m</span></div><div class=\"drills\">" + drills.map(d => drillCard(d, t)).join("") + "</div></section>";
+  return html;
+}
+
+/* ============ RENDER: SYLLABUS ============ */
+let sylQ = "", sylF = "all";
+function renderSyllabus() {
+  const all = trackStats();
+  return '<div class="mobile-top"><b>Prep Desk</b>' + syncHTML() + "</div>" +
+    '<header class="page-head"><h1>Syllabus</h1><p>' + TOTAL + " concepts in " + TRACKS.length + " tracks. Each one has the points to know, a question to answer out loud, and a test for when it counts as done. " + all.done + " done, " + all.learning + " in progress.</p></header>" +
+    '<div class="toolbar"><input class="field" id="syl-q" type="search" placeholder="Search concepts, e.g. pricing, DCF, quick commerce" value="' + esc(sylQ) + '" aria-label="Search concepts">' +
+    '<div class="seg" role="group" aria-label="Filter by status">' + [["all","All"],["todo","Not started"],["learning","Learning"],["done","Done"]].map(f => '<button data-act="sylf" data-f="' + f[0] + '" aria-pressed="' + (sylF === f[0]) + '">' + f[1] + "</button>").join("") + "</div></div>" +
+    '<div class="trackbar">' + TRACKS.map(t => { const s = trackStats(t.id); return '<a href="#syllabus" data-act="jump" data-tr="' + t.id + '" style="--tc:var(--t-' + t.id + ')"><span class="tdot"></span>' + esc(t.name) + "<span>" + s.done + "/" + s.total + "</span></a>"; }).join("") + "</div>" +
+    '<div id="syl-list" style="display:flex;flex-direction:column;gap:16px">' + sylList() + "</div>";
+}
+function sylList() {
+  const q = sylQ.trim().toLowerCase();
+  const match = c => (sylF === "all" || status(c.id) === sylF) && (!q || (c.t + " " + (c.keys || []).join(" ") + " " + (c.model || "") + " " + MODULES[c.mod][0]).toLowerCase().indexOf(q) >= 0);
+  const P = getPlan();
+  let html = "", any = false;
+  TRACKS.forEach(t => {
+    const items = ALL.filter(c => c.tr === t.id && match(c));
+    if (!items.length) return; any = true;
+    const s = trackStats(t.id);
+    const mods = [];
+    items.forEach(c => { if (mods.indexOf(c.mod) < 0) mods.push(c.mod); });
+    html += '<section class="card track" id="tr-' + t.id + '" style="--tc:var(--t-' + t.id + ')"><div class="track-head"><div class="top"><h2>' + esc(t.name) + '</h2><span class="muted" style="font-size:13px">' + s.done + " of " + s.total + " done</span></div><p>" + esc(t.blurb) + '</p><div class="bar"><i class="d" style="width:' + (100 * s.done / s.total) + '%"></i><i class="l" style="width:' + (100 * s.learning / s.total) + '%"></i></div></div>' +
+      mods.map(mk => '<div class="module"><div class="module-head"><h3>' + esc(MODULES[mk][0]) + '</h3><span class="res">Read: ' + esc(MODULES[mk][1]) + '</span></div><div class="list">' + items.filter(c => c.mod === mk).map(c => crow(c.id, "Week " + c.wk + (P.assign[c.id] ? " · " + esc(fmtShort(P.assign[c.id])) : ""))).join("") + "</div></div>").join("") + "</section>";
+  });
+  return any ? html : '<div class="card empty">No concepts match. Clear the search or change the filter.</div>';
+}
+
+/* ============ RENDER: SECTORS ============ */
+function renderSectors() {
+  const s = trackStats("sec");
+  return '<div class="mobile-top"><b>Prep Desk</b>' + syncHTML() + "</div>" +
+    '<header class="page-head"><h1>Sectors and India</h1><p>Interviewers pick a sector at random and probe. Keep the India numbers current, and know each sector\'s model, metrics, leaders and live issues. ' + s.done + " of " + s.total + " sectors done.</p></header>" +
+    '<section class="card" style="overflow:hidden"><div class="sec-head" style="padding:16px 16px 4px"><h2>India dashboard</h2><span class="meta">Fill in from the official source, with the date</span></div><p class="muted" style="margin:0;padding:0 16px 10px;font-size:13.5px">These change every month, so they are yours to fill in. Look each one up at the source, then say it out loud with what changed and why.</p><div class="tablewrap"><table class="dash"><thead><tr><th>Indicator</th><th>Value</th><th>As of</th><th>Source</th></tr></thead><tbody>' +
+    NUMBERS.map(n => { const v = S.numbers[n[0]] || {}; return "<tr><td>" + esc(n[1]) + '</td><td><input class="field" id="num-' + n[0] + '" data-num="' + n[0] + '" data-f="v" value="' + esc(v.v || "") + '" aria-label="' + esc(n[1]) + ' value" style="max-width:130px"></td><td><input class="field" id="numd-' + n[0] + '" data-num="' + n[0] + '" data-f="d" type="date" value="' + esc(v.d || "") + '" aria-label="' + esc(n[1]) + ' date"></td><td class="src">' + (n[3] ? '<a href="' + n[3] + '" target="_blank" rel="noopener">' + esc(n[2]) + "</a>" : esc(n[2])) + "</td></tr>"; }).join("") +
+    '</tbody></table></div></section>' +
+    '<section class="card"><div class="sec-head" style="padding:16px 16px 0"><h2>Guesstimate anchors</h2><span class="meta">Rough, for estimating only</span></div><div class="anchors">' + ANCHORS.map(a => '<div class="anchor"><b>' + esc(a[0]) + "</b><span>" + esc(a[1]) + "</span></div>").join("") + "</div></section>" +
+    '<section style="display:flex;flex-direction:column;gap:12px"><div class="sec-head"><h2>Sector primers</h2><span class="meta">Open one to study it</span></div><div class="sgrid">' +
+    SEC.map(x => { const st = status(x.id); return '<button class="scard ' + (st === "done" ? "done" : "") + '" data-act="open" data-id="' + x.id + '"><h3>' + esc(x.t) + (st === "done" ? '<span class="chip" style="background:transparent;color:var(--ok)">Done</span>' : st === "learning" ? '<span class="chip" style="background:var(--warn-soft);color:var(--warn)">Learning</span>' : "") + "</h3><p>" + esc(x.model) + '</p><div class="foot"><span>' + esc(x.players.slice(0, 3).join(", ")) + "…</span><span>Week " + x.wk + "</span></div></button>"; }).join("") + "</div></section>";
+}
+
+/* ============ RENDER: PROGRESS ============ */
+function renderProgress() {
+  const all = trackStats(), pct = Math.round(100 * (all.done + 0.4 * all.learning) / all.total);
+  const t = todayK();
+  let mins = 0;
+  for (let i = 0; i < 7; i++) { const k = keyOf(addDays(parseK(t), -i)); const D = S.days[k]; if (D && D.d) drillList(k).forEach(dr => { if (D.d[dr.id]) mins += dr.min; }); for (const id in S.concepts) { const c = S.concepts[id]; if (c.at === k && c.s === "done") mins += BYID[id] ? BYID[id].min : 0; } }
+  // heatmap 12 weeks
+  const end = parseK(t), startH = addDays(end, -(7 * 11 + end.getDay()));
+  let cells = "";
+  for (let d = startH; d <= addDays(end, 6 - end.getDay()); d = addDays(d, 1)) {
+    const k = keyOf(d), a = k > t ? -1 : activity(k);
+    cells += '<i class="' + (a >= 6 ? "h3" : a >= 3 ? "h2" : a >= 1 ? "h1" : "") + (k === t ? " today" : "") + '" title="' + esc(fmtShort(k)) + ": " + Math.max(0, a) + ' items"' + (a < 0 ? ' style="opacity:.35"' : "") + "></i>";
+  }
+  // math trend
+  const ms = Object.keys(S.days).sort().filter(k => S.days[k].ms).slice(-14).map(k => S.days[k].ms);
+  let spark = '<p class="muted" style="margin:0;font-size:14px">Run the math sprint on Today to start a trend line.</p>';
+  if (ms.length) {
+    const W = 320, H = 70, n = ms.length;
+    const x = i => n === 1 ? W / 2 : 8 + i * (W - 16) / (n - 1), y = v => H - 8 - (v / 10) * (H - 16);
+    const pts = ms.map((m, i) => x(i) + "," + y(m.c)).join(" ");
+    const last = ms[n - 1];
+    spark = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" role="img" aria-label="Math sprint scores, last ' + n + ' runs"><line x1="0" x2="' + W + '" y1="' + y(10) + '" y2="' + y(10) + '" stroke="var(--line)" stroke-dasharray="3 4"/><line x1="0" x2="' + W + '" y1="' + y(5) + '" y2="' + y(5) + '" stroke="var(--line)" stroke-dasharray="3 4"/>' + (n > 1 ? '<polyline points="' + pts + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>' : "") + '<circle cx="' + x(n - 1) + '" cy="' + y(last.c) + '" r="5" fill="var(--accent)"/></svg><div class="muted" style="font-size:13px;font-variant-numeric:tabular-nums">Latest ' + last.c + "/10 in " + Math.floor(last.t / 60) + ":" + pad2(last.t % 60) + ". Dashed lines mark 5 and 10.</div>";
+  }
+  // focus
+  const gaps = [];
+  SKILLS.forEach(g => g[1].forEach(s => { const v = (S.skills[s[0]] || {}).lvl || 0; gaps.push([s[1], v, s[2], s[2] - v]); }));
+  gaps.sort((a, b) => b[3] - a[3]);
+  const lastRated = Object.values(S.skills).map(s => s.at || "").sort().pop();
+  return '<div class="mobile-top"><b>Prep Desk</b>' + syncHTML() + "</div>" +
+    '<header class="page-head"><h1>Progress</h1><p>What you\'ve covered, how you rate yourself, and how steadily you\'re showing up.</p></header>' +
+    '<div class="pgrid"><section class="card panel"><div class="sec-head"><h2>Coverage</h2><span class="meta">' + all.done + " of " + all.total + " done · " + all.learning + ' learning</span></div><div style="display:flex;gap:16px;align-items:center">' + ring(pct, 100, "ready", pct + "%", pct + "% ready") + '<p class="muted" style="margin:0;font-size:14px">Readiness counts done concepts fully and learning ones at 40%.</p></div>' +
+    TRACKS.map(tk => { const s = trackStats(tk.id); return '<div class="tline" style="--tc:var(--t-' + tk.id + ')"><span class="ttag"><span class="tdot"></span>' + esc(tk.name) + '</span><div class="bar"><i class="d" style="width:' + (100 * s.done / s.total) + '%"></i><i class="l" style="width:' + (100 * s.learning / s.total) + '%"></i></div><span class="n">' + s.done + "/" + s.total + "</span></div>"; }).join("") + "</section>" +
+    '<section class="card panel"><div class="sec-head"><h2>Consistency</h2><span class="meta">Last 12 weeks</span></div><div class="kpis"><div class="kpi"><b>' + streak() + '</b><span>day streak</span></div><div class="kpi"><b>' + fmtMin(mins) + '</b><span>this week</span></div><div class="kpi"><b>' + Object.keys(S.days).filter(k => S.days[k].ms).length + '</b><span>math sprints</span></div></div><div class="heat" aria-label="Activity heatmap">' + cells + '</div><h2 style="font-size:15px;margin-top:4px">Math sprint trend</h2>' + spark + "</section></div>" +
+    '<section class="card panel"><div class="sec-head"><h2>Skills</h2><span class="meta">' + (lastRated ? "Last rated " + esc(fmtShort(lastRated)) : "Not rated yet") + " · rate every Sunday</span></div>" +
+    '<p class="muted" style="margin:0;font-size:14px">1 = can\'t do it yet, 3 = fine with time, 5 = fast and sharp under pressure. The yellow underline is your target. Rate honestly: a mock partner\'s view beats your own.</p>' +
+    (gaps[0] && gaps[0][3] > 0 ? '<div><h3 style="font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:4px 0 8px">Biggest gaps</h3><ul class="focus-list">' + gaps.slice(0, 3).filter(g => g[3] > 0).map(g => "<li>" + esc(g[0]) + "<span>" + (g[1] || "–") + " → " + g[2] + "</span></li>").join("") + "</ul></div>" : "") +
+    SKILLS.map(g => '<div class="skillgroup"><h3>' + esc(g[0]) + "</h3>" + g[1].map(s => { const v = (S.skills[s[0]] || {}).lvl || 0; return '<div class="skill"><span class="nm">' + esc(s[1]) + '</span><span class="dots" role="group" aria-label="' + esc(s[1]) + ' rating">' + [1,2,3,4,5].map(n => '<button data-act="skill" data-id="' + s[0] + '" data-v="' + n + '" class="' + (n <= v ? "f" : "") + (n === s[2] ? " tg" : "") + '" aria-pressed="' + (n === v) + '" aria-label="' + n + (n === s[2] ? ", target" : "") + '">' + n + "</button>").join("") + "</span></div>"; }).join("") + "</div>").join("") + "</section>";
+}
+
+/* ============ RENDER: PLAN ============ */
+function renderPlan() {
+  const P = getPlan(), t = todayK();
+  const remaining = ALL.filter(c => status(c.id) !== "done").length;
+  const futureDays = P.days.filter(k => k >= t).length;
+  const perDay = futureDays ? (remaining / futureDays) : 0;
+  const weeks = [];
+  if (P.days.length) {
+    let ws = parseK(S.plan.start); ws = addDays(ws, -((ws.getDay() + 6) % 7));
+    const end = parseK(S.plan.target);
+    for (let w = ws, i = 0; w <= end && i < 60; w = addDays(w, 7), i++) weeks.push(w);
+  }
+  return '<div class="mobile-top"><b>Prep Desk</b>' + syncHTML() + "</div>" +
+    '<header class="page-head"><h1>Plan</h1><p>Every concept has a day. Change the dates and the plan rebalances. Rest days become review days.</p></header>' +
+    '<section class="card settings"><label for="pl-start">Plan starts<input class="field" type="date" id="pl-start" data-plan="start" value="' + esc(S.plan.start) + '"></label><label for="pl-target">Placements start (plan ends)<input class="field" type="date" id="pl-target" data-plan="target" value="' + esc(S.plan.target) + '"></label><label for="pl-rest">Review day<select class="field" id="pl-rest" data-plan="rest">' + DOWL.map((d, i) => '<option value="' + i + '"' + (Number(S.plan.rest) === i ? " selected" : "") + ">" + d + "</option>").join("") + "</select></label>" +
+    '<div class="sum"><b>' + P.days.length + "</b> study days · <b>" + remaining + "</b> concepts left · about <b>" + perDay.toFixed(1) + "</b> a day from today, plus 90 minutes of drills. Week 6 is lighter on purpose, to leave room for mocks.</div></section>" +
+    weeks.map((w, wi) => {
+      const ks = []; for (let i = 0; i < 7; i++) ks.push(keyOf(addDays(w, i)));
+      const inRange = ks.filter(k => k >= S.plan.start && k <= S.plan.target);
+      if (!inRange.length) return "";
+      const firstIdx = P.days.findIndex(x => x >= ks[0]);
+      const weekNo = Math.min(6, Math.floor(6 * Math.max(0, firstIdx) / Math.max(1, P.days.length)) + 1);
+      const ids = inRange.reduce((a, k) => a.concat(P.out[k] || []), []);
+      const dn = ids.filter(id => status(id) === "done").length;
+      return '<section class="card week"><div class="week-head"><h3>Week ' + (wi + 1) + " · " + esc(fmtShort(inRange[0])) + " to " + esc(fmtShort(inRange[inRange.length - 1])) + "</h3><span>" + esc(WEEK_THEMES[weekNo - 1]) + " · " + dn + "/" + ids.length + " done</span></div>" +
+        inRange.map(k => { const rest = parseK(k).getDay() === Number(S.plan.rest); const list = P.out[k] || []; return '<div class="day' + (k === t ? " is-today" : "") + (rest ? " is-rest" : "") + '"><div class="dl">' + DOW[parseK(k).getDay()] + " " + parseK(k).getDate() + "<small>" + (k === t ? "Today" : MON[parseK(k).getMonth()]) + '</small></div><div class="items">' + (rest ? '<span style="font-size:13.5px">Review day: mock case, re-explain Learning concepts, rate skills</span>' : list.map(id => '<button class="pchip ' + (status(id) === "done" ? "done" : "") + '" data-act="open" data-id="' + id + '" style="--tc:var(--t-' + BYID[id].tr + ')"><span class="tdot"></span><em>' + esc(BYID[id].t) + "</em></button>").join("")) + "</div></div>"; }).join("") + "</section>";
+    }).join("");
+}
+
+/* ============ DRAWER ============ */
+let drawerId = null, lastFocus = null;
+function openDrawer(id) { lastFocus = document.activeElement; drawerId = id; renderDrawer(); $("#drawer").hidden = false; $("#scrim").hidden = false; document.body.style.overflow = "hidden"; const b = $("#dr-close"); if (b) b.focus(); }
+function closeDrawer() { drawerId = null; $("#drawer").hidden = true; $("#scrim").hidden = true; document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
+function renderDrawer() {
+  if (!drawerId) return;
+  const c = BYID[drawerId], s = status(c.id), tr = TRACK[c.tr], P = getPlan(), note = (S.concepts[c.id] || {}).n || "";
+  const sec = (h, body) => '<div class="dr-sec"><h4>' + h + "</h4>" + body + "</div>";
+  const ul = arr => "<ul>" + arr.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+  let body = '<div class="dr-meta" style="--tc:var(--t-' + c.tr + ')"><span class="ttag"><span class="tdot"></span>' + esc(tr.name) + '</span><span class="chip">' + esc(MODULES[c.mod][0]) + '</span><span class="chip">Week ' + c.wk + (P.assign[c.id] ? " · " + esc(fmtShort(P.assign[c.id])) : "") + '</span><span class="chip">' + c.min + " min</span></div>" +
+    '<h2 id="dr-title">' + esc(c.t) + "</h2>" +
+    '<div class="seg" role="group" aria-label="Status">' + [["todo","Not started"],["learning","Learning"],["done","Done"]].map(x => '<button data-act="setst" data-id="' + c.id + '" data-s="' + x[0] + '" aria-pressed="' + (s === x[0]) + '">' + x[1] + "</button>").join("") + "</div>";
+  if (c.tr === "sec") {
+    body += sec("How money is made", "<p>" + esc(c.model) + "</p>") + sec("Metrics that matter", ul(c.metrics)) + sec("Who leads", "<p>" + esc(c.players.join(", ")) + "</p>") + sec("Value chain", "<p>" + esc(c.chain) + "</p>") + sec("Look up this week", ul(c.live));
+  } else {
+    body += sec("What to know", ul(c.keys));
+  }
+  body += '<div class="say"><small>Say it out loud</small>' + esc(c.q) + "</div>" +
+    '<div class="dw"><small>Done when</small>' + esc(c.dw) + "</div>" +
+    '<div class="dr-sec"><h4>Study from</h4><p>' + esc(MODULES[c.mod][1]) + "</p></div>" +
+    '<div class="dr-sec"><h4><label for="note-' + c.id + '">Your notes</label></h4><textarea class="field" id="note-' + c.id + '" data-note="' + c.id + '" placeholder="Your own words, examples, numbers. Write your answer to the question above here.">' + esc(note) + "</textarea></div>" +
+    (coach ? '<div class="row-actions"><button class="btn primary" data-act="coach" data-key="c-' + c.id + '" data-src="note-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '">Get feedback on my notes</button><button class="btn" data-act="model" data-key="c-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '" data-ctx="' + esc(c.t) + '">Show a strong answer</button></div><div class="coach-out" id="out-c-' + c.id + '"' + (coachOut["c-" + c.id] ? "" : " hidden") + ">" + esc(coachOut["c-" + c.id] || "") + "</div>" : "");
+  $("#drawer").innerHTML = '<div class="dr-head"><span class="eyebrow">' + (c.tr === "sec" ? "Sector primer" : "Concept") + '</span><button class="btn ghost" id="dr-close" data-act="close" aria-label="Close">' + ICON.close + '</button></div><div class="dr-body">' + body + "</div>";
+}
+
+/* ============ COACH ============ */
+async function runCoach(key, role, q, answer, mode, ctx) {
+  if (!coach) return;
+  const prompt = mode === "model"
+    ? "You are coaching an Indian MBA student for " + role + " interviews at campus placements (MBB and Big 4 strategy arms, FMCG brand teams such as HUL and ITC, and startup founder's offices). Give a strong model answer to this interview question" + (ctx ? " on the topic '" + ctx + "'" : "") + ":\n\n" + q + "\n\nWrite it the way a top IIM candidate would say it out loud. Open with the answer or the structure, use two to four numbered buckets, include one India-specific detail and end with a so-what. Plain text, no markdown symbols or headings, under 200 words. If facts would need to be current (rates, market shares), say 'check the latest figure' instead of inventing one."
+    : "You are a demanding but fair interviewer for " + role + " roles at Indian B-school placements. The candidate, an MBA student, was asked:\n\n" + q + "\n\nTheir answer or structure:\n\"\"\"\n" + answer + "\n\"\"\"\n\nGive feedback in plain text, no markdown symbols, under 170 words, in this order:\n1. Score out of 10 against a strong IIM candidate.\n2. What worked, in one line.\n3. Structure: is it MECE and specific to this client? Name the biggest gap.\n4. Insight: did they reach a so-what? Offer a sharper one.\n5. The one thing to do differently next time.\nIf the answer is too short to judge, say what's missing and give a model opening in three lines.";
+  coachOut[key] = "Thinking…"; paintOut(key);
+  try {
+    const r = await coach(prompt, { onText: ev => { coachOut[key] = ev.text || "Thinking…"; paintOut(key); }, cache: false });
+    coachOut[key] = (r && r.text) || coachOut[key]; paintOut(key);
+  } catch (e) {
+    const code = e && e.code;
+    coachOut[key] = code === "rate_limited" ? "Too many requests just now. Try again in a minute." : code === "not_granted" ? "Feedback needs permission to ask Claude. Allow it from this page's permissions, then try again." : "Couldn't get feedback this time. Try again.";
+    paintOut(key);
+  }
+}
+function paintOut(key) { const el = document.getElementById("out-" + key); if (el) { el.hidden = false; el.textContent = coachOut[key]; } }
+
+/* ============ MATH SPRINT ============ */
+const R = a => a[Math.floor(Math.random() * a.length)];
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const fmtN = n => Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+const GEN = [
+  () => { const p = R([5,12,15,18,24,35,45,65,85]), b = ri(12, 98) * 100; return { q: p + "% of " + fmtN(b), a: p * b / 100 }; },
+  () => { const a = ri(2, 9) * 100, g = R([-25,-20,-15,-12,-10,8,12,15,20,25,30,40,50,60]); return { q: "Sales went from " + fmtN(a) + " to " + fmtN(a * (1 + g / 100)) + " units. Percent change?", a: g, u: "%" }; },
+  () => { const d = R([0.4,0.6,0.8,1.5,2.5,0.25,12,16,24,45]), ans = ri(3, 90) * 100; return { q: fmtN(+(ans * d).toFixed(2)) + " ÷ " + d, a: ans }; },
+  () => { const a = ri(12, 98), b = R([150,250,1200,2500,3500,4500,6000,7500]); return { q: a + " × " + fmtN(b), a: a * b }; },
+  () => { const c = R([1.2,2.4,3.6,4.5,6,7.2,9]), n = R([15000,20000,30000,40000,45000,60000,75000,90000]); return { q: "₹" + c + " crore of revenue from " + fmtN(n) + " customers. Revenue per customer, in ₹?", a: c * 1e7 / n }; },
+  () => { const f = R([6,8,9,12,15,18,24]), m = R([30,40,50,60,75,100,120]), p = R([150,200,250,300,400,500]); return { q: "Fixed costs are ₹" + f + " lakh a month. Price ₹" + p + ", variable cost ₹" + (p - m) + " per unit. Breakeven units a month?", a: f * 1e5 / m }; },
+  () => { const b = R([200,250,400,500,800,1200]), r = R([10,15,20,25,30]); return { q: "₹" + fmtN(b) + " crore growing " + r + "% a year for 2 years. Value in ₹ crore?", a: b * Math.pow(1 + r / 100, 2) }; },
+  () => { const c = R([40,60,80,120,150]), k = R([0.25,0.5,1]); const p = c * (1 + k); return { q: "Cost ₹" + c + ", selling price ₹" + fmtN(p) + ". Margin on price, in %?", a: (p - c) / p * 100, u: "%" }; },
+  () => { const i = R([20,30,36,40,48,60,72]), m = R([1.5,2,2.4,3,4,6]); return { q: "₹" + i + " lakh invested, ₹" + m + " lakh profit a month. Payback in months?", a: i / m }; },
+  () => { const u = R([2.1,3.5,4.2,5.6,7]), M = R([28,35,42,56,70]); return { q: "A brand sells " + u + " lakh units in a " + M + " lakh-unit market. Market share, in %?", a: u / M * 100, u: "%" }; }
+];
+let sprint = null, sprintTick = null;
+function openMath() {
+  const qs = GEN.slice().sort(() => Math.random() - 0.5).map(g => g());
+  sprint = { qs, i: 0, c: 0, t0: 0, answered: false, done: false, started: false };
+  lastFocus = document.activeElement;
+  $("#modal").hidden = false; document.body.style.overflow = "hidden";
+  paintMath();
+}
+function closeMath() { clearInterval(sprintTick); sprint = null; $("#modal").hidden = true; document.body.style.overflow = ""; rerender(); if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
+function elapsed() { return sprint && sprint.t0 ? Math.round((Date.now() - sprint.t0) / 1000) : 0; }
+function paintMath() {
+  const m = $("#modal"); if (!sprint) return;
+  if (!sprint.started) {
+    m.innerHTML = '<div class="mbox"><div class="mtop"><span>MATH SPRINT</span><button class="btn ghost" data-act="mclose" aria-label="Close">' + ICON.close + '</button></div><div class="mq">Ten questions. No calculator, no paper if you can manage it.</div><p class="muted" style="margin:0">Type the number and press Enter. Answers within 2% count, so rounding is fine. Target: 9/10 in under four minutes.</p><button class="btn primary" data-act="mstart" id="mstart" style="align-self:flex-start;padding:11px 18px">Start the clock</button></div>';
+    $("#mstart").focus(); return;
+  }
+  if (sprint.done) {
+    const t = sprint.time;
+    m.innerHTML = '<div class="mbox"><div class="mtop"><span>DONE</span><button class="btn ghost" data-act="mclose" aria-label="Close">' + ICON.close + '</button></div><div class="mscore">' + sprint.c + '<span class="muted" style="font-size:.45em">/10</span></div><div style="font-family:var(--font-mono)">' + Math.floor(t / 60) + ":" + pad2(t % 60) + " total · " + Math.round(t / 10) + 's per question</div><p class="muted" style="margin:0">' + (sprint.c >= 9 && t <= 240 ? "On target. Keep it there daily." : sprint.c >= 9 ? "Accurate. Now work on speed: round earlier." : "Check the ones you missed: usually it's a misplaced zero with lakhs and crores.") + '</p><div class="row-actions"><button class="btn primary" data-act="mclose" id="mfin">Save and close</button><button class="btn" data-act="mrestart">Run again</button></div></div>';
+    $("#mfin").focus(); return;
+  }
+  const q = sprint.qs[sprint.i];
+  m.innerHTML = '<div class="mbox"><div class="mtop"><span>' + (sprint.i + 1) + ' / 10</span><span id="mclock">0:00</span><button class="btn ghost" data-act="mclose" aria-label="Close">' + ICON.close + '</button></div><div class="mprog"><i style="width:' + (sprint.i * 10) + '%"></i></div><div class="mq">' + esc(q.q) + '</div><form data-form="math" style="display:flex;gap:10px;align-items:center"><input class="field mans" id="mans" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="?"' + (sprint.answered ? " disabled" : "") + '>' + (q.u ? '<span class="mans muted">' + q.u + "</span>" : "") + '</form><div class="mfb" id="mfb" aria-live="polite"></div><div class="row-actions"><button class="btn primary" data-act="mnext" id="mnext" hidden>Next</button></div></div>';
+  $("#mans").focus(); tickClock();
+}
+function tickClock() { const el = $("#mclock"); if (el) { const e = elapsed(); el.textContent = Math.floor(e / 60) + ":" + pad2(e % 60); } }
+function submitMath() {
+  if (!sprint || sprint.answered) return;
+  const raw = ($("#mans").value || "").replace(/[,₹%\s]/g, "");
+  if (!raw) return;
+  const v = parseFloat(raw), q = sprint.qs[sprint.i];
+  const ok = isFinite(v) && Math.abs(v - q.a) <= Math.max(0.02 * Math.abs(q.a), 0.05);
+  if (ok) sprint.c++;
+  sprint.answered = true;
+  $("#mans").disabled = true;
+  const fb = $("#mfb"); fb.className = "mfb " + (ok ? "ok" : "no"); fb.textContent = ok ? "Correct." : "Answer: " + fmtN(+q.a.toFixed(2)) + (q.u || "");
+  const nb = $("#mnext"); nb.hidden = false; nb.textContent = sprint.i === 9 ? "Finish" : "Next"; nb.focus();
+}
+function nextMath() {
+  if (!sprint) return;
+  if (sprint.i === 9) {
+    sprint.time = elapsed(); sprint.done = true; clearInterval(sprintTick);
+    const k = todayK(), D = day(k), prev = D.ms;
+    if (!prev || sprint.c > prev.c || (sprint.c === prev.c && sprint.time < prev.t)) D.ms = { c: sprint.c, n: 10, t: sprint.time };
+    D.d.math = true; putDay(k);
+  } else { sprint.i++; sprint.answered = false; }
+  paintMath();
+}
+
+/* ============ RENDER LOOP ============ */
+let pending = false;
+function editing() { const a = document.activeElement; return a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT") && a.id !== "syl-q"; }
+function rerender() { if (editing()) { pending = true; return; } render(); }
+function render() {
+  pending = false;
+  renderShell();
+  const main = $("#main");
+  const fn = { today: renderToday, syllabus: renderSyllabus, sectors: renderSectors, progress: renderProgress, plan: renderPlan }[route] || renderToday;
+  const sq = document.activeElement && document.activeElement.id === "syl-q";
+  if (route === "syllabus" && sq && $("#syl-list")) { $("#syl-list").innerHTML = sylList(); }
+  else main.innerHTML = '<div class="view">' + fn() + "</div>";
+  if (sq) { const i = $("#syl-q"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+  if (drawerId && !(document.activeElement && document.activeElement.closest && document.activeElement.closest("#drawer textarea"))) renderDrawer();
+}
+function go() {
+  const h = (location.hash || "").replace("#", "");
+  route = VIEWS.some(v => v[0] === h) ? h : "today";
+  const main = $("#main"); main.innerHTML = "";
+  render(); window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", go);
+let ptr = false;
+document.addEventListener("pointerdown", () => { ptr = true; });
+document.addEventListener("pointerup", () => setTimeout(() => { ptr = false; if (pending && !editing()) render(); }, 0));
+document.addEventListener("focusout", () => setTimeout(() => { if (pending && !editing() && !ptr) render(); }, 30));
+
+/* ============ EVENTS ============ */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const a = el.dataset.act, id = el.dataset.id;
+  if (a === "cycle") cycle(id);
+  else if (a === "open") openDrawer(id);
+  else if (a === "close") closeDrawer();
+  else if (a === "setst") setStatus(id, el.dataset.s);
+  else if (a === "drill") toggleDrill(id);
+  else if (a === "math") openMath();
+  else if (a === "mstart") { sprint.started = true; sprint.t0 = Date.now(); clearInterval(sprintTick); sprintTick = setInterval(tickClock, 500); paintMath(); }
+  else if (a === "mnext") nextMath();
+  else if (a === "mclose") closeMath();
+  else if (a === "mrestart") { closeMath(); openMath(); }
+  else if (a === "another") { const k = el.dataset.key; promptOffset[k] = (promptOffset[k] || 0) + 1; render(); }
+  else if (a === "coach" || a === "model") {
+    const key = el.dataset.key, src = el.dataset.src ? document.getElementById(el.dataset.src) : document.getElementById("ans-" + key);
+    const ans = src ? src.value.trim() : "";
+    if (a === "coach" && !ans) { coachOut[key] = "Write your structure or answer first, then ask for feedback."; paintOut(key); if (src) src.focus(); return; }
+    runCoach(key, el.dataset.role, el.dataset.q, ans, a, el.dataset.ctx);
+  }
+  else if (a === "news-del") { const k = todayK(), D = day(k); D.news.splice(Number(el.dataset.i), 1); putDay(k); render(); }
+  else if (a === "sylf") { sylF = el.dataset.f; document.querySelectorAll('[data-act="sylf"]').forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === sylF))); $("#syl-list").innerHTML = sylList(); }
+  else if (a === "jump") { e.preventDefault(); const t = document.getElementById("tr-" + el.dataset.tr); if (!t) { sylQ = ""; sylF = "all"; render(); } const t2 = document.getElementById("tr-" + el.dataset.tr); if (t2) t2.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+  else if (a === "skill") { const v = Number(el.dataset.v), cur = (S.skills[id] || {}).lvl; S.skills[id] = { lvl: cur === v ? v - 1 : v, at: todayK() }; put("skills/" + id, S.skills[id]); render(); }
+});
+$("#scrim").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { if (!$("#modal").hidden) closeMath(); else if (drawerId) closeDrawer(); }
+  if (e.key === "Enter" && sprint && sprint.answered && !sprint.done && document.activeElement && document.activeElement.id !== "mnext") { e.preventDefault(); nextMath(); }
+});
+document.addEventListener("submit", e => {
+  const f = e.target.dataset.form; if (!f) return; e.preventDefault();
+  if (f === "math") submitMath();
+  if (f === "news") {
+    const h = $("#news-h").value.trim(), s = $("#news-s").value.trim(); if (!h || !s) return;
+    const k = todayK(), D = day(k); D.news = (D.news || []).concat([{ h: h, s: s }]); D.d.news = true; putDay(k);
+    $("#news-h").value = ""; $("#news-s").value = ""; $("#news-h").blur(); $("#news-s").blur(); render();
+  }
+});
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.id === "syl-q") { sylQ = el.value; $("#syl-list").innerHTML = sylList(); return; }
+  if (el.dataset.draft) { draft[el.dataset.draft] = el.value; return; }
+  if (el.dataset.note) { const id = el.dataset.note; S.concepts[id] = Object.assign({}, S.concepts[id] || { s: "todo" }, { n: el.value }); putLater("concepts/" + id, () => S.concepts[id]); return; }
+  if (el.dataset.num) { const k = el.dataset.num; S.numbers[k] = Object.assign({}, S.numbers[k] || {}, { [el.dataset.f]: el.value }); putLater("settings/numbers", () => S.numbers, 800); return; }
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.plan) {
+    const f = el.dataset.plan, v = f === "rest" ? Number(el.value) : el.value;
+    if (!v && v !== 0) return;
+    const next = Object.assign({}, S.plan, { [f]: v });
+    if (next.target <= next.start) { el.value = S.plan[f]; return; }
+    S.plan = next; planCache = null; put("settings/plan", S.plan); el.blur(); render();
+  }
+});
+
+/* ============ BOOT ============ */
+go();
+(async () => {
+  if (!window.claude || typeof window.claude.use !== "function") return;
+  window.claude.use("sample").then(s => { if (s) { coach = s; rerender(); } }).catch(() => {});
+  try { db = await window.claude.use("db"); } catch (e) { db = null; }
+  if (!db) { setSync("local"); return; }
+  setSync("connecting");
+  let confirmed = false;
+  const timer = setTimeout(() => { if (!confirmed) setSync("slow"); }, 10000);
+  const ok = meta => { if (meta && !meta.fromCache && !confirmed) { confirmed = true; clearTimeout(timer); setSync("synced"); } };
+  const fail = () => { clearTimeout(timer); setSync("local"); };
+  const coll = (name, target) => db.collection(name).onSnapshot(snap => {
+    snap.docChanges().forEach(ch => { if (ch.type === "removed") delete S[target][ch.doc.id]; else S[target][ch.doc.id] = Object.assign({}, ch.doc.data()); });
+    saveLocal(); ok(snap.metadata); rerender();
+  }, fail);
+  coll("concepts", "concepts"); coll("days", "days"); coll("skills", "skills");
+  db.doc("settings/plan").onSnapshot(d => { if (d.exists) { S.plan = Object.assign({}, DEFAULT_PLAN, d.data()); planCache = null; } saveLocal(); ok(d.metadata); rerender(); }, fail);
+  db.doc("settings/numbers").onSnapshot(d => { if (d.exists) S.numbers = Object.assign({}, d.data()); saveLocal(); rerender(); }, fail);
+})();
+</script>
+
+</body></html>
