@@ -1,5 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Placement Prep Desk</title>
+<!doctype html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Placement Prep Desk</title><meta name="description" content="Daily placement prep for strategy, marketing and founder's office roles: concepts, drills, sectors and progress."><meta name="theme-color" content="#16181D"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Prep Desk"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -287,6 +286,19 @@ table.dash td.src { font-size: 13px; color: var(--muted); }
 .mprog { height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .mprog i { display: block; height: 100%; background: var(--accent); transition: width .2s ease; }
 .mscore { font-family: var(--font-display); font-size: 54px; font-weight: 800; line-height: 1; }
+.alog { display: flex; flex-direction: column; }
+.alog details { border-top: 1px solid var(--line); padding: 10px 0; }
+.alog details:first-child { border-top: 0; }
+.alog summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; }
+.alog summary::-webkit-details-marker { display: none; }
+.alog summary b { font-weight: 600; font-size: 14px; }
+.alog summary span { font-size: 12.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.alog .a { white-space: pre-wrap; font-size: 14px; margin: 8px 0 0; background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
+.alog .f { white-space: pre-wrap; font-size: 13.5px; margin: 8px 0 0; border-left: 3px solid var(--mark); padding-left: 10px; color: var(--muted); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 60; background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; box-shadow: var(--shadow); max-width: calc(100% - 32px); }
+@media (min-width: 861px) { .toast { bottom: 28px; } }
+.filebtn { position: relative; overflow: hidden; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 
@@ -545,8 +557,13 @@ const VIEWS = [["today","Today"],["syllabus","Syllabus"],["sectors","Sectors"],[
 /* ============ STATE ============ */
 const LS = "prepdesk-v1";
 const DEFAULT_PLAN = { start: "2026-12-08", target: "2027-01-16", rest: 0 };
-let S = { concepts: {}, days: {}, skills: {}, plan: Object.assign({}, DEFAULT_PLAN), numbers: {} };
+let S = { concepts: {}, days: {}, skills: {}, plan: Object.assign({}, DEFAULT_PLAN), numbers: {}, answers: {} };
+const IS_WEB = !(window.claude && typeof window.claude.use === "function");
 try { const j = JSON.parse(localStorage.getItem(LS) || "null"); if (j && typeof j === "object") { S = Object.assign(S, j); S.plan = Object.assign({}, DEFAULT_PLAN, j.plan || {}); } } catch (e) {}
+if (!S.answers || typeof S.answers !== "object") S.answers = {};
+if (!S.skills || !Object.keys(S.skills).length) { S.skills = {}; [["structuring",2],["hypothesis",2],["case-math",2],["sizing",3],["synthesis",2],["topdown",2],["pei",1],["presence",3],["slides",3],["statements",3],["unitecon",4],["breadth",2],["frameworks",2],["gtm",4],["perfmkt",4],["insight",3],["zerotoone",4],["aileverage",4],["valuation",1]].forEach(x => { S.skills[x[0]] = { lvl: x[1], at: "2026-09-06" }; }); }
+function toast(msg) { let el = document.getElementById("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); } el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2600); }
+async function copyText(text) { try { await navigator.clipboard.writeText(text); return true; } catch (e) { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove(); return ok; } }
 let db = null, coach = null, syncState = "local";
 let lsTimer = null;
 function saveLocal() { clearTimeout(lsTimer); lsTimer = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }, 200); }
@@ -623,7 +640,7 @@ function renderShell() {
   $("#side-foot").innerHTML = '<div class="big">' + (left >= 0 ? left : 0) + '</div><div>days to ' + esc(fmtShort(S.plan.target)) + '</div>' + syncHTML();
 }
 function syncHTML() {
-  const m = { synced: ["ok","Synced"], connecting: ["","Connecting…"], slow: ["warn","Can't reach sync yet"], local: ["","Saved on this device"] }[syncState] || ["","Saved on this device"];
+  const m = { synced: ["ok","Synced"], connecting: ["","Connecting…"], slow: ["warn","Can't reach sync yet"], local: ["", IS_WEB ? "Saved in this browser" : "Saved on this device"] }[syncState] || ["","Saved on this device"];
   return '<span class="sync ' + m[0] + '"><i></i>' + m[1] + "</span>";
 }
 function setSync(s) { syncState = s; const f = $("#side-foot"); if (f) renderShell(); }
@@ -671,11 +688,16 @@ function drillList(t) {
   ];
 }
 function coachBlock(key, role, prompt) {
-  if (!coach) return "";
-  const out = coachOut[key];
-  return '<div class="coach" data-key="' + key + '"><label class="muted" for="ans-' + key + '" style="font-size:13px;font-weight:600">Your structure or answer</label>' +
-    '<textarea class="field" id="ans-' + key + '" data-draft="' + key + '" placeholder="Type your structure, or the answer you would say out loud">' + esc(draft[key] || "") + '</textarea>' +
-    '<div class="row-actions" style="margin-top:8px"><button class="btn primary" data-act="coach" data-key="' + key + '" data-role="' + esc(role) + '" data-q="' + esc(prompt) + '">Get feedback</button><button class="btn" data-act="model" data-key="' + key + '" data-role="' + esc(role) + '" data-q="' + esc(prompt) + '">Show a strong answer</button></div>' +
+  const saved = S.answers[key] || {};
+  const out = coachOut[key] || saved.fb;
+  const val = draft[key] != null ? draft[key] : (saved.a || "");
+  const btns = coach
+    ? '<button class="btn primary" data-act="coach" data-key="' + key + '" data-role="' + esc(role) + '" data-q="' + esc(prompt) + '">Get feedback</button><button class="btn" data-act="model" data-key="' + key + '" data-role="' + esc(role) + '" data-q="' + esc(prompt) + '">Show a strong answer</button>'
+    : '<button class="btn primary" data-act="copyfb" data-key="' + key + '" data-role="' + esc(role) + '" data-q="' + esc(prompt) + '">Copy for feedback</button><button class="btn" data-act="copymodel" data-key="' + key + '" data-role="' + esc(role) + '" data-q="' + esc(prompt) + '">Copy for a strong answer</button><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>';
+  return '<div class="coach" data-key="' + key + '"><label class="muted" for="ans-' + key + '" style="font-size:13px;font-weight:600">Your structure or answer <span style="font-weight:500">· saved automatically</span></label>' +
+    '<textarea class="field" id="ans-' + key + '" data-draft="' + key + '" data-q="' + esc(prompt) + '" data-role="' + esc(role) + '" placeholder="Type your structure, or the answer you would say out loud">' + esc(val) + '</textarea>' +
+    '<div class="row-actions" style="margin-top:8px">' + btns + '</div>' +
+    (coach ? "" : '<p class="muted" style="margin:6px 0 0;font-size:12.5px">Copies a ready-made coaching prompt with your answer. Paste it into Claude.</p>') +
     (out ? '<div class="coach-out" id="out-' + key + '" style="margin-top:10px">' + esc(out) + "</div>" : '<div class="coach-out" id="out-' + key + '" style="margin-top:10px" hidden></div>') + "</div>";
 }
 function drillCard(dr, t) {
@@ -815,7 +837,20 @@ function renderProgress() {
     '<section class="card panel"><div class="sec-head"><h2>Skills</h2><span class="meta">' + (lastRated ? "Last rated " + esc(fmtShort(lastRated)) : "Not rated yet") + " · rate every Sunday</span></div>" +
     '<p class="muted" style="margin:0;font-size:14px">1 = can\'t do it yet, 3 = fine with time, 5 = fast and sharp under pressure. The yellow underline is your target. Rate honestly: a mock partner\'s view beats your own.</p>' +
     (gaps[0] && gaps[0][3] > 0 ? '<div><h3 style="font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:4px 0 8px">Biggest gaps</h3><ul class="focus-list">' + gaps.slice(0, 3).filter(g => g[3] > 0).map(g => "<li>" + esc(g[0]) + "<span>" + (g[1] || "–") + " → " + g[2] + "</span></li>").join("") + "</ul></div>" : "") +
-    SKILLS.map(g => '<div class="skillgroup"><h3>' + esc(g[0]) + "</h3>" + g[1].map(s => { const v = (S.skills[s[0]] || {}).lvl || 0; return '<div class="skill"><span class="nm">' + esc(s[1]) + '</span><span class="dots" role="group" aria-label="' + esc(s[1]) + ' rating">' + [1,2,3,4,5].map(n => '<button data-act="skill" data-id="' + s[0] + '" data-v="' + n + '" class="' + (n <= v ? "f" : "") + (n === s[2] ? " tg" : "") + '" aria-pressed="' + (n === v) + '" aria-label="' + n + (n === s[2] ? ", target" : "") + '">' + n + "</button>").join("") + "</span></div>"; }).join("") + "</div>").join("") + "</section>";
+    SKILLS.map(g => '<div class="skillgroup"><h3>' + esc(g[0]) + "</h3>" + g[1].map(s => { const v = (S.skills[s[0]] || {}).lvl || 0; return '<div class="skill"><span class="nm">' + esc(s[1]) + '</span><span class="dots" role="group" aria-label="' + esc(s[1]) + ' rating">' + [1,2,3,4,5].map(n => '<button data-act="skill" data-id="' + s[0] + '" data-v="' + n + '" class="' + (n <= v ? "f" : "") + (n === s[2] ? " tg" : "") + '" aria-pressed="' + (n === v) + '" aria-label="' + n + (n === s[2] ? ", target" : "") + '">' + n + "</button>").join("") + "</span></div>"; }).join("") + "</div>").join("") + "</section>" + answerLog() + backupPanel();
+}
+
+function answerLog() {
+  const list = Object.keys(S.answers).map(k => Object.assign({ k: k }, S.answers[k])).filter(x => x.a && x.a.trim()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return '<section class="card panel"><div class="sec-head"><h2>Your answers</h2><span class="meta">' + list.length + ' saved</span></div>' +
+    (list.length ? '<div class="alog">' + list.slice(0, 30).map(x => '<details><summary><b>' + esc(x.q || "Drill answer") + '</b><span>' + esc(x.at ? fmtShort(x.at) : "") + '</span></summary><p class="a">' + esc(x.a) + '</p>' + (x.fb ? '<p class="f">' + esc(x.fb) + "</p>" : "") + "</details>").join("") + "</div>" + (list.length > 30 ? '<p class="muted" style="margin:0;font-size:13px">Showing the latest 30.</p>' : "")
+      : '<p class="muted" style="margin:0;font-size:14px">Answers you type into the guesstimate, case and role drills on Today are saved here, so you can see how your structuring improves.</p>') + "</section>";
+}
+function backupPanel() {
+  if (!IS_WEB) return "";
+  return '<section class="card panel"><div class="sec-head"><h2>Backup</h2><span class="meta">Progress lives in this browser</span></div>' +
+    '<p class="muted" style="margin:0;font-size:14px">Download a backup every week. To move to another device or browser, download here and restore there.</p>' +
+    '<div class="row-actions"><button class="btn primary" data-act="backup">Download backup</button><label class="btn filebtn" for="restore-file">Restore from backup<input type="file" id="restore-file" accept="application/json,.json"></label></div></section>';
 }
 
 /* ============ RENDER: PLAN ============ */
@@ -868,20 +903,24 @@ function renderDrawer() {
     '<div class="dw"><small>Done when</small>' + esc(c.dw) + "</div>" +
     '<div class="dr-sec"><h4>Study from</h4><p>' + esc(MODULES[c.mod][1]) + "</p></div>" +
     '<div class="dr-sec"><h4><label for="note-' + c.id + '">Your notes</label></h4><textarea class="field" id="note-' + c.id + '" data-note="' + c.id + '" placeholder="Your own words, examples, numbers. Write your answer to the question above here.">' + esc(note) + "</textarea></div>" +
-    (coach ? '<div class="row-actions"><button class="btn primary" data-act="coach" data-key="c-' + c.id + '" data-src="note-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '">Get feedback on my notes</button><button class="btn" data-act="model" data-key="c-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '" data-ctx="' + esc(c.t) + '">Show a strong answer</button></div><div class="coach-out" id="out-c-' + c.id + '"' + (coachOut["c-" + c.id] ? "" : " hidden") + ">" + esc(coachOut["c-" + c.id] || "") + "</div>" : "");
+    (coach ? '<div class="row-actions"><button class="btn primary" data-act="coach" data-key="c-' + c.id + '" data-src="note-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '">Get feedback on my notes</button><button class="btn" data-act="model" data-key="c-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '" data-ctx="' + esc(c.t) + '">Show a strong answer</button></div><div class="coach-out" id="out-c-' + c.id + '"' + (coachOut["c-" + c.id] ? "" : " hidden") + ">" + esc(coachOut["c-" + c.id] || "") + "</div>" : '<div class="row-actions"><button class="btn primary" data-act="copyfb" data-key="c-' + c.id + '" data-src="note-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '">Copy notes for feedback</button><button class="btn" data-act="copymodel" data-key="c-' + c.id + '" data-role="' + esc(ROLE[c.tr]) + '" data-q="' + esc(c.q) + '" data-ctx="' + esc(c.t) + '">Copy for a strong answer</button><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>');
   $("#drawer").innerHTML = '<div class="dr-head"><span class="eyebrow">' + (c.tr === "sec" ? "Sector primer" : "Concept") + '</span><button class="btn ghost" id="dr-close" data-act="close" aria-label="Close">' + ICON.close + '</button></div><div class="dr-body">' + body + "</div>";
 }
 
 /* ============ COACH ============ */
-async function runCoach(key, role, q, answer, mode, ctx) {
-  if (!coach) return;
-  const prompt = mode === "model"
+function buildPrompt(role, q, answer, mode, ctx) {
+  return mode === "model"
     ? "You are coaching an Indian MBA student for " + role + " interviews at campus placements (MBB and Big 4 strategy arms, FMCG brand teams such as HUL and ITC, and startup founder's offices). Give a strong model answer to this interview question" + (ctx ? " on the topic '" + ctx + "'" : "") + ":\n\n" + q + "\n\nWrite it the way a top IIM candidate would say it out loud. Open with the answer or the structure, use two to four numbered buckets, include one India-specific detail and end with a so-what. Plain text, no markdown symbols or headings, under 200 words. If facts would need to be current (rates, market shares), say 'check the latest figure' instead of inventing one."
     : "You are a demanding but fair interviewer for " + role + " roles at Indian B-school placements. The candidate, an MBA student, was asked:\n\n" + q + "\n\nTheir answer or structure:\n\"\"\"\n" + answer + "\n\"\"\"\n\nGive feedback in plain text, no markdown symbols, under 170 words, in this order:\n1. Score out of 10 against a strong IIM candidate.\n2. What worked, in one line.\n3. Structure: is it MECE and specific to this client? Name the biggest gap.\n4. Insight: did they reach a so-what? Offer a sharper one.\n5. The one thing to do differently next time.\nIf the answer is too short to judge, say what's missing and give a model opening in three lines.";
+}
+async function runCoach(key, role, q, answer, mode, ctx) {
+  if (!coach) return;
+  const prompt = buildPrompt(role, q, answer, mode, ctx);
   coachOut[key] = "Thinking…"; paintOut(key);
   try {
     const r = await coach(prompt, { onText: ev => { coachOut[key] = ev.text || "Thinking…"; paintOut(key); }, cache: false });
     coachOut[key] = (r && r.text) || coachOut[key]; paintOut(key);
+    if (mode !== "model" && S.answers[key]) { S.answers[key].fb = coachOut[key]; put("answers/" + key, S.answers[key]); }
   } catch (e) {
     const code = e && e.code;
     coachOut[key] = code === "rate_limited" ? "Too many requests just now. Try again in a minute." : code === "not_granted" ? "Feedback needs permission to ask Claude. Allow it from this page's permissions, then try again." : "Couldn't get feedback this time. Try again.";
@@ -1003,6 +1042,20 @@ document.addEventListener("click", e => {
     if (a === "coach" && !ans) { coachOut[key] = "Write your structure or answer first, then ask for feedback."; paintOut(key); if (src) src.focus(); return; }
     runCoach(key, el.dataset.role, el.dataset.q, ans, a, el.dataset.ctx);
   }
+  else if (a === "copyfb" || a === "copymodel") {
+    const key = el.dataset.key, src = el.dataset.src ? document.getElementById(el.dataset.src) : document.getElementById("ans-" + key);
+    const ans = src ? src.value.trim() : "";
+    if (a === "copyfb" && !ans) { toast("Write your answer first, then copy it for feedback."); if (src) src.focus(); return; }
+    copyText(buildPrompt(el.dataset.role, el.dataset.q, ans, a === "copyfb" ? "coach" : "model", el.dataset.ctx)).then(ok => toast(ok ? "Copied. Paste it into Claude." : "Couldn't copy. Select the text and copy it yourself."));
+  }
+  else if (a === "backup") {
+    try {
+      const blob = new Blob([JSON.stringify({ app: "placement-prep", v: 1, exported: new Date().toISOString(), data: S }, null, 1)], { type: "application/json" });
+      const url = URL.createObjectURL(blob), link = document.createElement("a");
+      link.href = url; link.download = "placement-prep-backup-" + todayK() + ".json"; document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000); toast("Backup downloaded.");
+    } catch (err) { toast("Couldn't create the backup file."); }
+  }
   else if (a === "news-del") { const k = todayK(), D = day(k); D.news.splice(Number(el.dataset.i), 1); putDay(k); render(); }
   else if (a === "sylf") { sylF = el.dataset.f; document.querySelectorAll('[data-act="sylf"]').forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === sylF))); $("#syl-list").innerHTML = sylList(); }
   else if (a === "jump") { e.preventDefault(); const t = document.getElementById("tr-" + el.dataset.tr); if (!t) { sylQ = ""; sylF = "all"; render(); } const t2 = document.getElementById("tr-" + el.dataset.tr); if (t2) t2.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
@@ -1025,12 +1078,35 @@ document.addEventListener("submit", e => {
 document.addEventListener("input", e => {
   const el = e.target;
   if (el.id === "syl-q") { sylQ = el.value; $("#syl-list").innerHTML = sylList(); return; }
-  if (el.dataset.draft) { draft[el.dataset.draft] = el.value; return; }
+  if (el.dataset.draft) {
+    const k = el.dataset.draft; draft[k] = el.value;
+    const prev = S.answers[k] || {};
+    S.answers[k] = Object.assign({}, prev, { q: el.dataset.q || prev.q || "", role: el.dataset.role || prev.role || "", a: el.value, at: todayK(), ts: Date.now() });
+    putLater("answers/" + k, () => S.answers[k]);
+    return;
+  }
   if (el.dataset.note) { const id = el.dataset.note; S.concepts[id] = Object.assign({}, S.concepts[id] || { s: "todo" }, { n: el.value }); putLater("concepts/" + id, () => S.concepts[id]); return; }
   if (el.dataset.num) { const k = el.dataset.num; S.numbers[k] = Object.assign({}, S.numbers[k] || {}, { [el.dataset.f]: el.value }); putLater("settings/numbers", () => S.numbers, 800); return; }
 });
 document.addEventListener("change", e => {
   const el = e.target;
+  if (el.id === "restore-file") {
+    const f = el.files && el.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const j = JSON.parse(r.result), d = j && j.app === "placement-prep" ? j.data : null;
+        if (!d || typeof d !== "object" || !d.concepts) throw new Error("bad");
+        ["concepts", "days", "skills", "numbers", "answers"].forEach(k => { if (d[k] && typeof d[k] === "object") S[k] = d[k]; });
+        if (d.plan) { S.plan = Object.assign({}, DEFAULT_PLAN, d.plan); planCache = null; }
+        try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e2) {}
+        toast("Progress restored from " + (j.exported || "backup").slice(0, 10) + "."); render();
+      } catch (err) { toast("That file isn't a Prep Desk backup."); }
+      el.value = "";
+    };
+    r.readAsText(f);
+    return;
+  }
   if (el.dataset.plan) {
     const f = el.dataset.plan, v = f === "rest" ? Number(el.value) : el.value;
     if (!v && v !== 0) return;
@@ -1042,6 +1118,7 @@ document.addEventListener("change", e => {
 
 /* ============ BOOT ============ */
 go();
+if (IS_WEB && "serviceWorker" in navigator && location.protocol === "https:") { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); }); }
 (async () => {
   if (!window.claude || typeof window.claude.use !== "function") return;
   window.claude.use("sample").then(s => { if (s) { coach = s; rerender(); } }).catch(() => {});
@@ -1056,7 +1133,7 @@ go();
     snap.docChanges().forEach(ch => { if (ch.type === "removed") delete S[target][ch.doc.id]; else S[target][ch.doc.id] = Object.assign({}, ch.doc.data()); });
     saveLocal(); ok(snap.metadata); rerender();
   }, fail);
-  coll("concepts", "concepts"); coll("days", "days"); coll("skills", "skills");
+  coll("concepts", "concepts"); coll("days", "days"); coll("skills", "skills"); coll("answers", "answers");
   db.doc("settings/plan").onSnapshot(d => { if (d.exists) { S.plan = Object.assign({}, DEFAULT_PLAN, d.data()); planCache = null; } saveLocal(); ok(d.metadata); rerender(); }, fail);
   db.doc("settings/numbers").onSnapshot(d => { if (d.exists) S.numbers = Object.assign({}, d.data()); saveLocal(); rerender(); }, fail);
 })();
