@@ -175,6 +175,15 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.01e
 .pchip em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pchip.on { opacity: .5; text-decoration: line-through; }
 
+.practice { padding: 0 16px 14px 50px; margin-top: -4px; }
+.practice .q { margin: 0; font-size: 15px; font-weight: 500; }
+.practice .hint { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.practice .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; margin-right: 4px; vertical-align: 1px; }
+.practice ol.qs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.practice details.ans { margin-top: 8px; font-size: 13.5px; }
+.practice details.ans summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.practice details.ans ol { margin-top: 6px; color: var(--ok); font-weight: 600; }
+.on + .practice { opacity: .55; }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(90px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--surface); padding: 9px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; z-index: 30; max-width: calc(100% - 32px); }
 @media (min-width: 821px) { .toast { bottom: 24px; } }
 </style>
@@ -235,6 +244,34 @@ const DOMAINS = [
 
 
 const HABITS = [["math", "Mental math, 15 min"], ["guess", "One guesstimate, out loud"], ["case", "One case, out loud"], ["news", "Business news, with one so-what"]];
+const GUESS = ["How many cups of chai are sold in Mumbai each day?", "How many two-wheelers are sold in India each year?", "What is the annual sunscreen market in urban India, in ₹ crore?", "How many food delivery orders does Bengaluru place on a weekday?", "What is the monthly revenue of a Third Wave Coffee café in Gurugram?", "How many weddings happen in India each year?", "How many smartphones are sold in India each year?", "What is the annual revenue of one multiplex screen?", "How many diapers are used in India each day?", "How many dark stores does quick commerce need to cover Delhi NCR?", "What is the Delhi Metro's daily ticket revenue?", "How many hair salons are there in Mumbai?", "What is the market for packaged pet food in India?", "How many flights take off from Delhi airport each day?", "How many litres of paint are sold in India each year?", "How much does a busy QSR outlet in Cyber Hub take in a day?", "How many active gym memberships are there in Gurugram?", "How many EV charging points will Bengaluru need by 2030?", "How many laptops are sold in India each year?", "What is the annual market for JEE coaching, in ₹ crore?", "How many tubes of toothpaste are sold in India each year?", "How many delivery riders work for food and quick-commerce apps in India?", "How many UPI payments does a busy kirana take in a day?", "How much is spent on IPL advertising in one season?", "How many ATMs does India need?"];
+const CASES = [["Profitability", "A Mumbai QSR chain grew revenue 15% but profit fell 20% in two years. Find out why and fix it."], ["Market entry", "Should a European premium coffee chain enter India, and if so, how?"], ["Growth", "A regional dairy cooperative wants to double revenue in five years. Build the plan."], ["Pricing", "A new OTT platform is launching in India. How should it price?"], ["Due diligence", "A PE fund wants to buy a chain of 60 diagnostic labs in North India. Should it?"], ["Cost", "An FMCG company's reverse-logistics cost has risen 30% in a year. Diagnose and fix."], ["AI", "Should a large private bank use generative AI in customer service? Where first?"], ["Profitability", "A private bank's credit-card business is losing money. Why?"], ["Market entry", "Should an Indian quick-commerce company expand to Tier-2 cities?"], ["Launch", "Should a large two-wheeler maker launch an electric scooter now?"], ["Turnaround", "A diversified industrial group's margins have fallen for three years. Design a turnaround."], ["Unusual", "Should a famous temple charge an entry fee?"], ["Profitability", "An airline's profit per flight has halved in two years. Diagnose."], ["Market entry", "Should a building-materials company enter the bath-fittings market?"], ["Growth", "A listed paint company wants to grow beyond paints. Where should it go?"], ["Pricing", "A pharma company's best-selling drug goes off patent next year. What's the pricing strategy?"], ["M&A", "An FMCG major wants to acquire a fast-growing D2C snack brand. Should it, and at what price?"], ["Cost", "A hospital chain's cost per bed is rising faster than revenue. What do you do?"], ["AI", "A retailer wants AI-based demand forecasting. Build the business case."], ["Unusual", "How would you reduce traffic congestion in Gurugram?"], ["Profitability", "A cement company in North India has falling margins. Why?"], ["Launch", "Launch a ready-to-drink cold coffee brand in India."], ["Growth", "An edtech company's growth has stalled. How does it restart?"], ["Market entry", "Should a large FMCG company enter the pet-food market?"], ["Operations", "An e-commerce firm has a 25% return-to-origin rate on cash-on-delivery orders. Fix it."], ["M&A", "A telecom operator is considering buying a fibre broadband company. Should it?"], ["Turnaround", "A state road transport corporation is loss-making. What would you do?"], ["Unusual", "Should the IPL add two more teams?"], ["Profitability", "A D2C skincare brand's contribution margin turned negative after it scaled ads. Diagnose."], ["Growth", "A jewellery brand wants to win Gen Z customers without losing its core buyers."], ["Marketing", "Sales of a shampoo brand fell 15% in rural India. Diagnose."], ["Marketing", "Revive a heritage biscuit brand for Gen Z."], ["Founder's office", "CAC is up 25% week on week at a D2C brand. What do you check first?"], ["Founder's office", "Runway is nine months. Should the startup raise now or in six months?"]];
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const dayNo = k => Math.floor(parseK(k).getTime() / 864e5 + 0.5);
+const fmtN = n => Number(n).toLocaleString("en-IN", { maximumFractionDigits: 1 });
+function mathSet(k) {
+  const r = rng(dayNo(k) * 7919), pick = a => a[Math.floor(r() * a.length)];
+  const gens = [
+    () => { const p = pick([5, 12, 15, 18, 24, 35, 45, 65]), b = (2 + Math.floor(r() * 90)) * 100; return [p + "% of " + fmtN(b), fmtN(p * b / 100)]; },
+    () => { const a = (2 + Math.floor(r() * 8)) * 100, g = pick([-25, -20, -12, 8, 12, 15, 20, 25, 40, 60]); return ["Sales went from " + fmtN(a) + " to " + fmtN(a * (1 + g / 100)) + ". Percent change?", g + "%"]; },
+    () => { const f = pick([6, 8, 9, 12, 15, 18]), m = pick([30, 40, 50, 60, 75, 100]), p = pick([200, 250, 300, 400, 500]); return ["Fixed costs ₹" + f + " lakh a month. Price ₹" + p + ", variable cost ₹" + (p - m) + ". Breakeven units a month?", fmtN(f * 1e5 / m)]; },
+    () => { const c = pick([1.2, 2.4, 3.6, 4.5, 6]), n = pick([20000, 30000, 40000, 60000, 75000]); return ["₹" + c + " crore of revenue from " + fmtN(n) + " customers. Revenue per customer?", "₹" + fmtN(c * 1e7 / n)]; },
+    () => { const i = pick([24, 30, 36, 48, 60]), m = pick([1.5, 2, 2.4, 3, 4]); return ["₹" + i + " lakh invested, ₹" + m + " lakh profit a month. Payback in months?", fmtN(i / m)]; },
+    () => { const b = pick([200, 400, 500, 800]), g = pick([10, 15, 20, 25]); return ["₹" + b + " crore growing " + g + "% a year for 2 years. Value?", "₹" + fmtN(b * Math.pow(1 + g / 100, 2)) + " crore"]; },
+    () => { const c = pick([40, 60, 80, 120]), k2 = pick([0.25, 0.5, 1]); const pr = c * (1 + k2); return ["Cost ₹" + c + ", price ₹" + fmtN(pr) + ". Margin on price?", fmtN((pr - c) / pr * 100) + "%"]; },
+    () => { const a = 12 + Math.floor(r() * 80), b = pick([150, 250, 1200, 2500, 4500]); return [a + " × " + fmtN(b), fmtN(a * b)]; }
+  ];
+  const order = gens.map((g, i) => [r(), i]).sort((x, y) => x[0] - y[0]).slice(0, 5).map(x => gens[x[1]]());
+  return order;
+}
+function practiceDetail(key, k) {
+  const n = dayNo(k);
+  if (key === "math") { const qs = mathSet(k); return '<ol class="qs">' + qs.map(q => "<li>" + esc(q[0]) + "</li>").join("") + '</ol><details class="ans"><summary>Show answers</summary><ol class="qs">' + qs.map(q => "<li>" + esc(q[1]) + "</li>").join("") + "</ol></details>"; }
+  if (key === "guess") return '<p class="q">' + esc(GUESS[n % GUESS.length]) + '</p><p class="hint">Clarify scope, pick top-down or bottom-up, segment, round, then sanity-check. About 5 minutes.</p>';
+  if (key === "case") { const c = CASES[(n * 7) % CASES.length]; return '<p class="q"><span class="tag">' + esc(c[0]) + "</span> " + esc(c[1]) + '</p><p class="hint">Clarify, structure in 60 seconds, go deep on one branch, then close with your answer, three reasons and one risk.</p>'; }
+  if (key === "news") return '<p class="hint">Pick one business headline from today. Say what happened, then which company should do what because of it.</p>';
+  return "";
+}
 const REVIEW = [["revise", "Revise everything you ticked this week"], ["catch", "Clear the carried-over concepts"], ["mock", "One full case with a friend"]];
 
 /* ---------- derived ---------- */
@@ -318,7 +355,7 @@ function row(id, right) {
   const x = BYID[id], on = !!S.done[id], d = DOM[x.d];
   return '<li><label class="item' + (on ? " on" : "") + '" for="c-' + id + '" style="--dc:var(--d-' + x.d + ')"><input type="checkbox" id="c-' + id + '" data-id="' + id + '"' + (on ? " checked" : "") + '><span class="t"><b>' + esc(x.t) + '</b><small><span class="dot"></span>' + esc(d.name) + " · " + esc(x.g) + '</small></span><span class="r">' + (right || "") + "</span></label></li>";
 }
-function hrow(key, label, on) { return '<li><label class="item' + (on ? " on" : "") + '" for="h-' + key + '"><input type="checkbox" id="h-' + key + '" data-habit="' + key + '"' + (on ? " checked" : "") + '><span class="t"><b>' + esc(label) + '</b></span><span class="r"></span></label></li>'; }
+function hrow(key, label, on) { const det = practiceDetail(key, today()); return '<li><label class="item' + (on ? " on" : "") + '" for="h-' + key + '"><input type="checkbox" id="h-' + key + '" data-habit="' + key + '"' + (on ? " checked" : "") + '><span class="t"><b>' + esc(label) + '</b></span><span class="r"></span></label>' + (det ? '<div class="practice">' + det + "</div>" : "") + "</li>"; }
 
 /* ---------- Today ---------- */
 function viewToday() {
