@@ -309,6 +309,93 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.55; }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; z-index: 50; max-width: calc(100% - 32px); box-shadow: var(--shadow); }
 @media (max-width: 860px) { .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Feedback, answers and practice */
+.ansbox { display: flex; flex-direction: column; gap: 10px; }
+.ta-wrap { position: relative; }
+.ta-wrap textarea { min-height: 96px; padding-right: 48px; line-height: 1.55; resize: vertical; }
+.ansbox.dark textarea { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.ansbox.dark textarea::placeholder { color: rgba(255, 255, 255, .5); }
+.ansbox.dark textarea:focus { outline-color: #fff; }
+.question .btn.primary { background: #fff; color: var(--ink); border-color: #fff; }
+.question .btn.primary:hover { background: #EDEDE9; }
+.mic { position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.mic svg { width: 17px; height: 17px; }
+.mic.on { background: #D93636; border-color: #D93636; color: #fff; animation: pulse 1.4s ease-in-out infinite; }
+.partial { font-size: 13.5px; color: var(--muted); font-style: italic; }
+.ansbox.dark .partial { color: rgba(255, 255, 255, .7); }
+.busy { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.busy.pad { padding: 14px 18px; }
+.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; display: inline-block; flex: none; animation: spin .8s linear infinite; vertical-align: -3px; opacity: .8; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.fb-err { font-size: 13.5px; font-weight: 600; color: #B42318; background: #FDECEA; border-radius: 9px; padding: 9px 12px; }
+.fb { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.fb-top { display: flex; gap: 12px; align-items: center; }
+.fb-top p { font-weight: 600; font-size: 15px; line-height: 1.45; font-family: var(--font-body); }
+.score { flex: none; display: inline-flex; align-items: baseline; gap: 1px; border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.score b { font-family: var(--font-display); font-size: 24px; line-height: 1; }
+.score.sm { padding: 2px 8px; border-radius: 7px; }
+.score.sm b { font-size: 14px; }
+.score.hi { background: var(--ok-soft); color: var(--ok); }
+.score.mid { background: var(--warn-soft); color: var(--warn); }
+.score.lo { background: #FDECEA; color: #B42318; }
+.fb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 620px) { .fb-cols { grid-template-columns: 1fr; } }
+.fb h4 { font-family: var(--font-body); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.fb ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.fb-better, .mdl { font-size: 14.5px; }
+.fb-better summary, .mdl summary { cursor: pointer; font-weight: 700; font-size: 13.5px; }
+.fb-better p, .mdl p { margin-top: 8px; white-space: pre-wrap; line-height: 1.6; border-left: 3px solid var(--mark); padding-left: 12px; }
+.ansbox.dark .mdl { color: #fff; }
+.hist { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: rgba(255, 255, 255, .72); }
+.hist i { font-style: normal; opacity: .6; }
+.follow .lede { font-weight: 600; }
+.pq .ansbox { margin-top: 10px; }
+.qs.math li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 3px 0; }
+.qs.math label { cursor: text; }
+.mrow2 { display: inline-flex; align-items: center; gap: 6px; }
+.field.ma { width: 112px; padding: 5px 9px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.field.ma.ok { border-color: var(--ok); background: var(--ok-soft); }
+.field.ma.bad { border-color: #E5A29A; background: #FDECEA; }
+.tick { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.tick.ok { color: var(--ok); display: inline-flex; } .tick.ok svg { width: 16px; height: 16px; }
+.tick.bad { color: #B42318; }
+.cta-card { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; background: var(--mark-soft); border-color: #F2DC7A; }
+.cta-card h3 { font-size: 20px; font-weight: 800; }
+.wrow, .mrow { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 11px 18px; border-top: 1px solid var(--line-2); text-decoration: none; width: 100%; text-align: left; background: none; border-left: 0; border-right: 0; border-bottom: 0; }
+.rows > li:first-child > .wrow, .rows > li:first-child > .mrow { border-top: 0; }
+.wrow:hover, .mrow:hover { background: var(--surface-2); }
+.wrow b, .mrow b { font-weight: 600; display: block; }
+.wrow small, .mrow small { color: var(--muted); font-size: 12.5px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mrow .score, .wrow .score { justify-content: center; }
+.mdet { padding: 4px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+.start { display: flex; flex-direction: column; gap: 14px; }
+.start h2 { font-size: 19px; font-weight: 800; }
+.tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .tracks { grid-template-columns: 1fr; } }
+.tracks button { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 11px; padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
+.tracks button span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.tracks button:hover { border-color: var(--faint); }
+.tracks button[aria-checked="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); background: var(--surface-2); }
+.mock { overflow: hidden; }
+.chat { display: flex; flex-direction: column; gap: 12px; padding: 4px 18px 16px; max-height: min(58vh, 560px); overflow-y: auto; }
+.chat.flat { max-height: none; padding: 8px 0 0; }
+.msg { display: flex; flex-direction: column; gap: 3px; max-width: 86%; }
+.msg span { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.msg p { white-space: pre-wrap; padding: 10px 13px; border-radius: 12px; font-size: 14.5px; line-height: 1.55; }
+.msg.ai p { background: var(--surface-2); border: 1px solid var(--line); border-top-left-radius: 4px; }
+.msg.me { align-self: flex-end; align-items: flex-end; }
+.msg.me p { background: var(--ink); color: #fff; border-top-right-radius: 4px; }
+.chatbox { border-top: 1px solid var(--line); padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 10px; background: var(--surface-2); }
+.mock .fb-err { margin: 0 18px 12px; }
+.setup { display: flex; flex-direction: column; gap: 8px; border-color: var(--ink); }
+.setup h2 { font-size: 19px; font-weight: 800; }
+.setup ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.keyrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.keyrow .field { flex: 1 1 240px; width: auto; font-family: var(--font-mono); font-size: 13px; }
+.side-card .sync a { color: inherit; }
+button:disabled { opacity: .5; cursor: not-allowed; }
 </style>
 </head>
 <body>
@@ -1255,17 +1342,20 @@ const ICON = {
   video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg>',
   ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>',
   copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>',
+  practice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>',
   back: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'
 };
-const VIEWS = [["today", "Today"], ["syllabus", "Syllabus"], ["library", "Library"], ["progress", "Progress"], ["plan", "Plan"]];
+const VIEWS = [["today", "Today"], ["syllabus", "Syllabus"], ["practice", "Practice"], ["progress", "Progress"], ["plan", "Plan"], ["library", "Library"]];
 
 /* ---------- state ---------- */
 const LS = "placement-prep-v3";
 const DEFAULT_PLAN = { start: "2026-12-08", end: "2027-01-16", rest: 0 };
-let S = { c: {}, days: {}, plan: Object.assign({}, DEFAULT_PLAN), timer: null };
+let S = { c: {}, days: {}, plan: Object.assign({}, DEFAULT_PLAN), timer: null, mocks: {} };
 try {
   const j = JSON.parse(localStorage.getItem(LS) || "null");
-  if (j && typeof j === "object") { S.c = j.c || {}; S.days = j.days || {}; S.plan = Object.assign({}, DEFAULT_PLAN, j.plan || {}); S.timer = j.timer || null; }
+  if (j && typeof j === "object") { S.c = j.c || {}; S.days = j.days || {}; S.plan = Object.assign({}, DEFAULT_PLAN, j.plan || {}); S.timer = j.timer || null; S.mocks = j.mocks || {}; }
   else {
     const v2 = JSON.parse(localStorage.getItem("placement-prep-v2") || "null");
     if (v2 && typeof v2 === "object") {
@@ -1366,11 +1456,11 @@ setInterval(paintTimers, 1000);
 
 /* ---------- shell ---------- */
 let route = "today";
-function navHTML(cls) { const base = route.startsWith("c-") ? "syllabus" : route; return VIEWS.map(v => '<a class="' + cls + '" href="#' + v[0] + '"' + (base === v[0] ? ' aria-current="page"' : "") + ">" + ICON[v[0]] + "<span>" + v[1] + "</span></a>").join(""); }
+function navHTML(cls) { const base = route.startsWith("c-") ? "syllabus" : route; return VIEWS.filter(v => cls || v[0] !== "library").map(v => '<a class="' + cls + '" href="#' + v[0] + '"' + (base === v[0] ? ' aria-current="page"' : "") + ">" + ICON[v[0]] + "<span>" + v[1] + "</span></a>").join(""); }
 function renderSide() {
   $("#side-nav").innerHTML = navHTML("nav"); $("#tabbar").innerHTML = navHTML("");
   const left = Math.max(0, between(today(), S.plan.end)), done = doneOf(ITEMS);
-  $("#side-card").innerHTML = '<div><div class="big">' + left + '</div>days to ' + esc(short(S.plan.end)) + '</div><div class="bar"><i style="width:' + (100 * done / TOTAL) + '%"></i></div><div class="row2"><span>Concepts done</span><b>' + done + "/" + TOTAL + '</b></div><div class="row2"><span>Streak</span><b>' + streak() + (streak() === 1 ? " day" : " days") + '</b></div><span class="sync' + (synced ? " ok" : "") + '"><i></i>' + esc(syncLabel) + "</span>";
+  $("#side-card").innerHTML = '<div><div class="big">' + left + '</div>days to ' + esc(short(S.plan.end)) + '</div><div class="bar"><i style="width:' + (100 * done / TOTAL) + '%"></i></div><div class="row2"><span>Concepts done</span><b>' + done + "/" + TOTAL + '</b></div><div class="row2"><span>Streak</span><b>' + streak() + (streak() === 1 ? " day" : " days") + '</b></div><span class="sync' + (synced ? " ok" : "") + '"><i></i>' + esc(syncLabel) + "</span>" + '<span class="sync' + (aiReady() ? " ok" : "") + '"><i></i>' + (AI.sample ? "Feedback by Claude" : AI.key ? "Feedback by your API key" : '<a href="#plan-settings">Feedback is off</a>') + "</span>";
 }
 function ring(n, total, label, big) {
   const r = 40, c = 2 * Math.PI * r, f = total ? Math.min(1, n / total) : 0;
@@ -1409,10 +1499,14 @@ function mathSet(k) {
 }
 function practiceDetail(key, k) {
   const n = dayNo(k);
-  if (key === "math") { const qs = mathSet(k); return '<ol class="qs">' + qs.map(q => "<li>" + esc(q[0]) + "</li>").join("") + '</ol><details class="ans"><summary>Show answers</summary><ol class="qs">' + qs.map(q => "<li>" + esc(q[1]) + "</li>").join("") + "</ol></details>"; }
-  if (key === "guess") return '<p class="q">' + esc(GUESS[n % GUESS.length]) + '</p><p class="hint">Clarify scope, pick top-down or bottom-up, segment, round, then sanity-check. About 5 minutes.</p>';
-  if (key === "case") { const c = CASES[(n * 7) % CASES.length]; return '<p class="q"><span class="tag">' + esc(c[0]) + "</span> " + esc(c[1]) + '</p><p class="hint">Clarify, structure in 60 seconds, go deep on one branch, then close with your answer, three reasons and one risk.</p>'; }
-  if (key === "news") return '<p class="hint">Pick one business headline from today. Say what happened, then which company should do what because of it.</p>';
+  if (key === "math") {
+    const qs = mathSet(k), D = S.days[k] || {}, ma = D.ma || [], mr = D.mr || [], checked = mr.length === qs.length, right = mr.filter(Boolean).length;
+    return '<ol class="qs math">' + qs.map((q, i) => '<li><label for="ma-' + i + '">' + esc(q[0]) + '</label><span class="mrow2"><input class="field ma' + (checked ? (mr[i] ? " ok" : " bad") : "") + '" id="ma-' + i + '" data-ma="' + i + '" inputmode="decimal" autocomplete="off" placeholder="Answer" value="' + esc(ma[i] || "") + '">' + (checked ? (mr[i] ? '<span class="tick ok">' + ICON.check + "</span>" : '<span class="tick bad">' + esc(q[1]) + "</span>") : "") + "</span></li>").join("") + "</ol>" +
+      '<div class="btns" style="margin-top:8px"><button type="button" class="btn" data-act="mcheck">' + (checked ? "Check again" : "Check my answers") + "</button>" + (checked ? '<span class="score sm ' + scoreCls(right * 2) + '"><b>' + right + "</b>/" + qs.length + "</span>" : '<span class="muted" style="font-size:12.5px">Work it out in your head first. ₹ signs, commas, %, lakh and crore are fine.</span>') + "</div>";
+  }
+  if (key === "guess") return '<p class="q">' + esc(GUESS[n % GUESS.length]) + '</p><p class="hint">Clarify scope, pick top-down or bottom-up, segment, round, then sanity-check. About 5 minutes. Then type your tree and number.</p>' + answerHTML("daily:guess", { rows: 4, ph: "Scope, approach, segments, assumptions, the maths, final number, sanity check." });
+  if (key === "case") { const c = CASES[(n * 7) % CASES.length]; return '<p class="q"><span class="tag">' + esc(c[0]) + "</span> " + esc(c[1]) + '</p><p class="hint">Clarify, structure in 60 seconds, go deep on one branch, then close with your answer, three reasons and one risk.</p>' + answerHTML("daily:case", { rows: 5, ph: "Clarifying questions, your structure, hypothesis, and your recommendation." }); }
+  if (key === "news") return '<p class="hint">Pick one business headline from today. Say what happened, then which company should do what because of it.</p>' + answerHTML("daily:news", { rows: 3, ph: "The headline in one line. Then: so what, for which company, and what should it do?", model: false });
   return "";
 }
 
@@ -1452,7 +1546,10 @@ function viewToday() {
   html += '<section class="card"><div class="head"><h2>Revise today</h2><span class="meta">' + revs.length + ' due</span></div>' +
     (revs.length ? '<ul class="rows">' + revs.map(x => { const n = (rec(x.id).r || 0) + 1; return '<li><div class="row" style="--dc:var(--d-' + x.d + ')"><span class="st done">' + ICON.check + '</span><a class="body" href="#c-' + x.id + '"><span class="title">' + esc(x.t) + '</span><span class="src">Revision ' + n + " of 3 · reread your notes, answer the question out loud</span></a><span class=\"right\"><button class=\"btn\" type=\"button\" data-act=\"revised\" data-id=\"" + x.id + '">Revised</button></span></div></li>'; }).join("") + "</ul>"
       : '<p class="empty">Finished concepts come back here 2, 7 and 21 days later so they stick.</p>') + "</section>";
-  html += '<section class="card pad"><div class="eyebrow">How to study a concept</div><ol style="margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px"><li>Open the guide and press <b>Start</b> on the timer.</li><li>Read the source it names; write three lines in Notes.</li><li>Answer the interview question out loud.</li><li>Tick the points you can explain, then mark it done.</li></ol></section>';
+  const ws = weakSpots();
+  html += '<section class="card pad cta-card"><div class="eyebrow">Practice</div><h3>Mock interview</h3><p class="muted" style="font-size:14px">Claude plays the interviewer: a case, a guesstimate or rapid-fire questions, then a scorecard.</p><a class="btn primary" href="#practice">' + ICON.practice + ' Start one</a></section>';
+  if (ws.length) html += '<section class="card"><div class="head"><h2>Redo these answers</h2><span class="meta">' + ws.length + '</span></div><ul class="rows">' + ws.slice(0, 3).map(o => '<li><a class="wrow" href="#c-' + o.x.id + '"><span class="score sm ' + scoreCls(o.s) + '"><b>' + o.s + "</b></span><span><b>" + esc(o.x.t) + "</b><small>Last tried " + esc(short(o.d)) + "</small></span></a></li>").join("") + "</ul></section>";
+  html += '<section class="card pad"><div class="eyebrow">How to study a concept</div><ol style="margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px"><li>Open the guide and press <b>Start</b> on the timer.</li><li>Read the source it names; write three lines in Notes.</li><li>Answer the interview question out loud, type the gist and get feedback.</li><li>Tick the points you can explain, then mark it done.</li></ol></section>';
   html += "</div></div>";
   return html;
 }
@@ -1477,9 +1574,12 @@ function viewConcept(id) {
     main += '<section class="card sec"><h2>What it is</h2><p class="lede">' + esc(c[0]) + '</p><p class="example">' + esc(c[1]) + "</p></section>";
     main += '<section class="card sec"><h2>What to cover · ' + ticked.length + " of " + points.length + ' learned</h2><ul class="points">' + points.map((p, k) => { const on = ticked.indexOf(k) >= 0; return '<li><label class="' + (on ? "on" : "") + '" for="pk-' + k + '"><input type="checkbox" id="pk-' + k + '" data-pk="' + k + '"' + (on ? " checked" : "") + "><span>" + esc(p) + "</span></label></li>"; }).join("") + '</ul><p class="muted" style="font-size:13px">Tick a point once you can explain it without looking.</p></section>';
   }
-  if (q && coach) main += '<section class="question"><span class="eyebrow">Interview question · answer out loud</span><p>' + esc(q) + '</p><div class="btns"><button class="btn" type="button" data-act="fb" data-mode="score" data-id="' + id + '">Get feedback on my notes</button><button class="btn" type="button" data-act="fb" data-mode="model" data-id="' + id + '">Show a strong answer</button></div><span class="hint">Write your answer in Notes below first, then ask for feedback.</span>' + (fbOut[id] || r.fb ? '<div id="fbout" style="white-space:pre-wrap;background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.55">' + esc(fbOut[id] || r.fb) + "</div>" : '<div id="fbout" hidden style="white-space:pre-wrap;background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.55"></div>') + "</section>";
-  else if (q) main += '<section class="question"><span class="eyebrow">Interview question · answer out loud</span><p>' + esc(q) + '</p><div class="btns"><button class="btn" type="button" data-act="copyq" data-id="' + id + '">' + ICON.copy + ' Copy for Claude feedback</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude ' + ICON.ext + '</a></div><span class="hint">Copies the question and your notes as a coaching prompt. Paste it into Claude for a score and feedback.</span></section>';
-  main += '<section class="card sec"><h2><label for="notes">Your notes</label></h2><textarea class="field" id="notes" data-notes="' + id + '" placeholder="Three lines in your own words, an Indian example, and your answer to the question.">' + esc(r.n || "") + '</textarea><span class="muted" style="font-size:12.5px">Saved automatically.</span></section>';
+  if (q) {
+    const at = r.att || [], fu = r.fu;
+    main += '<section class="question"><span class="eyebrow">Interview question · answer out loud first</span><p>' + esc(q) + "</p>" + (at.length > 1 ? '<div class="hist" aria-label="Your scores so far">Your scores: ' + at.map(a => '<span class="score sm ' + scoreCls(a.s) + '" title="' + esc(short(a.d)) + '"><b>' + a.s + "</b></span>").join('<i aria-hidden="true">→</i>') + "</div>" : "") + answerHTML("concept:" + id, { dark: true }) + "</section>";
+    if (fu && fu.q) main += '<section class="card sec follow"><h2>Follow-up the interviewer would ask</h2><p class="lede">' + esc(fu.q) + "</p>" + answerHTML("follow:" + id, { rows: 3, model: false, ph: "Answer the follow-up in two or three lines." }) + "</section>";
+  }
+  main += '<section class="card sec"><h2><label for="notes">Your notes</label></h2><textarea class="field" id="notes" data-notes="' + id + '" placeholder="Three lines in your own words and an Indian example.">' + esc(r.n || "") + '</textarea><span class="muted" style="font-size:12.5px">Saved automatically.</span></section>';
   let side = '<section class="card sec where"><h2>Where to study</h2><p class="src">' + esc(x.read) + '</p><div class="facts"><span class="chip">About ' + fmtMin(x.min) + '</span>' + (P.at[id] ? '<span class="chip">Planned ' + esc(short(P.at[id])) + "</span>" : "") + '</div><div class="btns"><a class="btn" href="' + searchUrl(searchQ) + '" target="_blank" rel="noopener">' + ICON.search + ' Find it</a><a class="btn" href="' + ytUrl(x.t + " explained") + '" target="_blank" rel="noopener">' + ICON.video + ' Watch an explainer</a></div></section>';
   side += '<section class="card sec timer' + (running ? " running" : "") + '"><h2>Study timer</h2><div class="clock" id="tclock">' + (S.timer && S.timer.id === id ? clock(elapsedMs()) : "0:00") + '</div><div class="btns">' +
     (running ? '<button class="btn" type="button" data-act="tpause">' + ICON.pause + ' Pause</button><button class="btn primary" type="button" data-act="tstop">Stop and log</button>' : paused ? '<button class="btn primary" type="button" data-act="tstart" data-id="' + id + '">' + ICON.play + ' Resume</button><button class="btn" type="button" data-act="tstop">Stop and log</button>' : '<button class="btn primary" type="button" data-act="tstart" data-id="' + id + '">' + ICON.play + " Start</button>") +
@@ -1493,20 +1593,292 @@ function viewConcept(id) {
     '<nav class="pager" aria-label="More in ' + esc(d.name) + '">' + (prev ? '<a href="#c-' + prev.id + '"><span>← Previous</span><b>' + esc(prev.t) + "</b></a>" : "<span></span>") + (next ? '<a class="nx" href="#c-' + next.id + '"><span>Next →</span><b>' + esc(next.t) + "</b></a>" : "<span></span>") + "</nav>";
 }
 
-let coach = null; const fbOut = {};
-async function getFeedback(id, mode) {
-  const x = BYID[id], q = x.sx ? x.sx.q : x.c[3], notes = (rec(id).n || "").trim();
-  if (mode === "score" && !notes) { toast("Write your answer in Notes first."); const n = $("#notes"); if (n) n.focus(); return; }
-  const prompt = mode === "score"
-    ? "You are a demanding but fair interviewer for Indian MBA placements (strategy consulting, FMCG marketing, startup founder's office). Topic: '" + x.t + "'.\nQuestion: " + q + "\nCandidate's answer:\n\"\"\"\n" + notes + "\n\"\"\"\nReply in plain text, no markdown symbols, under 170 words:\n1. Score out of 10 against a strong IIM candidate.\n2. What worked, in one line.\n3. The biggest gap in structure or insight.\n4. A sharper version of the answer in 3-4 lines.\nIf facts need current figures, say 'check the latest figure' rather than inventing one."
-    : "You are coaching an Indian MBA student for placement interviews. Topic: '" + x.t + "'.\nGive a strong model answer to: " + q + "\nSay it the way a top IIM candidate would out loud: answer first, two to four numbered points, one Indian example, and a so-what. Plain text, no markdown symbols, under 180 words. If facts need current figures, say 'check the latest figure' rather than inventing one.";
-  const paint = t => { fbOut[id] = t; const el = $("#fbout"); if (el) { el.hidden = false; el.textContent = t; } };
-  paint("Thinking…");
+/* ---------- Coach: feedback from Claude, right on the page ---------- */
+// In Claude the page asks Claude on your own plan (no key). Anywhere else it uses your own API key, kept only in this browser.
+const MODEL = "claude-opus-5-5";
+const ARTIFACT_URL = "https://claude.ai/artifact/Ta4EtSFQrpA8EQBjoHiPXR";
+const AI = { sample: null, key: "", dict: null };
+try { AI.key = localStorage.getItem("pp-api-key") || ""; } catch (e) {}
+const aiReady = () => !!(AI.sample || AI.key);
+const RUN = {}; // key -> { busy, ctl, err, text }
+
+async function apiCall(messages, opt, noFallback) {
+  opt = opt || {};
+  const body = { model: MODEL, max_tokens: 8000, stream: true, output_config: { effort: opt.effort || "medium" }, messages };
+  const headers = { "content-type": "application/json", "x-api-key": AI.key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" };
+  if (!noFallback) { body.fallbacks = "default"; headers["anthropic-beta"] = "server-side-fallback-2026-07-01"; }
+  let res;
+  try { res = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: opt.signal, headers, body: JSON.stringify(body) }); }
+  catch (e) { throw e && e.name === "AbortError" ? { code: "cancelled" } : { code: "network" }; }
+  if (!res.ok) {
+    let m = ""; try { m = ((await res.json()).error || {}).message || ""; } catch (e) {}
+    if (res.status === 400 && !noFallback && /fallback/i.test(m)) return apiCall(messages, opt, true);
+    throw { code: res.status === 401 || res.status === 403 ? "key_invalid" : res.status === 429 ? "rate_limited" : res.status >= 500 ? "overloaded" : /credit|billing/i.test(m) ? "credit" : "api", message: m };
+  }
+  const rd = res.body.getReader(), dec = new TextDecoder(); let buf = "", text = "", stop = "";
   try {
-    const res = await coach(prompt, { onText: ev => paint(ev.text || "Thinking…"), cache: false });
-    paint((res && res.text) || fbOut[id]);
-    if (mode === "score") { const r = Object.assign({}, rec(id), { fb: fbOut[id] }); S.c[id] = r; put("items/" + id, r); }
-  } catch (e) { paint(e && e.code === "rate_limited" ? "Too many requests right now. Try again in a minute." : e && e.code === "not_granted" ? "Feedback needs permission to ask Claude. Allow it in this page's permissions and try again." : "Couldn't get feedback this time. Try again."); }
+    for (;;) {
+      const r = await rd.read(); if (r.done) break;
+      buf += dec.decode(r.value, { stream: true }); let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const line = buf.slice(0, i).split("\n").find(l => l.startsWith("data:")); buf = buf.slice(i + 2);
+        if (!line) continue; let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
+        if (ev.type === "content_block_delta" && ev.delta && ev.delta.type === "text_delta") { text += ev.delta.text; if (opt.onText) opt.onText({ text }); }
+        else if (ev.type === "message_delta" && ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason;
+        else if (ev.type === "error") throw { code: "api", message: (ev.error || {}).message };
+      }
+    }
+  } catch (e) { throw e && e.name === "AbortError" ? { code: "cancelled", text } : e; }
+  if (stop === "refusal") throw { code: "refusal" };
+  return text;
+}
+// input: a prompt string, or [{role, content}] turns ending on a user turn
+async function aiText(input, opt) {
+  opt = opt || {};
+  if (AI.sample) { const r = await AI.sample(input, { onText: opt.onText, signal: opt.signal, cache: false }); return r.text; }
+  if (AI.key) return apiCall(typeof input === "string" ? [{ role: "user", content: input }] : input, opt);
+  throw { code: "no_ai" };
+}
+function parseJSON(t) {
+  t = String(t || "").trim();
+  const tries = [t, (t.match(/```(?:json)?\s*([\s\S]*?)```/) || [])[1], t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)];
+  for (const s of tries) { if (!s) continue; try { return JSON.parse(s); } catch (e) {} }
+  throw { code: "invalid_json" };
+}
+async function aiJSON(prompt, opt) {
+  opt = opt || {};
+  if (AI.sample) return AI.sample.json(prompt, { signal: opt.signal, cache: false });
+  return parseJSON(await aiText(prompt + "\n\nReply with only the JSON object, nothing before or after it.", opt));
+}
+function errMsg(e) {
+  const c = e && e.code;
+  return c === "no_ai" ? "Feedback isn't set up on this device yet. Open Settings at the bottom of the Plan page."
+    : c === "not_granted" ? "Claude wasn't allowed to answer. Allow it in this page's permissions, then try again."
+    : c === "rate_limited" ? "Too many requests right now. Wait a minute and try again."
+    : c === "key_invalid" ? "Your API key didn't work. Check it in Settings on the Plan page."
+    : c === "credit" ? "Your API account is out of credit. Top it up at console.anthropic.com."
+    : c === "overloaded" ? "Claude is busy right now. Try again in a minute."
+    : c === "invalid_json" ? "The feedback came back garbled. Try again."
+    : c === "refusal" ? "Claude declined to answer this one. Rephrase your answer and try again."
+    : c === "network" ? "No connection. Check your internet and try again."
+    : "Couldn't get feedback this time. Try again.";
+}
+
+/* what each answer box is, where it's saved */
+const DAILY_Q = {
+  guess: k => GUESS[dayNo(k) % GUESS.length],
+  case: k => { const c = CASES[(dayNo(k) * 7) % CASES.length]; return c[0] + " case: " + c[1]; },
+  news: () => "Pick one business headline from today. Say what happened, then which company should do what because of it."
+};
+const RUBRIC = {
+  concept: "Answers the question in the first sentence; two to four clear, non-overlapping points; real insight rather than a textbook definition; one specific Indian example; ends with a so-what.",
+  follow: "Answers the follow-up directly and stays consistent with the first answer; adds depth rather than repeating; specific and concise.",
+  guess: "Clarifies scope (geography, time, unit); picks top-down or bottom-up and says why; segments sensibly; states assumptions with round numbers; maths is right; ends with a sanity check against a number they know. Judge the method more than the final number, but say whether the final number is in a reasonable range.",
+  case: "Asks sharp clarifying questions; lays out a MECE structure tailored to this case (not a memorised framework); states a hypothesis; says which branch to go deep on first and why; if they went further, a clear recommendation with reasons, a risk and next steps.",
+  news: "States the news accurately and briefly; a specific so-what (which company should do what, and why); shows business judgement. You cannot check today's news, so judge the reasoning, not the facts."
+};
+function ctxOf(key) {
+  const i = key.indexOf(":"), kind = key.slice(0, i), ref = key.slice(i + 1);
+  if (kind === "concept" || kind === "follow") { const x = BYID[ref]; const q = x.sx ? x.sx.q : x.c ? x.c[3] : ""; return { kind, ref, x, topic: x.t, q: kind === "follow" ? ((rec(ref).fu || {}).q || "") : q, first: q }; }
+  return { kind: ref, ref, daily: true, topic: { guess: "Guesstimate", case: "Case interview", news: "Business news so-what" }[ref], q: DAILY_Q[ref](today()) };
+}
+function getAns(key) { const c = ctxOf(key); if (c.kind === "concept") return rec(c.ref).a || ""; if (c.kind === "follow") return (rec(c.ref).fu || {}).a || ""; return ((S.days[today()] || {}).a || {})[c.ref] || ""; }
+function setAns(key, v) {
+  const c = ctxOf(key);
+  if (c.kind === "concept") { const r = Object.assign({}, rec(c.ref), { a: v }); S.c[c.ref] = r; put("items/" + c.ref, r, true); return; }
+  if (c.kind === "follow") { const r = Object.assign({}, rec(c.ref)); r.fu = Object.assign({}, r.fu || {}, { a: v }); S.c[c.ref] = r; put("items/" + c.ref, r, true); return; }
+  const k = today(), D = day(k); D.a = Object.assign({}, D.a || {}, { [c.ref]: v }); put("days/" + k, D, true);
+}
+function getFb(key) { const c = ctxOf(key); if (c.kind === "concept") { const at = rec(c.ref).att || []; return at.length ? at[at.length - 1].f : null; } if (c.kind === "follow") return (rec(c.ref).fu || {}).f || null; return ((S.days[today()] || {}).f || {})[c.ref] || null; }
+function saveFb(key, f, a) {
+  const c = ctxOf(key), d = today();
+  if (c.kind === "concept") { const r = Object.assign({}, rec(c.ref)); r.att = (r.att || []).concat([{ d, s: f.score, a, f }]).slice(-6); r.fu = f.followup ? { q: f.followup } : null; if (!r.s || r.s === "todo") r.s = "learning"; S.c[c.ref] = r; put("items/" + c.ref, r); return; }
+  if (c.kind === "follow") { const r = Object.assign({}, rec(c.ref)); r.fu = Object.assign({}, r.fu || {}, { f, d }); S.c[c.ref] = r; put("items/" + c.ref, r); return; }
+  const D = day(d); D.f = Object.assign({}, D.f || {}, { [c.ref]: f }); D[c.ref] = true; put("days/" + d, D);
+}
+function getModel(key) { const c = ctxOf(key); if (c.kind === "follow") return ""; return c.daily ? ((S.days[today()] || {}).mdl || {})[c.ref] || "" : rec(c.ref).mdl || ""; }
+function setModel(key, t) {
+  const c = ctxOf(key);
+  if (c.daily) { const D = day(today()); D.mdl = Object.assign({}, D.mdl || {}, { [c.ref]: t }); put("days/" + today(), D); return; }
+  const r = Object.assign({}, rec(c.ref), { mdl: t }); S.c[c.ref] = r; put("items/" + c.ref, r);
+}
+
+function fbPrompt(c, a) {
+  const prior = c.kind === "follow" ? "\nEarlier the candidate was asked: " + c.first + "\nTheir answer was:\n\"\"\"\n" + (rec(c.ref).a || "") + "\n\"\"\"\nThe interviewer then asked this follow-up." : "";
+  return "You are a demanding but fair interviewer for Indian MBA placements: strategy consulting, FMCG and brand marketing, and startup founder's office roles. Grade the candidate against a strong IIM or ISB candidate.\n\n" +
+    "Topic: " + c.topic + "\nQuestion: " + c.q + prior + "\n\nCandidate's answer (typed from a spoken answer, so ignore typos and shorthand):\n\"\"\"\n" + a + "\n\"\"\"\n\n" +
+    "What a strong answer does: " + RUBRIC[c.kind] + "\n\n" +
+    "Reply with a JSON object of exactly this shape:\n" +
+    '{"score": 6, "verdict": "One sentence on how this would land in a real interview.", "good": ["Up to 3 specific things that worked"], "fix": ["Up to 3 specific, actionable fixes, most important first"], "better": "A sharper version of THIS answer in the candidate\'s own voice, under 130 words, keeping their good ideas.", "followup": "The one follow-up question an interviewer would ask next."}\n\n' +
+    "Rules: score is an integer from 0 to 10, where 7 means it would get through a shortlist round and 9 or 10 is rare. Be specific to what they wrote; quote their words when you point at a problem. No generic advice. Don't invent statistics: if a figure matters, write 'check the latest figure'. Plain text inside the strings, no markdown.";
+}
+function modelPrompt(c) {
+  return "You are coaching an Indian MBA student for placement interviews (consulting, marketing, founder's office). Topic: " + c.topic + ".\nGive a strong model answer to: " + c.q +
+    "\nSay it the way a top IIM candidate would out loud: the answer first, two to four numbered points, one specific Indian example, and a so-what." + (c.kind === "guess" ? " Show the estimation tree, assumptions and the arithmetic step by step, and end with a sanity check." : c.kind === "case" ? " Give clarifying questions, a tailored structure, a hypothesis and how you'd go deep, then a sample recommendation." : "") +
+    " Plain text, no markdown symbols, under 220 words. If a fact needs a current figure, write 'check the latest figure' rather than inventing one.";
+}
+function cleanFb(f) {
+  if (!f || typeof f !== "object") return null;
+  const arr = v => (Array.isArray(v) ? v : v ? [v] : []).map(s => String(s)).filter(Boolean).slice(0, 3);
+  const s = Math.max(0, Math.min(10, Math.round(Number(f.score))));
+  if (!isFinite(s)) return null;
+  return { score: s, verdict: String(f.verdict || ""), good: arr(f.good), fix: arr(f.fix), better: String(f.better || ""), followup: String(f.followup || "") };
+}
+async function askFeedback(key) {
+  const a = getAns(key).trim();
+  if (a.length < 12) { toast("Write your answer first. A few lines is enough."); const el = document.getElementById(ansId(key)); if (el) el.focus(); return; }
+  if (!aiReady()) { RUN[key] = { err: errMsg({ code: "no_ai" }) }; render(); return; }
+  const ctl = new AbortController(); RUN[key] = { busy: "fb", ctl }; render();
+  try { const f = cleanFb(await aiJSON(fbPrompt(ctxOf(key), a), { signal: ctl.signal })); if (!f) throw { code: "invalid_json" }; saveFb(key, f, a); delete RUN[key]; toast("Score: " + f.score + "/10"); }
+  catch (e) { if (e && e.code === "cancelled") delete RUN[key]; else RUN[key] = { err: errMsg(e) }; }
+  rerender();
+}
+async function askModel(key) {
+  if (!aiReady()) { RUN[key] = { err: errMsg({ code: "no_ai" }) }; render(); return; }
+  const ctl = new AbortController(); RUN[key] = { busy: "model", ctl, text: "" }; render();
+  try {
+    const t = await aiText(modelPrompt(ctxOf(key)), { signal: ctl.signal, onText: ev => { if (RUN[key]) RUN[key].text = ev.text; const el = document.getElementById("mdl-" + ansId(key)); if (el) el.textContent = ev.text; } });
+    setModel(key, t); delete RUN[key];
+  } catch (e) { if (e && e.code === "cancelled") delete RUN[key]; else RUN[key] = { err: errMsg(e) }; }
+  rerender();
+}
+const ansId = key => "ans-" + key.replace(/[^a-z0-9-]/gi, "_");
+const scoreCls = s => s >= 8 ? "hi" : s >= 5 ? "mid" : "lo";
+function fbCardHTML(f, opt) {
+  opt = opt || {};
+  return '<div class="fb"><div class="fb-top"><span class="score ' + scoreCls(f.score) + '"><b>' + f.score + "</b>/10</span><p>" + esc(f.verdict) + "</p></div>" +
+    '<div class="fb-cols">' + (f.good.length ? '<div><h4>What worked</h4><ul>' + f.good.map(g => "<li>" + esc(g) + "</li>").join("") + "</ul></div>" : "") + (f.fix.length ? '<div><h4>Fix next time</h4><ul>' + f.fix.map(g => "<li>" + esc(g) + "</li>").join("") + "</ul></div>" : "") + "</div>" +
+    (f.better ? '<details class="fb-better"' + (opt.open ? " open" : "") + '><summary>A sharper version of your answer</summary><p>' + esc(f.better) + "</p></details>" : "") + "</div>";
+}
+// one answer box: textarea, mic, feedback and model-answer buttons, and the result
+function answerHTML(key, opt) {
+  opt = opt || {};
+  const id = ansId(key), run = RUN[key] || {}, fb = getFb(key), mdl = run.busy === "model" ? run.text : getModel(key);
+  let h = '<div class="ansbox' + (opt.dark ? " dark" : "") + '"><div class="ta-wrap"><textarea class="field ans" id="' + id + '" data-ans="' + esc(key) + '" rows="' + (opt.rows || 5) + '" placeholder="' + esc(opt.ph || "Say it out loud first, then type the gist here.") + '">' + esc(getAns(key)) + "</textarea>" +
+    (AI.dict ? '<button type="button" class="mic' + (MIC.key === key ? " on" : "") + '" data-act="mic" data-key="' + esc(key) + '" aria-label="' + (MIC.key === key ? "Stop dictating" : "Dictate your answer") + '" title="' + (MIC.key === key ? "Stop" : "Speak your answer") + '">' + ICON.mic + "</button>" : "") + "</div>" +
+    (MIC.key === key && MIC.partial ? '<p class="partial">' + esc(MIC.partial) + "</p>" : "");
+  if (run.busy) h += '<div class="busy"><span class="spin" aria-hidden="true"></span><span>' + (run.busy === "fb" ? "Reading your answer…" : "Writing a strong answer…") + '</span><button type="button" class="btn ghost" data-act="stopai" data-key="' + esc(key) + '">Stop</button></div>';
+  else h += '<div class="btns"><button type="button" class="btn primary" data-act="ask" data-key="' + esc(key) + '">' + ICON.spark + (fb ? " Get feedback again" : " Get feedback") + '</button>' + (opt.model === false ? "" : '<button type="button" class="btn" data-act="model" data-key="' + esc(key) + '">' + (mdl ? "New strong answer" : "Show a strong answer") + "</button>") + "</div>";
+  if (run.err) h += '<p class="fb-err" role="alert">' + esc(run.err) + (aiReady() ? "" : ' <a href="#plan-settings">Set up feedback</a>') + "</p>";
+  h += '<div aria-live="polite">' + (fb ? fbCardHTML(fb) : "") + "</div>";
+  if (mdl) h += '<details class="mdl"' + (run.busy === "model" ? " open" : "") + '><summary>Strong answer</summary><p id="mdl-' + id + '">' + esc(mdl) + "</p></details>";
+  return h + "</div>";
+}
+
+/* dictation: speak an answer into any box */
+const MIC = { key: null, partial: "" };
+function micToggle(key) {
+  const d = AI.dict; if (!d) return;
+  if (MIC.key) { const was = MIC.key; d.stop().catch(() => {}); if (was === key) return; }
+  MIC.key = key; MIC.partial = "";
+  d.start().catch(e => { MIC.key = null; MIC.partial = ""; if (e && e.code === "not_granted") { AI.dict = null; toast("Dictation is off for this page. Type your answer instead."); } rerender(); });
+  render();
+}
+function micWire(d) {
+  d.onPartial(ev => { MIC.partial = ev.text || ""; const p = document.querySelector(".ansbox .partial, .chatbox .partial"); if (p) p.textContent = MIC.partial; else rerender(); });
+  d.onFinal(ev => { const k = MIC.key; if (!k || !ev.text) return; MIC.partial = ""; const add = s => (s && !/\s$/.test(s) ? s + " " : s || "") + ev.text.trim();
+    if (k === "mock") { MOCK.draft = add(MOCK.draft); const el = $("#mock-in"); if (el) el.value = MOCK.draft; }
+    else { const v = add(getAns(k)); setAns(k, v); const el = document.getElementById(ansId(k)); if (el) el.value = v; }
+    const p = document.querySelector(".partial"); if (p) p.textContent = ""; });
+  d.onState(ev => { if (ev.state === "idle") { MIC.key = null; MIC.partial = ""; render(); } });
+}
+
+/* ---------- Practice: mock interviews ---------- */
+const TRACKS = [
+  ["case", "Consulting case", "A full case: clarify, structure, numbers, recommendation."],
+  ["guess", "Guesstimate", "One market sizing, with pushback on your assumptions."],
+  ["mkt", "Marketing", "Brand, pricing and go-to-market questions with follow-ups."],
+  ["fo", "Founder's office", "Metrics, prioritisation and a startup problem."],
+  ["fin", "Finance & economy", "Statements, valuation and the economy, with live probing."],
+  ["studied", "What I've studied", "Questions from the concepts you've marked done."]
+];
+const MOCK = { track: "case", len: "short", turns: null, seed: "", busy: false, ctl: null, err: "", draft: "", scoring: false, open: null };
+const mockList = () => Object.keys(S.mocks).map(id => Object.assign({ id }, S.mocks[id])).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function mockSeed(track) {
+  const qs = list => shuffle(list.map(x => x.sx ? x.sx.q : x.c ? x.c[3] : "").filter(Boolean)).slice(0, 4).map(q => "- " + q).join("\n");
+  if (track === "case") { const c = pick(CASES); return "Run this case: " + c[0] + ": " + c[1] + " Invent realistic data and hand it over only when the candidate asks or structures well enough to earn it."; }
+  if (track === "guess") return "Run this guesstimate: " + pick(GUESS);
+  if (track === "studied") { const done = ITEMS.filter(x => status(x.id) === "done"); return "Draw on these questions from topics the candidate has studied:\n" + qs(done.length >= 3 ? done : ITEMS.filter(x => x.d === "strat" || x.d === "mkt")); }
+  return "Draw on these questions, and ask your own follow-ups:\n" + qs(ITEMS.filter(x => track === "fin" ? (x.d === "fin" || x.d === "eco") : x.d === track));
+}
+function mockRules() {
+  const t = TRACKS.find(t => t[0] === MOCK.track), n = MOCK.len === "short" ? 4 : 8;
+  return "You are a sharp, friendly interviewer at a top firm, running a realistic " + t[1].toLowerCase() + " interview for an Indian MBA student preparing for placements.\n" + MOCK.seed +
+    "\n\nHow to run it: one question or prompt at a time. React briefly to each answer the way a real interviewer would, then probe, push back once if an answer is vague or a number looks off, or move on. Never solve it for them and don't coach mid-interview. Keep each message under 90 words, plain text, no markdown, no lists of tips. After about " + n + " candidate answers, thank them and end with the exact sentence: That's the end of the interview.\n\nStart now: greet the candidate in one line and give the first question or the case prompt.";
+}
+async function mockSend(first) {
+  if (MOCK.busy) return;
+  if (!first) { const v = (MOCK.draft || "").trim(); if (!v) { toast("Type or speak your answer first."); return; } MOCK.turns.push({ role: "user", content: v }); MOCK.draft = ""; }
+  MOCK.busy = true; MOCK.err = ""; MOCK.ctl = new AbortController(); MOCK.turns.push({ role: "assistant", content: "" }); render(); mockScroll();
+  const input = [{ role: "user", content: mockRules() }].concat(MOCK.turns.slice(0, -1).filter(t => t.content));
+  // the leading rules turn is a user turn; the last stored turn is the candidate's answer, so merged same-role turns keep it valid
+  try {
+    const t = await aiText(input, { signal: MOCK.ctl.signal, effort: "low", onText: ev => { MOCK.turns[MOCK.turns.length - 1].content = ev.text; const b = document.querySelector(".msg.ai:last-child p"); if (b) b.textContent = ev.text; mockScroll(); } });
+    MOCK.turns[MOCK.turns.length - 1].content = t;
+  } catch (e) { MOCK.turns.pop(); if (!first && e.code !== "cancelled") { const last = MOCK.turns.pop(); MOCK.draft = last ? last.content : ""; } MOCK.err = e.code === "cancelled" ? "" : errMsg(e); if (first && !MOCK.turns.length) MOCK.turns = null; }
+  MOCK.busy = false; MOCK.ctl = null; saveMockDraft(); rerender(); mockScroll();
+}
+function mockScroll() { const c = $("#chat"); if (c) c.scrollTop = c.scrollHeight; }
+function mockStart() { if (!aiReady()) { MOCK.err = errMsg({ code: "no_ai" }); render(); return; } MOCK.seed = mockSeed(MOCK.track); MOCK.turns = []; MOCK.draft = ""; mockSend(true); }
+function saveMockDraft() { try { if (MOCK.turns && MOCK.turns.length) localStorage.setItem("pp-mock", JSON.stringify({ track: MOCK.track, len: MOCK.len, seed: MOCK.seed, turns: MOCK.turns, draft: MOCK.draft })); else localStorage.removeItem("pp-mock"); } catch (e) {} }
+try { const m = JSON.parse(localStorage.getItem("pp-mock") || "null"); if (m && Array.isArray(m.turns) && m.turns.length) Object.assign(MOCK, m); } catch (e) {}
+async function mockEnd() {
+  const answers = MOCK.turns.filter(t => t.role === "user").length;
+  if (!answers) { MOCK.turns = null; saveMockDraft(); render(); return; }
+  MOCK.scoring = true; MOCK.err = ""; MOCK.ctl = new AbortController(); render();
+  const tr = MOCK.turns.map(t => (t.role === "user" ? "CANDIDATE: " : "INTERVIEWER: ") + t.content).join("\n\n");
+  const prompt = "You are a partner at a top consulting firm reviewing a mock " + TRACKS.find(t => t[0] === MOCK.track)[1].toLowerCase() + " interview of an Indian MBA student. Grade it against a strong IIM or ISB candidate.\n\nTranscript:\n\"\"\"\n" + tr.slice(-60000) + "\n\"\"\"\n\n" +
+    'Reply with a JSON object of exactly this shape:\n{"score": 6, "verdict": "One sentence: would this candidate get through, and why.", "good": ["Up to 3 specific strengths, quoting them"], "fix": ["Up to 3 specific fixes, most important first"], "better": "The single habit that would lift their next interview the most, in two sentences.", "study": ["Up to 3 short topic names to revise"]}\n' +
+    "Score is an integer 0 to 10; 7 means they'd get through a shortlist round. Be specific to the transcript. Plain text in strings, no markdown.";
+  try {
+    const raw = await aiJSON(prompt, { signal: MOCK.ctl.signal }), f = cleanFb(raw); if (!f) throw { code: "invalid_json" };
+    f.study = (Array.isArray(raw.study) ? raw.study : []).map(String).slice(0, 3);
+    const id = "m" + Date.now().toString(36), m = { ts: Date.now(), d: today(), track: MOCK.track, turns: MOCK.turns.slice(-40), f };
+    S.mocks[id] = m; put("mocks/" + id, m); MOCK.turns = null; MOCK.open = id; saveMockDraft(); setHabitIf("mock");
+  } catch (e) { if (e.code !== "cancelled") MOCK.err = errMsg(e); }
+  MOCK.scoring = false; MOCK.ctl = null; rerender(); window.scrollTo(0, 0);
+}
+function setHabitIf(h) { if (REVIEW.some(r => r[0] === h)) { const k = today(); day(k)[h] = true; put("days/" + k, S.days[k]); } }
+
+function weakSpots() {
+  return ITEMS.map(x => { const at = rec(x.id).att || []; return at.length ? { x, s: at[at.length - 1].s, d: at[at.length - 1].d } : null; }).filter(o => o && o.s <= 6).sort((a, b) => a.s - b.s);
+}
+function scoreStats() {
+  const all = []; ITEMS.forEach(x => (rec(x.id).att || []).forEach(a => all.push(a)));
+  Object.values(S.days).forEach(D => Object.values(D.f || {}).forEach(f => all.push({ s: f.score })));
+  const latest = ITEMS.map(x => (rec(x.id).att || []).slice(-1)[0]).filter(Boolean);
+  const avg = l => l.length ? Math.round(10 * l.reduce((a, b) => a + b.s, 0) / l.length) / 10 : null;
+  return { n: all.length, avg: avg(latest.length ? latest : all), mocks: Object.keys(S.mocks).length };
+}
+
+function viewPractice() {
+  let h = '<div class="mtop"><b>Placement Prep</b></div><header class="page-head"><h1>Practice</h1><p>Mock interviews with Claude as the interviewer. Answer out loud, type or speak the gist, and get a scorecard at the end.</p></header>';
+  if (!aiReady()) h += setupCard();
+  if (MOCK.turns) {
+    const t = TRACKS.find(t => t[0] === MOCK.track), answered = MOCK.turns.filter(t => t.role === "user").length;
+    h += '<section class="card mock"><div class="head"><h2>' + esc(t[1]) + '</h2><span class="meta">' + answered + " answer" + (answered === 1 ? "" : "s") + ' so far</span></div><div class="chat" id="chat" aria-live="polite">' +
+      MOCK.turns.map(m => '<div class="msg ' + (m.role === "user" ? "me" : "ai") + '"><span>' + (m.role === "user" ? "You" : "Interviewer") + "</span><p>" + (m.content ? esc(m.content) : '<span class="spin" aria-hidden="true"></span> Thinking…') + "</p></div>").join("") + "</div>" +
+      (MOCK.err ? '<p class="fb-err" role="alert">' + esc(MOCK.err) + "</p>" : "") +
+      (MOCK.scoring ? '<div class="busy pad"><span class="spin" aria-hidden="true"></span><span>Writing your scorecard…</span></div>' :
+      '<div class="chatbox"><div class="ta-wrap"><textarea class="field" id="mock-in" rows="3" placeholder="Say your answer out loud, then type or speak the gist. Ctrl + Enter sends.">' + esc(MOCK.draft) + "</textarea>" +
+      (AI.dict ? '<button type="button" class="mic' + (MIC.key === "mock" ? " on" : "") + '" data-act="mic" data-key="mock" aria-label="Dictate your answer">' + ICON.mic + "</button>" : "") + "</div>" + (MIC.key === "mock" && MIC.partial ? '<p class="partial">' + esc(MIC.partial) + "</p>" : "") +
+      '<div class="btns"><button type="button" class="btn primary" data-act="msend"' + (MOCK.busy ? " disabled" : "") + ">Send</button>" + (MOCK.busy ? '<button type="button" class="btn ghost" data-act="mstop">Stop</button>' : "") + '<span style="flex:1"></span><button type="button" class="btn" data-act="mend"' + (MOCK.busy ? " disabled" : "") + ">" + (answered ? "End and get my scorecard" : "Cancel") + "</button></div></div>") + "</section>";
+  } else {
+    h += '<section class="card pad start"><h2>Start a mock interview</h2><div class="tracks" role="radiogroup" aria-label="Interview type">' + TRACKS.map(t => '<button type="button" role="radio" aria-checked="' + (MOCK.track === t[0]) + '" data-act="mtrack" data-v="' + t[0] + '"><b>' + esc(t[1]) + "</b><span>" + esc(t[2]) + "</span></button>").join("") + "</div>" +
+      '<div class="btns"><div class="seg" role="group" aria-label="Length"><button type="button" data-act="mlen" data-v="short" aria-pressed="' + (MOCK.len === "short") + '">Quick · about 10 min</button><button type="button" data-act="mlen" data-v="long" aria-pressed="' + (MOCK.len === "long") + '">Full · about 25 min</button></div><button type="button" class="btn primary big" data-act="mstart"' + (aiReady() ? "" : " disabled") + ">Start the interview</button></div>" + (MOCK.err ? '<p class="fb-err" role="alert">' + esc(MOCK.err) + "</p>" : "") + "</section>";
+  }
+  const ws = weakSpots();
+  h += '<div class="cols"><div class="stack"><section class="card"><div class="head"><h2>Past interviews</h2><span class="meta">' + Object.keys(S.mocks).length + "</span></div>" +
+    (mockList().length ? '<ul class="rows">' + mockList().slice(0, 20).map(m => { const t = TRACKS.find(t => t[0] === m.track) || ["", "Interview"], open = MOCK.open === m.id; return '<li><button type="button" class="mrow" data-act="mopen" data-v="' + m.id + '" aria-expanded="' + open + '"><span class="score sm ' + scoreCls(m.f.score) + '"><b>' + m.f.score + "</b></span><span><b>" + esc(t[1]) + "</b><small>" + esc(short(m.d)) + " · " + esc(m.f.verdict) + "</small></span></button>" +
+      (open ? '<div class="mdet">' + fbCardHTML(m.f, { open: true }) + (m.f.study && m.f.study.length ? '<p class="muted" style="font-size:13.5px"><b style="color:var(--ink)">Revise:</b> ' + m.f.study.map(esc).join(" · ") + "</p>" : "") + '<details class="mdl"><summary>Transcript</summary><div class="chat flat">' + (m.turns || []).map(x => '<div class="msg ' + (x.role === "user" ? "me" : "ai") + '"><span>' + (x.role === "user" ? "You" : "Interviewer") + "</span><p>" + esc(x.content) + "</p></div>").join("") + "</div></details></div>" : "") + "</li>"; }).join("") + "</ul>"
+      : '<p class="empty">Your scorecards land here. Aim for two mocks a week, and one with a friend on review day.</p>') + "</section></div>" +
+    '<div class="stack"><section class="card"><div class="head"><h2>Redo these answers</h2><span class="meta">Scored 6 or under</span></div>' + (ws.length ? '<ul class="rows">' + ws.slice(0, 8).map(o => '<li><a class="wrow" href="#c-' + o.x.id + '"><span class="score sm ' + scoreCls(o.s) + '"><b>' + o.s + "</b></span><span><b>" + esc(o.x.t) + "</b><small>" + esc(short(o.d)) + "</small></span></a></li>").join("") + "</ul>" : '<p class="empty">When an answer to a concept question scores 6 or below, it shows up here to redo.</p>') + "</section></div></div>";
+  return h;
+}
+function setupCard() {
+  return '<section class="card pad setup"><h2>Turn on feedback</h2><p>Feedback comes from Claude. Two ways to get it:</p><ol><li><b>Open the app in Claude.</b> Feedback runs on your Claude plan, with no key and nothing to pay, and your progress syncs across devices. <a href="' + ARTIFACT_URL + '" target="_blank" rel="noopener">Open in Claude ' + ICON.ext + "</a></li><li><b>Or use your own API key here.</b> Add it in <a href=\"#plan-settings\">Settings</a>. It stays in this browser. Each piece of feedback costs about ₹1.</li></ol></section>";
 }
 
 /* ---------- Syllabus ---------- */
@@ -1562,6 +1934,7 @@ function viewProgress() {
   return '<div class="mtop"><b>Placement Prep</b></div><header class="page-head"><h1>Progress</h1><p>How much you\'ve covered, how much time you\'ve put in, and how steadily you\'re showing up.</p></header>' +
     '<div class="tiles"><div class="tile"><b>' + pct + '%</b><span>of the syllabus done</span></div><div class="tile"><b>' + hrs(weekMin) + '</b><span>studied this week</span></div><div class="tile"><b>' + hrs(totalMin) + '</b><span>studied in total</span></div><div class="tile"><b>' + streak() + '</b><span>day streak</span></div></div>' +
     '<div class="tiles"><div class="tile"><b>' + learning + '</b><span>concepts in progress</span></div><div class="tile"><b>' + revDone + '</b><span>revisions done</span></div><div class="tile"><b>' + hrs(leftMin) + '</b><span>of study left</span></div><div class="tile"><b>' + (future ? hrs(leftMin / future) : "–") + '</b><span>a day to finish on time</span></div></div>' +
+    (() => { const st = scoreStats(), ws = weakSpots(); return '<section class="card panel"><div class="head" style="padding:0"><h2>Answer quality</h2><span class="meta">From Claude\'s feedback</span></div><div class="tiles"><div class="tile"><b>' + (st.avg == null ? "–" : st.avg) + '<span style="font-size:15px;color:var(--muted)"> / 10</span></b><span>average score, latest tries</span></div><div class="tile"><b>' + st.n + '</b><span>answers reviewed</span></div><div class="tile"><b>' + st.mocks + '</b><span>mock interviews</span></div><div class="tile"><b>' + ws.length + '</b><span>answers to redo</span></div></div>' + (ws.length ? '<p class="muted" style="font-size:13.5px">Weakest: ' + ws.slice(0, 4).map(o => '<a href="#c-' + o.x.id + '">' + esc(o.x.t) + "</a> (" + o.s + ")").join(", ") + "</p>" : '<p class="muted" style="font-size:13.5px">' + (st.n ? "Nothing below 7. Keep going." : "Answer a concept question and press Get feedback to start tracking this.") + "</p>") + "</section>"; })() +
     '<div class="pgrid"><section class="card panel"><div class="head" style="padding:0"><h2>By domain</h2><span class="meta">' + (behind ? behind + " concepts behind plan" : "On plan or ahead") + '</span></div><div style="display:flex;gap:16px;align-items:center">' + ring(pct, 100, "done", pct + "%") + '<p class="muted" style="font-size:14px">' + all + " of " + TOTAL + " concepts done" + (learning ? ", " + learning + " in progress" : "") + ". " + (behind ? "Clear the carried-over concepts on Today to catch up." : "Keep the daily rhythm.") + "</p></div>" +
     DOMAINS.map(d => { const l = ITEMS.filter(x => x.d === d.id), k = doneOf(l), lm = l.filter(x => status(x.id) !== "done").reduce((a, x) => a + x.min, 0); return '<div class="dline" style="--dc:var(--d-' + d.id + ')"><span class="dtag" style="color:var(--ink)"><span class="dot"></span>' + esc(d.name) + '</span><div class="bar"><i style="width:' + (100 * k / l.length) + '%"></i></div><span class="n">' + k + "/" + l.length + "<br>" + hrs(lm) + " left</span></div>"; }).join("") + "</section>" +
     '<div class="stack"><section class="card panel chart"><div class="head" style="padding:0"><h2>Study time</h2><span class="meta">Last 14 days</span></div><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Minutes studied per day, last 14 days">' + gl + bars + '</svg><p class="muted" style="font-size:12.5px">Timer sessions, plus daily practice, plus the planned time for concepts you finished without the timer.</p></section>' +
@@ -1582,27 +1955,36 @@ function viewPlan() {
       const ids = ks.reduce((a, k) => a.concat(P.byDay[k] || []), []);
       return '<section class="card"><div class="week-head"><h3>Week ' + (wi + 1) + " · " + esc(short(ks[0])) + " to " + esc(short(ks[ks.length - 1])) + '</h3><span class="meta">' + doneOf(ids) + " of " + ids.length + " done · " + fmtMin(ids.reduce((a, id) => a + BYID[id].min, 0)) + "</span></div>" +
         ks.map(k => { const rest = parseK(k).getDay() === Number(S.plan.rest); return '<div class="day' + (k === t ? " today" : "") + (rest ? " rest" : "") + '"><div class="dl">' + DOW[parseK(k).getDay()] + " " + parseK(k).getDate() + "<small>" + (k === t ? "Today" : MON[parseK(k).getMonth()]) + '</small></div><div class="pchips">' + (rest ? "Review day: revise, catch up, one full case" : (P.byDay[k] || []).map(id => '<a class="pchip' + (status(id) === "done" ? " on" : "") + '" href="#c-' + id + '" style="--dc:var(--d-' + BYID[id].d + ')"><span class="dot"></span><em>' + esc(BYID[id].t) + "</em></a>").join("")) + "</div></div>"; }).join("") + "</section>";
-    }).join("");
+    }).join("") + settingsHTML();
+}
+function settingsHTML() {
+  let h = '<section class="card panel" id="plan-settings"><div class="head" style="padding:0"><h2>Settings</h2><span class="meta">Feedback</span></div>';
+  if (AI.sample) h += '<p class="muted" style="font-size:14px">Feedback runs through Claude on your plan. Nothing to set up.' + (AI.dict ? " You can dictate answers with the mic button." : "") + "</p>";
+  else h += '<p class="muted" style="font-size:14px">' + (IN_CLAUDE ? "Allow this page to use Claude from its permissions menu, or add an API key below." : 'Easiest: <a href="' + ARTIFACT_URL + '" target="_blank" rel="noopener">open the app in Claude</a>. Feedback then runs on your Claude plan and progress syncs. Or add your own Anthropic API key here; it stays in this browser and is never saved in the code.') + "</p>" +
+    '<div class="keyrow"><input class="field" type="password" id="api-key" autocomplete="off" spellcheck="false" placeholder="' + (AI.key ? "Key saved · ending " + esc(AI.key.slice(-4)) : "sk-ant-…") + '" aria-label="Anthropic API key"><button type="button" class="btn primary" data-act="savekey">Save</button>' + (AI.key ? '<button type="button" class="btn" data-act="testkey">Test</button><button type="button" class="btn ghost" data-act="delkey">Remove</button>' : "") + "</div>" +
+    '<p class="muted" style="font-size:12.5px">Get a key at console.anthropic.com → API keys. Each piece of feedback costs a few rupees.</p>';
+  return h + "</section>";
 }
 
 /* ---------- render ---------- */
 function render() {
   renderSide();
   const y = window.scrollY, a = document.activeElement, aid = a && a.id;
-  const fn = route.startsWith("c-") ? () => viewConcept(route.slice(2)) : ({ today: viewToday, syllabus: viewSyllabus, library: viewLibrary, progress: viewProgress, plan: viewPlan }[route] || viewToday);
+  const fn = route.startsWith("c-") ? () => viewConcept(route.slice(2)) : ({ today: viewToday, syllabus: viewSyllabus, practice: viewPractice, library: viewLibrary, progress: viewProgress, plan: viewPlan }[route] || viewToday);
   $("#main").innerHTML = '<div class="view">' + fn() + "</div>";
   window.scrollTo(0, y);
   if (aid) { const el = document.getElementById(aid); if (el) { el.focus({ preventScroll: true }); if (el.setSelectionRange && el.type === "search") el.setSelectionRange(el.value.length, el.value.length); } }
   paintTimers();
 }
-function editing() { const a = document.activeElement; return a && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && (a.type === "search" || a.type === "date"))); }
+function editing() { const a = document.activeElement; return !!(a && a.matches && a.matches("textarea, input:not([type=checkbox]):not([type=radio]):not([type=file]), select")); }
 let pending = false;
 function rerender() { if (editing()) { pending = true; return; } render(); }
 document.addEventListener("focusout", () => setTimeout(() => { if (pending && !editing()) { pending = false; render(); } }, 60));
 function go() {
-  const h = (location.hash || "").slice(1);
+  let h = (location.hash || "").slice(1);
+  if (h === "plan-settings") { h = "plan"; setTimeout(() => { const el = $("#plan-settings"); if (el) el.scrollIntoView({ block: "start" }); }, 30); }
   route = (h.startsWith("c-") && BYID[h.slice(2)]) || VIEWS.some(v => v[0] === h) ? h : "today";
-  render(); window.scrollTo(0, 0);
+  render(); if (location.hash !== "#plan-settings") window.scrollTo(0, 0);
   document.title = route.startsWith("c-") ? BYID[route.slice(2)].t + " · Placement Prep" : "Placement Prep";
 }
 function toast(msg) { let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); } el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2600); }
@@ -1620,14 +2002,23 @@ document.addEventListener("click", e => {
   else if (a === "tpause") timerPause();
   else if (a === "tstop") timerStop();
   else if (a === "revised") { const r = Object.assign({}, rec(id)); r.r = (r.r || 0) + 1; r.rd = today(); S.c[id] = r; put("items/" + id, r); toast("Revised. " + (revDue(id) ? "Next revision " + short(revDue(id)) + "." : "All three revisions done.")); render(); }
-  else if (a === "fb") getFeedback(id, el.dataset.mode);
+  else if (a === "ask") askFeedback(el.dataset.key);
+  else if (a === "model") askModel(el.dataset.key);
+  else if (a === "stopai") { const r = RUN[el.dataset.key]; if (r && r.ctl) r.ctl.abort(); }
+  else if (a === "mic") micToggle(el.dataset.key);
+  else if (a === "mcheck") mathCheck();
+  else if (a === "mtrack") { MOCK.track = el.dataset.v; render(); }
+  else if (a === "mlen") { MOCK.len = el.dataset.v; render(); }
+  else if (a === "mstart") mockStart();
+  else if (a === "msend") mockSend();
+  else if (a === "mstop") { if (MOCK.ctl) MOCK.ctl.abort(); }
+  else if (a === "mend") mockEnd();
+  else if (a === "mopen") { MOCK.open = MOCK.open === el.dataset.v ? null : el.dataset.v; render(); }
+  else if (a === "savekey") { const v = ($("#api-key") || {}).value || ""; if (!/^sk-ant-/.test(v.trim())) { toast("That doesn't look like an Anthropic API key."); return; } AI.key = v.trim(); try { localStorage.setItem("pp-api-key", AI.key); } catch (e) {} toast("Key saved in this browser."); render(); }
+  else if (a === "delkey") { AI.key = ""; try { localStorage.removeItem("pp-api-key"); } catch (e) {} toast("Key removed."); render(); }
+  else if (a === "testkey") { toast("Testing…"); aiText("Reply with just the word OK.", { effort: "low" }).then(() => toast("Your key works.")).catch(e => toast(errMsg(e))); }
   else if (a === "syls") { sylS = el.dataset.v; render(); }
   else if (a === "syld") { sylD = el.dataset.v; render(); }
-  else if (a === "copyq") {
-    const x = BYID[id], q = x.sx ? x.sx.q : x.c[3], notes = (rec(id).n || "").trim();
-    const prompt = "You are coaching an Indian MBA student for placement interviews in strategy consulting, marketing and founder's office roles. The topic is '" + x.t + "'.\n\nInterview question: " + q + "\n\n" + (notes ? "My notes and answer:\n\"\"\"\n" + notes + "\n\"\"\"\n\nScore my answer out of 10 against a strong IIM candidate. Say what worked, the biggest gap in structure or insight, and give a sharper version of my answer in under 150 words." : "Give me a strong model answer the way a top IIM candidate would say it out loud: answer first, two to four points, one Indian example, and a so-what. Under 180 words. Then ask me one follow-up question.");
-    copyText(prompt).then(ok => toast(ok ? "Copied. Paste it into Claude." : "Couldn't copy. Select your notes and copy them yourself."));
-  }
 });
 document.addEventListener("change", e => {
   const el = e.target;
@@ -1647,20 +2038,39 @@ document.addEventListener("change", e => {
   if (el.id === "restore") {
     const f = el.files && el.files[0]; if (!f) return;
     const r = new FileReader();
-    r.onload = () => { try { const j = JSON.parse(r.result); if (!j || j.app !== "placement-prep" || !j.data) throw 0; const d = j.data; if (d.c) S.c = d.c; else if (d.done) { S.c = {}; Object.keys(d.done).forEach(id => { if (BYID[id]) S.c[id] = { s: "done", at: d.done[id] }; }); } S.days = d.days || {}; S.plan = Object.assign({}, DEFAULT_PLAN, d.plan || {}); planCache = null; saveNow(); render(); toast("Progress restored."); } catch (err) { toast("That file isn't a Placement Prep backup."); } };
+    r.onload = () => { try { const j = JSON.parse(r.result); if (!j || j.app !== "placement-prep" || !j.data) throw 0; const d = j.data; if (d.c) S.c = d.c; else if (d.done) { S.c = {}; Object.keys(d.done).forEach(id => { if (BYID[id]) S.c[id] = { s: "done", at: d.done[id] }; }); } S.days = d.days || {}; S.mocks = d.mocks || {}; S.plan = Object.assign({}, DEFAULT_PLAN, d.plan || {}); planCache = null; saveNow(); render(); toast("Progress restored."); } catch (err) { toast("That file isn't a Placement Prep backup."); } };
     r.readAsText(f);
   }
 });
 document.addEventListener("input", e => {
   const el = e.target;
   if (el.id === "syl-q") { sylQ = el.value; const l = $("#syl-list"); if (l) l.innerHTML = sylList(); return; }
+  if (el.dataset.ans) { setAns(el.dataset.ans, el.value); return; }
+  if (el.dataset.ma != null) { const k = today(), D = day(k), ma = (D.ma || []).slice(); ma[Number(el.dataset.ma)] = el.value; D.ma = ma; put("days/" + k, D, true); return; }
+  if (el.id === "mock-in") { MOCK.draft = el.value; saveMockDraft(); return; }
   if (el.dataset.notes) { const id = el.dataset.notes, r = Object.assign({}, rec(id), { n: el.value }); if (!r.s || r.s === "todo") r.s = r.s || "todo"; S.c[id] = r; put("items/" + id, r, true); }
 });
 document.addEventListener("click", e => {
   if (e.target.id !== "backup") return;
-  try { const blob = new Blob([JSON.stringify({ app: "placement-prep", v: 3, exported: new Date().toISOString(), data: { c: S.c, days: S.days, plan: S.plan } })], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "placement-prep-backup-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove(); toast("Backup downloaded."); } catch (err) { toast("Couldn't create the backup."); }
+  try { const blob = new Blob([JSON.stringify({ app: "placement-prep", v: 3, exported: new Date().toISOString(), data: { c: S.c, days: S.days, plan: S.plan, mocks: S.mocks } })], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "placement-prep-backup-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove(); toast("Backup downloaded."); } catch (err) { toast("Couldn't create the backup."); }
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && route.startsWith("c-")) location.hash = "syllabus"; });
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.id === "mock-in") { e.preventDefault(); mockSend(); return; }
+  if (e.key === "Enter" && e.target.dataset && e.target.dataset.ma != null) { e.preventDefault(); const nx = document.getElementById("ma-" + (Number(e.target.dataset.ma) + 1)); if (nx) nx.focus(); else mathCheck(); return; }
+  if (e.key === "Escape" && route.startsWith("c-") && !editing()) location.hash = "syllabus";
+});
+// mental math: parse "₹1,234.5", "25%", "2.4 lakh", "3 cr" and compare within 2%
+function numOf(s) {
+  s = String(s || "").toLowerCase().replace(/,/g, ""); const m = s.match(/-?\d+(\.\d+)?/); if (!m) return null;
+  const u = /crore|\bcr\b/.test(s) ? 1e7 : /lakh|lac|\bl\b/.test(s) ? 1e5 : /\bk\b|thousand/.test(s) ? 1e3 : /\bmn\b|million/.test(s) ? 1e6 : 1;
+  return { v: Number(m[0]), u, hasU: u !== 1 };
+}
+function mathCheck() {
+  const k = today(), qs = mathSet(k), D = day(k), ma = D.ma || [];
+  D.mr = qs.map((q, i) => { const a = numOf(ma[i]), t = numOf(q[1]); if (!a || !t) return false; const av = a.hasU ? a.v * a.u : a.v, tv = a.hasU ? t.v * t.u : t.v; return Math.abs(av - tv) <= Math.max(Math.abs(tv) * 0.02, 0.051); });
+  const right = D.mr.filter(Boolean).length; D.math = true; put("days/" + k, D);
+  toast(right + " of " + qs.length + " right." + (right < qs.length ? " The correct answers are next to the misses." : "")); render();
+}
 window.addEventListener("pagehide", saveNow);
 
 /* ---------- boot ---------- */
@@ -1671,7 +2081,8 @@ if (!IN_CLAUDE) {
   if ("serviceWorker" in navigator && location.protocol === "https:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 } else {
   (async () => {
-    window.claude.use("sample").then(sm => { if (sm) { coach = sm; rerender(); } }).catch(() => {});
+    window.claude.use("sample").then(sm => { if (sm) { AI.sample = sm; rerender(); } }).catch(() => {});
+    window.claude.use("dictation").then(d => { if (d) { AI.dict = d; micWire(d); rerender(); } }).catch(() => {});
     try { db = await window.claude.use("db"); } catch (e) { db = null; }
     if (!db) { renderSide(); return; }
     syncLabel = "Connecting…"; renderSide();
@@ -1679,6 +2090,7 @@ if (!IN_CLAUDE) {
     db.collection("items").onSnapshot(snap => { snap.docChanges().forEach(ch => { if (ch.type === "removed") delete S.c[ch.doc.id]; else if (BYID[ch.doc.id]) S.c[ch.doc.id] = Object.assign({}, ch.doc.data()); }); ok(snap.metadata); save(); rerender(); }, () => { syncLabel = "Saved on this device"; renderSide(); });
     db.collection("done").onSnapshot(snap => { let ch = false; snap.docs.forEach(d => { const v = d.data(); if (v && v.at && BYID[d.id] && !S.c[d.id]) { S.c[d.id] = { s: "done", at: v.at }; ch = true; put("items/" + d.id, S.c[d.id]); } }); if (ch) rerender(); }, () => {});
     db.collection("days").onSnapshot(snap => { snap.docChanges().forEach(ch => { if (ch.type === "removed") delete S.days[ch.doc.id]; else S.days[ch.doc.id] = Object.assign({}, ch.doc.data()); }); save(); rerender(); }, () => {});
+    db.collection("mocks").onSnapshot(snap => { snap.docChanges().forEach(ch => { if (ch.type === "removed") delete S.mocks[ch.doc.id]; else S.mocks[ch.doc.id] = Object.assign({}, ch.doc.data()); }); save(); rerender(); }, () => {});
     db.doc("settings/plan").onSnapshot(d => { if (d.exists) { const v = d.data(); S.plan = Object.assign({}, DEFAULT_PLAN, v); if (v.target && !v.end) S.plan.end = v.target; planCache = null; } save(); rerender(); }, () => {});
   })();
 }
