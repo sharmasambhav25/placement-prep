@@ -1477,7 +1477,8 @@ function viewConcept(id) {
     main += '<section class="card sec"><h2>What it is</h2><p class="lede">' + esc(c[0]) + '</p><p class="example">' + esc(c[1]) + "</p></section>";
     main += '<section class="card sec"><h2>What to cover · ' + ticked.length + " of " + points.length + ' learned</h2><ul class="points">' + points.map((p, k) => { const on = ticked.indexOf(k) >= 0; return '<li><label class="' + (on ? "on" : "") + '" for="pk-' + k + '"><input type="checkbox" id="pk-' + k + '" data-pk="' + k + '"' + (on ? " checked" : "") + "><span>" + esc(p) + "</span></label></li>"; }).join("") + '</ul><p class="muted" style="font-size:13px">Tick a point once you can explain it without looking.</p></section>';
   }
-  if (q) main += '<section class="question"><span class="eyebrow">Interview question · answer out loud</span><p>' + esc(q) + '</p><div class="btns"><button class="btn" type="button" data-act="copyq" data-id="' + id + '">' + ICON.copy + ' Copy for Claude feedback</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude ' + ICON.ext + '</a></div><span class="hint">Copies the question and your notes as a coaching prompt. Paste it into Claude for a score and feedback.</span></section>';
+  if (q && coach) main += '<section class="question"><span class="eyebrow">Interview question · answer out loud</span><p>' + esc(q) + '</p><div class="btns"><button class="btn" type="button" data-act="fb" data-mode="score" data-id="' + id + '">Get feedback on my notes</button><button class="btn" type="button" data-act="fb" data-mode="model" data-id="' + id + '">Show a strong answer</button></div><span class="hint">Write your answer in Notes below first, then ask for feedback.</span>' + (fbOut[id] || r.fb ? '<div id="fbout" style="white-space:pre-wrap;background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.55">' + esc(fbOut[id] || r.fb) + "</div>" : '<div id="fbout" hidden style="white-space:pre-wrap;background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.55"></div>') + "</section>";
+  else if (q) main += '<section class="question"><span class="eyebrow">Interview question · answer out loud</span><p>' + esc(q) + '</p><div class="btns"><button class="btn" type="button" data-act="copyq" data-id="' + id + '">' + ICON.copy + ' Copy for Claude feedback</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude ' + ICON.ext + '</a></div><span class="hint">Copies the question and your notes as a coaching prompt. Paste it into Claude for a score and feedback.</span></section>';
   main += '<section class="card sec"><h2><label for="notes">Your notes</label></h2><textarea class="field" id="notes" data-notes="' + id + '" placeholder="Three lines in your own words, an Indian example, and your answer to the question.">' + esc(r.n || "") + '</textarea><span class="muted" style="font-size:12.5px">Saved automatically.</span></section>';
   let side = '<section class="card sec where"><h2>Where to study</h2><p class="src">' + esc(x.read) + '</p><div class="facts"><span class="chip">About ' + fmtMin(x.min) + '</span>' + (P.at[id] ? '<span class="chip">Planned ' + esc(short(P.at[id])) + "</span>" : "") + '</div><div class="btns"><a class="btn" href="' + searchUrl(searchQ) + '" target="_blank" rel="noopener">' + ICON.search + ' Find it</a><a class="btn" href="' + ytUrl(x.t + " explained") + '" target="_blank" rel="noopener">' + ICON.video + ' Watch an explainer</a></div></section>';
   side += '<section class="card sec timer' + (running ? " running" : "") + '"><h2>Study timer</h2><div class="clock" id="tclock">' + (S.timer && S.timer.id === id ? clock(elapsedMs()) : "0:00") + '</div><div class="btns">' +
@@ -1490,6 +1491,22 @@ function viewConcept(id) {
     '<div class="ccols"><div class="stack">' + main + '</div><div class="stack side-col">' + side + "</div></div>" +
     '<section class="card donebar"><span>' + (s === "done" ? "Done. It will come back for revision so it sticks." : "Mark it done when you can explain it with an example and answer the question.") + "</span>" + (s === "done" ? '<button class="btn ok" type="button" data-act="setst" data-id="' + id + '" data-s="learning">' + ICON.check + " Done · undo</button>" : '<button class="btn primary big" type="button" data-act="setst" data-id="' + id + '" data-s="done">Mark as done</button>') + "</section>" +
     '<nav class="pager" aria-label="More in ' + esc(d.name) + '">' + (prev ? '<a href="#c-' + prev.id + '"><span>← Previous</span><b>' + esc(prev.t) + "</b></a>" : "<span></span>") + (next ? '<a class="nx" href="#c-' + next.id + '"><span>Next →</span><b>' + esc(next.t) + "</b></a>" : "<span></span>") + "</nav>";
+}
+
+let coach = null; const fbOut = {};
+async function getFeedback(id, mode) {
+  const x = BYID[id], q = x.sx ? x.sx.q : x.c[3], notes = (rec(id).n || "").trim();
+  if (mode === "score" && !notes) { toast("Write your answer in Notes first."); const n = $("#notes"); if (n) n.focus(); return; }
+  const prompt = mode === "score"
+    ? "You are a demanding but fair interviewer for Indian MBA placements (strategy consulting, FMCG marketing, startup founder's office). Topic: '" + x.t + "'.\nQuestion: " + q + "\nCandidate's answer:\n\"\"\"\n" + notes + "\n\"\"\"\nReply in plain text, no markdown symbols, under 170 words:\n1. Score out of 10 against a strong IIM candidate.\n2. What worked, in one line.\n3. The biggest gap in structure or insight.\n4. A sharper version of the answer in 3-4 lines.\nIf facts need current figures, say 'check the latest figure' rather than inventing one."
+    : "You are coaching an Indian MBA student for placement interviews. Topic: '" + x.t + "'.\nGive a strong model answer to: " + q + "\nSay it the way a top IIM candidate would out loud: answer first, two to four numbered points, one Indian example, and a so-what. Plain text, no markdown symbols, under 180 words. If facts need current figures, say 'check the latest figure' rather than inventing one.";
+  const paint = t => { fbOut[id] = t; const el = $("#fbout"); if (el) { el.hidden = false; el.textContent = t; } };
+  paint("Thinking…");
+  try {
+    const res = await coach(prompt, { onText: ev => paint(ev.text || "Thinking…"), cache: false });
+    paint((res && res.text) || fbOut[id]);
+    if (mode === "score") { const r = Object.assign({}, rec(id), { fb: fbOut[id] }); S.c[id] = r; put("items/" + id, r); }
+  } catch (e) { paint(e && e.code === "rate_limited" ? "Too many requests right now. Try again in a minute." : e && e.code === "not_granted" ? "Feedback needs permission to ask Claude. Allow it in this page's permissions and try again." : "Couldn't get feedback this time. Try again."); }
 }
 
 /* ---------- Syllabus ---------- */
@@ -1603,6 +1620,7 @@ document.addEventListener("click", e => {
   else if (a === "tpause") timerPause();
   else if (a === "tstop") timerStop();
   else if (a === "revised") { const r = Object.assign({}, rec(id)); r.r = (r.r || 0) + 1; r.rd = today(); S.c[id] = r; put("items/" + id, r); toast("Revised. " + (revDue(id) ? "Next revision " + short(revDue(id)) + "." : "All three revisions done.")); render(); }
+  else if (a === "fb") getFeedback(id, el.dataset.mode);
   else if (a === "syls") { sylS = el.dataset.v; render(); }
   else if (a === "syld") { sylD = el.dataset.v; render(); }
   else if (a === "copyq") {
@@ -1653,6 +1671,7 @@ if (!IN_CLAUDE) {
   if ("serviceWorker" in navigator && location.protocol === "https:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 } else {
   (async () => {
+    window.claude.use("sample").then(sm => { if (sm) { coach = sm; rerender(); } }).catch(() => {});
     try { db = await window.claude.use("db"); } catch (e) { db = null; }
     if (!db) { renderSide(); return; }
     syncLabel = "Connecting…"; renderSide();
