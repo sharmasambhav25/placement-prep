@@ -396,6 +396,31 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.55; }
 .keyrow .field { flex: 1 1 240px; width: auto; font-family: var(--font-mono); font-size: 13px; }
 .side-card .sync a { color: inherit; }
 button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Doubt button and panel */
+.ulink { border: 0; background: none; padding: 0; color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
+.ulink:hover { color: var(--ink); }
+.doubt-fab { font-family: var(--font-body); position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 41; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 99px; background: var(--mark); color: var(--ink); font-weight: 800; font-size: 14px; padding: 10px 16px 10px 12px; box-shadow: var(--shadow); }
+.doubt-fab span { font-size: 14px; }
+.doubt-fab:hover { filter: brightness(.96); }
+body.timer-on .doubt-fab { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.doubt { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); z-index: 45; background: var(--surface); border-left: 1px solid var(--line); box-shadow: -12px 0 32px rgba(21, 23, 28, .12); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.doubt-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.doubt-h h2 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+.doubt-h .chip { white-space: normal; }
+.doubt .chat { flex: 1; max-height: none; padding-top: 14px; }
+.doubt .fb-err { margin: 0 18px 10px; }
+.doubt-empty { display: flex; flex-direction: column; gap: 12px; color: var(--muted); font-size: 14px; }
+.doubt .chatbox { padding-bottom: 14px; }
+.rep { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--muted); cursor: pointer; }
+.rep input { margin-top: 3px; accent-color: var(--ink); }
+.replist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.replist li { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; font-size: 13.5px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+@media (max-width: 860px) {
+  .doubt-fab { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); padding: 9px 14px 9px 10px; }
+  body.timer-on .doubt-fab { bottom: calc(136px + env(safe-area-inset-bottom, 0px)); }
+  .doubt { top: auto; width: 100%; height: 86dvh; border-left: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; box-shadow: 0 -12px 32px rgba(21, 23, 28, .16); }
+}
 </style>
 </head>
 <body>
@@ -405,6 +430,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
 </div>
 <div class="ftimer" id="ftimer" hidden></div>
+<button type="button" class="doubt-fab" id="doubt-fab" data-act="doubt"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg><span>Ask a doubt</span></button>
+<aside class="doubt" id="doubt" hidden aria-label="Ask a doubt"></aside>
 <script>
 const DOMAINS = [
   { id: "think", name: "Problem solving", note: "How top candidates think. Learn these first; they make everything else sharper.", groups: [
@@ -1352,10 +1379,10 @@ const VIEWS = [["today", "Today"], ["syllabus", "Syllabus"], ["practice", "Pract
 /* ---------- state ---------- */
 const LS = "placement-prep-v3";
 const DEFAULT_PLAN = { start: "2026-12-08", end: "2027-01-16", rest: 0 };
-let S = { c: {}, days: {}, plan: Object.assign({}, DEFAULT_PLAN), timer: null, mocks: {} };
+let S = { c: {}, days: {}, plan: Object.assign({}, DEFAULT_PLAN), timer: null, mocks: {}, reports: {} };
 try {
   const j = JSON.parse(localStorage.getItem(LS) || "null");
-  if (j && typeof j === "object") { S.c = j.c || {}; S.days = j.days || {}; S.plan = Object.assign({}, DEFAULT_PLAN, j.plan || {}); S.timer = j.timer || null; S.mocks = j.mocks || {}; }
+  if (j && typeof j === "object") { S.c = j.c || {}; S.days = j.days || {}; S.plan = Object.assign({}, DEFAULT_PLAN, j.plan || {}); S.timer = j.timer || null; S.mocks = j.mocks || {}; S.reports = j.reports || {}; }
   else {
     const v2 = JSON.parse(localStorage.getItem("placement-prep-v2") || "null");
     if (v2 && typeof v2 === "object") {
@@ -1445,6 +1472,7 @@ function timerStop(silent) {
 }
 function paintTimers() {
   const f = $("#ftimer");
+  document.body.classList.toggle("timer-on", !!S.timer && route !== "c-" + (S.timer || {}).id);
   if (!S.timer) { f.hidden = true; return; }
   const x = BYID[S.timer.id]; if (!x) { S.timer = null; f.hidden = true; return; }
   const onPage = route === "c-" + x.id;
@@ -1580,7 +1608,7 @@ function viewConcept(id) {
     if (fu && fu.q) main += '<section class="card sec follow"><h2>Follow-up the interviewer would ask</h2><p class="lede">' + esc(fu.q) + "</p>" + answerHTML("follow:" + id, { rows: 3, model: false, ph: "Answer the follow-up in two or three lines." }) + "</section>";
   }
   main += '<section class="card sec"><h2><label for="notes">Your notes</label></h2><textarea class="field" id="notes" data-notes="' + id + '" placeholder="Three lines in your own words and an Indian example.">' + esc(r.n || "") + '</textarea><span class="muted" style="font-size:12.5px">Saved automatically.</span></section>';
-  let side = '<section class="card sec where"><h2>Where to study</h2><p class="src">' + esc(x.read) + '</p><div class="facts"><span class="chip">About ' + fmtMin(x.min) + '</span>' + (P.at[id] ? '<span class="chip">Planned ' + esc(short(P.at[id])) + "</span>" : "") + '</div><div class="btns"><a class="btn" href="' + searchUrl(searchQ) + '" target="_blank" rel="noopener">' + ICON.search + ' Find it</a><a class="btn" href="' + ytUrl(x.t + " explained") + '" target="_blank" rel="noopener">' + ICON.video + ' Watch an explainer</a></div></section>';
+  let side = '<section class="card sec where"><h2>Where to study</h2><p class="src">' + esc(x.read) + '</p><div class="facts"><span class="chip">About ' + fmtMin(x.min) + '</span>' + (P.at[id] ? '<span class="chip">Planned ' + esc(short(P.at[id])) + "</span>" : "") + '</div><div class="btns"><a class="btn" href="' + searchUrl(searchQ) + '" target="_blank" rel="noopener">' + ICON.search + ' Find it</a><a class="btn" href="' + ytUrl(x.t + " explained") + '" target="_blank" rel="noopener">' + ICON.video + ' Watch an explainer</a></div><button type="button" class="ulink" data-act="doubt" data-v="I can\'t find the study source for this. What else can I read or watch that covers the same thing?">Can\'t find it? Ask a doubt</button></section>';
   side += '<section class="card sec timer' + (running ? " running" : "") + '"><h2>Study timer</h2><div class="clock" id="tclock">' + (S.timer && S.timer.id === id ? clock(elapsedMs()) : "0:00") + '</div><div class="btns">' +
     (running ? '<button class="btn" type="button" data-act="tpause">' + ICON.pause + ' Pause</button><button class="btn primary" type="button" data-act="tstop">Stop and log</button>' : paused ? '<button class="btn primary" type="button" data-act="tstart" data-id="' + id + '">' + ICON.play + ' Resume</button><button class="btn" type="button" data-act="tstop">Stop and log</button>' : '<button class="btn primary" type="button" data-act="tstart" data-id="' + id + '">' + ICON.play + " Start</button>") +
     '</div><p class="muted" style="font-size:13px">Logged on this concept: <b style="color:var(--ink)">' + fmtMin(r.m || 0) + "</b> of about " + fmtMin(x.min) + "</p></section>";
@@ -1771,16 +1799,17 @@ function micToggle(key) {
   const d = AI.dict; if (!d) return;
   if (MIC.key) { const was = MIC.key; d.stop().catch(() => {}); if (was === key) return; }
   MIC.key = key; MIC.partial = "";
-  d.start().catch(e => { MIC.key = null; MIC.partial = ""; if (e && e.code === "not_granted") { AI.dict = null; toast("Dictation is off for this page. Type your answer instead."); } rerender(); });
-  render();
+  d.start().catch(e => { MIC.key = null; MIC.partial = ""; if (e && e.code === "not_granted") { AI.dict = null; toast("Dictation is off for this page. Type your answer instead."); } rerender(); renderDoubt(); });
+  render(); renderDoubt();
 }
 function micWire(d) {
-  d.onPartial(ev => { MIC.partial = ev.text || ""; const p = document.querySelector(".ansbox .partial, .chatbox .partial"); if (p) p.textContent = MIC.partial; else rerender(); });
+  d.onPartial(ev => { MIC.partial = ev.text || ""; const p = document.querySelector(".partial"); if (p) p.textContent = MIC.partial; else { rerender(); renderDoubt(); } });
   d.onFinal(ev => { const k = MIC.key; if (!k || !ev.text) return; MIC.partial = ""; const add = s => (s && !/\s$/.test(s) ? s + " " : s || "") + ev.text.trim();
     if (k === "mock") { MOCK.draft = add(MOCK.draft); const el = $("#mock-in"); if (el) el.value = MOCK.draft; }
+    else if (k === "doubt") { DOUBT.draft = add(DOUBT.draft); const el = $("#doubt-in"); if (el) el.value = DOUBT.draft; }
     else { const v = add(getAns(k)); setAns(k, v); const el = document.getElementById(ansId(k)); if (el) el.value = v; }
     const p = document.querySelector(".partial"); if (p) p.textContent = ""; });
-  d.onState(ev => { if (ev.state === "idle") { MIC.key = null; MIC.partial = ""; render(); } });
+  d.onState(ev => { if (ev.state === "idle") { MIC.key = null; MIC.partial = ""; render(); renderDoubt(); } });
 }
 
 /* ---------- Practice: mock interviews ---------- */
@@ -1881,6 +1910,66 @@ function setupCard() {
   return '<section class="card pad setup"><h2>Turn on feedback</h2><p>Feedback comes from Claude. Two ways to get it:</p><ol><li><b>Open the app in Claude.</b> Feedback runs on your Claude plan, with no key and nothing to pay, and your progress syncs across devices. <a href="' + ARTIFACT_URL + '" target="_blank" rel="noopener">Open in Claude ' + ICON.ext + "</a></li><li><b>Or use your own API key here.</b> Add it in <a href=\"#plan-settings\">Settings</a>. It stays in this browser. Each piece of feedback costs about ₹1.</li></ol></section>";
 }
 
+/* ---------- Doubts: ask Claude about whatever page you're on, or flag an error ---------- */
+const DOUBT = { open: false, busy: false, ctl: null, err: "", draft: "", report: false, threads: {} };
+try { DOUBT.threads = JSON.parse(localStorage.getItem("pp-doubts") || "{}") || {}; } catch (e) {}
+const saveThreads = () => { try { const keys = Object.keys(DOUBT.threads).slice(-25), o = {}; keys.forEach(k => { o[k] = DOUBT.threads[k].slice(-30); }); DOUBT.threads = o; localStorage.setItem("pp-doubts", JSON.stringify(o)); } catch (e) {} };
+const doubtKey = () => route.startsWith("c-") ? route : route === "today" ? "today-" + today() : route;
+function doubtLabel() { if (route.startsWith("c-")) return BYID[route.slice(2)].t; return { today: "Today's practice", practice: "Mock interview", syllabus: "The syllabus", library: "The library", progress: "Progress", plan: "The plan" }[route] || "Placement Prep"; }
+function doubtContext() {
+  if (route.startsWith("c-")) {
+    const x = BYID[route.slice(2)], r = rec(x.id), d = DOM[x.d], lines = ["The student is on the concept page: " + x.t + " (" + d.name + " / " + x.g + ")."];
+    if (x.sx) lines.push("How the sector makes money (app text): " + x.sx.model, "Value chain: " + x.sx.chain, "Metrics listed: " + x.sx.metrics.join("; "), "Players listed: " + x.sx.players.join(", "), "Live issues listed: " + x.sx.live.join(" | "), "Interview question: " + x.sx.q);
+    else if (x.c) lines.push("What it is (app text): " + x.c[0], "Example (app text): " + x.c[1], "Points to cover: " + x.c[2].join("; "), "Interview question: " + x.c[3]);
+    lines.push("Where the app says to study it: " + x.read + " (about " + x.min + " min).");
+    if (r.n) lines.push("Student's notes: " + r.n.slice(0, 1500));
+    if (r.a) lines.push("Student's latest answer: " + r.a.slice(0, 1500));
+    const at = (r.att || []).slice(-1)[0]; if (at) lines.push("Latest feedback: " + at.s + "/10. " + at.f.verdict + " Fixes: " + at.f.fix.join("; "));
+    return lines.join("\n");
+  }
+  if (route === "today") { const t = today(); return "The student is on today's practice.\nMental math today (question = the app's answer): " + mathSet(t).map(q => q[0] + " = " + q[1]).join(" | ") + "\nGuesstimate: " + DAILY_Q.guess(t) + "\nCase: " + DAILY_Q.case(t); }
+  if (route === "practice" && MOCK.turns) return "The student is in a mock interview. Recent transcript:\n" + MOCK.turns.slice(-6).map(t => (t.role === "user" ? "Candidate: " : "Interviewer: ") + t.content).join("\n");
+  return "The student is on the " + doubtLabel().toLowerCase() + " page of their placement prep app (" + TOTAL + " concepts across problem solving, strategy, marketing, founder's office, finance, economy and sectors).";
+}
+function doubtRules() {
+  return "You are a friendly, sharp tutor helping an Indian MBA student prepare for placements (consulting, marketing, founder's office). They are studying in an app and have a doubt.\n\n" + doubtContext() +
+    "\n\nHow to answer: answer the doubt directly and clearly, like a senior explaining to a junior. Use a simple Indian example where it helps. If they can't find a source, suggest specific free alternatives (named articles, chapters, websites or YouTube searches) that cover the same thing. If they say something in the app looks wrong, check it honestly: say plainly whether the app's text is right or wrong, and give the correct version. Don't invent statistics; for current figures say where to check. Keep it under 180 words unless they ask for more. Plain text, no markdown symbols.";
+}
+function openDoubt(prefill) { DOUBT.open = true; DOUBT.err = ""; if (prefill && !DOUBT.draft) DOUBT.draft = prefill; renderDoubt(); setTimeout(() => { const t = $("#doubt-in"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 30); }
+function closeDoubt() { DOUBT.open = false; if (MIC.key === "doubt" && AI.dict) AI.dict.stop().catch(() => {}); renderDoubt(); const f = $("#doubt-fab"); if (f) f.focus(); }
+async function sendDoubt() {
+  const v = (DOUBT.draft || "").trim(); if (!v || DOUBT.busy) { if (!v) toast("Type your doubt first."); return; }
+  const key = doubtKey(), th = DOUBT.threads[key] = DOUBT.threads[key] || [];
+  if (DOUBT.report) {
+    const id = "r" + Date.now().toString(36), rp = { ts: Date.now(), d: today(), where: doubtLabel(), route, text: v };
+    S.reports[id] = rp; put("reports/" + id, rp); toast("Saved for fixing.");
+  }
+  th.push({ role: "user", content: (DOUBT.report ? "[Reporting a possible error in the app] " : "") + v });
+  DOUBT.draft = ""; DOUBT.report = false; DOUBT.err = "";
+  if (!aiReady()) { th.push({ role: "assistant", content: "Answers need Claude. Open the app in Claude (free on your plan) to get them here." }); saveThreads(); renderDoubt(); return; }
+  DOUBT.busy = true; DOUBT.ctl = new AbortController(); th.push({ role: "assistant", content: "" }); renderDoubt();
+  try {
+    const t = await aiText([{ role: "user", content: doubtRules() }].concat(th.slice(0, -1).slice(-12)), { signal: DOUBT.ctl.signal, effort: "low", onText: ev => { th[th.length - 1].content = ev.text; const b = document.querySelector("#doubt .msg.ai:last-child p"); if (b) b.textContent = ev.text; const c = $("#doubt-chat"); if (c) c.scrollTop = c.scrollHeight; } });
+    th[th.length - 1].content = t;
+  } catch (e) { th.pop(); if (e.code !== "cancelled") { DOUBT.err = errMsg(e); const last = th.pop(); DOUBT.draft = last ? last.content.replace(/^\[Reporting a possible error in the app\] /, "") : ""; } }
+  DOUBT.busy = false; DOUBT.ctl = null; saveThreads(); renderDoubt();
+}
+function renderDoubt() {
+  const el = $("#doubt"), fab = $("#doubt-fab"); if (!el) return;
+  el.hidden = !DOUBT.open; fab.hidden = DOUBT.open;
+  if (!DOUBT.open) { el.innerHTML = ""; return; }
+  const th = DOUBT.threads[doubtKey()] || [], nRep = Object.keys(S.reports).length;
+  el.innerHTML = '<div class="doubt-h"><div><h2>Ask a doubt</h2><span class="chip">About: ' + esc(doubtLabel()) + '</span></div><button type="button" class="btn ghost" data-act="doubtclose" aria-label="Close">Close</button></div>' +
+    '<div class="chat" id="doubt-chat" aria-live="polite">' + (th.length ? th.map(m => '<div class="msg ' + (m.role === "user" ? "me" : "ai") + '"><span>' + (m.role === "user" ? "You" : "Claude") + "</span><p>" + (m.content ? esc(m.content) : '<span class="spin" aria-hidden="true"></span> Thinking…') + "</p></div>").join("")
+      : '<div class="doubt-empty"><p>Ask anything about this page: a concept you don\'t get, a source you can\'t find, or something that looks wrong.</p><div class="btns">' + (route.startsWith("c-") ? '<button type="button" class="btn" data-act="doubtfill" data-v="I can\'t find the study source for this. What else can I read or watch that covers the same thing?">Can\'t find the source</button><button type="button" class="btn" data-act="doubtfill" data-v="Explain this concept more simply, with one Indian example.">Explain it simply</button>' : "") + '<button type="button" class="btn" data-act="doubtfill" data-v="Something here looks wrong: " data-rep="1">Something looks wrong</button></div></div>') + "</div>" +
+    (DOUBT.err ? '<p class="fb-err" role="alert">' + esc(DOUBT.err) + "</p>" : "") +
+    '<div class="chatbox"><div class="ta-wrap"><textarea class="field" id="doubt-in" rows="3" placeholder="Type your doubt. Ctrl + Enter sends.">' + esc(DOUBT.draft) + "</textarea>" + (AI.dict ? '<button type="button" class="mic' + (MIC.key === "doubt" ? " on" : "") + '" data-act="mic" data-key="doubt" aria-label="Dictate your doubt">' + ICON.mic + "</button>" : "") + "</div>" + (MIC.key === "doubt" && MIC.partial ? '<p class="partial">' + esc(MIC.partial) + "</p>" : "") +
+    '<label class="rep"><input type="checkbox" id="doubt-rep"' + (DOUBT.report ? " checked" : "") + '> This looks wrong in the app. Save it so it gets fixed.</label>' +
+    '<div class="btns"><button type="button" class="btn primary" data-act="doubtsend"' + (DOUBT.busy ? " disabled" : "") + ">Send</button>" + (DOUBT.busy ? '<button type="button" class="btn ghost" data-act="doubtstop">Stop</button>' : "") + '<span style="flex:1"></span>' + (th.length ? '<button type="button" class="btn ghost" data-act="doubtclear">Clear chat</button>' : "") + "</div>" +
+    (nRep ? '<p class="muted" style="font-size:12.5px">' + nRep + ' issue' + (nRep === 1 ? "" : "s") + ' saved for fixing · <a href="#plan-settings">see them</a></p>' : "") + "</div>";
+  const c = $("#doubt-chat"); if (c) c.scrollTop = c.scrollHeight;
+}
+
 /* ---------- Syllabus ---------- */
 let sylQ = "", sylD = "all", sylS = "all";
 function viewSyllabus() {
@@ -1963,6 +2052,8 @@ function settingsHTML() {
   else h += '<p class="muted" style="font-size:14px">' + (IN_CLAUDE ? "Allow this page to use Claude from its permissions menu, or add an API key below." : 'Easiest: <a href="' + ARTIFACT_URL + '" target="_blank" rel="noopener">open the app in Claude</a>. Feedback then runs on your Claude plan and progress syncs. Or add your own Anthropic API key here; it stays in this browser and is never saved in the code.') + "</p>" +
     '<div class="keyrow"><input class="field" type="password" id="api-key" autocomplete="off" spellcheck="false" placeholder="' + (AI.key ? "Key saved · ending " + esc(AI.key.slice(-4)) : "sk-ant-…") + '" aria-label="Anthropic API key"><button type="button" class="btn primary" data-act="savekey">Save</button>' + (AI.key ? '<button type="button" class="btn" data-act="testkey">Test</button><button type="button" class="btn ghost" data-act="delkey">Remove</button>' : "") + "</div>" +
     '<p class="muted" style="font-size:12.5px">Get a key at console.anthropic.com → API keys. Each piece of feedback costs a few rupees.</p>';
+  const reps = Object.keys(S.reports).map(id => Object.assign({ id }, S.reports[id])).sort((a, b) => b.ts - a.ts);
+  if (reps.length) h += '<div class="head" style="padding:6px 0 0"><h2>Issues you flagged</h2><span class="meta">' + reps.length + '</span></div><p class="muted" style="font-size:13px">Ask Claude Code to "fix my flagged issues" and it can read these and correct the app.</p><ul class="replist">' + reps.map(r => '<li><span><b>' + esc(r.where) + "</b> · " + esc(short(r.d)) + "<br>" + esc(r.text) + '</span><button type="button" class="btn ghost" data-act="delrep" data-v="' + r.id + '">Remove</button></li>').join("") + "</ul>";
   return h + "</section>";
 }
 
@@ -1985,6 +2076,7 @@ function go() {
   if (h === "plan-settings") { h = "plan"; setTimeout(() => { const el = $("#plan-settings"); if (el) el.scrollIntoView({ block: "start" }); }, 30); }
   route = (h.startsWith("c-") && BYID[h.slice(2)]) || VIEWS.some(v => v[0] === h) ? h : "today";
   render(); if (location.hash !== "#plan-settings") window.scrollTo(0, 0);
+  if (DOUBT.open) renderDoubt();
   document.title = route.startsWith("c-") ? BYID[route.slice(2)].t + " · Placement Prep" : "Placement Prep";
 }
 function toast(msg) { let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); } el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2600); }
@@ -2002,6 +2094,13 @@ document.addEventListener("click", e => {
   else if (a === "tpause") timerPause();
   else if (a === "tstop") timerStop();
   else if (a === "revised") { const r = Object.assign({}, rec(id)); r.r = (r.r || 0) + 1; r.rd = today(); S.c[id] = r; put("items/" + id, r); toast("Revised. " + (revDue(id) ? "Next revision " + short(revDue(id)) + "." : "All three revisions done.")); render(); }
+  else if (a === "doubt") openDoubt(el.dataset.v);
+  else if (a === "doubtclose") closeDoubt();
+  else if (a === "doubtsend") sendDoubt();
+  else if (a === "doubtstop") { if (DOUBT.ctl) DOUBT.ctl.abort(); }
+  else if (a === "doubtclear") { delete DOUBT.threads[doubtKey()]; saveThreads(); renderDoubt(); }
+  else if (a === "doubtfill") { DOUBT.draft = el.dataset.v; DOUBT.report = !!el.dataset.rep; renderDoubt(); const t = $("#doubt-in"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
+  else if (a === "delrep") { const rid = el.dataset.v; delete S.reports[rid]; save(); if (db) db.doc("reports/" + rid).delete().catch(() => {}); render(); }
   else if (a === "ask") askFeedback(el.dataset.key);
   else if (a === "model") askModel(el.dataset.key);
   else if (a === "stopai") { const r = RUN[el.dataset.key]; if (r && r.ctl) r.ctl.abort(); }
@@ -2022,6 +2121,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   const el = e.target;
+  if (el.id === "doubt-rep") { DOUBT.report = el.checked; return; }
   if (el.dataset.habit) { setHabit(el.dataset.habit, el.checked); render(); return; }
   if (el.dataset.pk != null && route.startsWith("c-")) {
     const id = route.slice(2), k = Number(el.dataset.pk), r = Object.assign({}, rec(id));
@@ -2047,15 +2147,18 @@ document.addEventListener("input", e => {
   if (el.id === "syl-q") { sylQ = el.value; const l = $("#syl-list"); if (l) l.innerHTML = sylList(); return; }
   if (el.dataset.ans) { setAns(el.dataset.ans, el.value); return; }
   if (el.dataset.ma != null) { const k = today(), D = day(k), ma = (D.ma || []).slice(); ma[Number(el.dataset.ma)] = el.value; D.ma = ma; put("days/" + k, D, true); return; }
+  if (el.id === "doubt-in") { DOUBT.draft = el.value; return; }
   if (el.id === "mock-in") { MOCK.draft = el.value; saveMockDraft(); return; }
   if (el.dataset.notes) { const id = el.dataset.notes, r = Object.assign({}, rec(id), { n: el.value }); if (!r.s || r.s === "todo") r.s = r.s || "todo"; S.c[id] = r; put("items/" + id, r, true); }
 });
 document.addEventListener("click", e => {
   if (e.target.id !== "backup") return;
-  try { const blob = new Blob([JSON.stringify({ app: "placement-prep", v: 3, exported: new Date().toISOString(), data: { c: S.c, days: S.days, plan: S.plan, mocks: S.mocks } })], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "placement-prep-backup-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove(); toast("Backup downloaded."); } catch (err) { toast("Couldn't create the backup."); }
+  try { const blob = new Blob([JSON.stringify({ app: "placement-prep", v: 3, exported: new Date().toISOString(), data: { c: S.c, days: S.days, plan: S.plan, mocks: S.mocks, reports: S.reports } })], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "placement-prep-backup-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove(); toast("Backup downloaded."); } catch (err) { toast("Couldn't create the backup."); }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.id === "mock-in") { e.preventDefault(); mockSend(); return; }
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.id === "doubt-in") { e.preventDefault(); sendDoubt(); return; }
+  if (e.key === "Escape" && DOUBT.open) { closeDoubt(); return; }
   if (e.key === "Enter" && e.target.dataset && e.target.dataset.ma != null) { e.preventDefault(); const nx = document.getElementById("ma-" + (Number(e.target.dataset.ma) + 1)); if (nx) nx.focus(); else mathCheck(); return; }
   if (e.key === "Escape" && route.startsWith("c-") && !editing()) location.hash = "syllabus";
 });
@@ -2090,6 +2193,7 @@ if (!IN_CLAUDE) {
     db.collection("items").onSnapshot(snap => { snap.docChanges().forEach(ch => { if (ch.type === "removed") delete S.c[ch.doc.id]; else if (BYID[ch.doc.id]) S.c[ch.doc.id] = Object.assign({}, ch.doc.data()); }); ok(snap.metadata); save(); rerender(); }, () => { syncLabel = "Saved on this device"; renderSide(); });
     db.collection("done").onSnapshot(snap => { let ch = false; snap.docs.forEach(d => { const v = d.data(); if (v && v.at && BYID[d.id] && !S.c[d.id]) { S.c[d.id] = { s: "done", at: v.at }; ch = true; put("items/" + d.id, S.c[d.id]); } }); if (ch) rerender(); }, () => {});
     db.collection("days").onSnapshot(snap => { snap.docChanges().forEach(ch => { if (ch.type === "removed") delete S.days[ch.doc.id]; else S.days[ch.doc.id] = Object.assign({}, ch.doc.data()); }); save(); rerender(); }, () => {});
+    db.collection("reports").onSnapshot(snap => { snap.docChanges().forEach(ch => { if (ch.type === "removed") delete S.reports[ch.doc.id]; else S.reports[ch.doc.id] = Object.assign({}, ch.doc.data()); }); save(); rerender(); }, () => {});
     db.collection("mocks").onSnapshot(snap => { snap.docChanges().forEach(ch => { if (ch.type === "removed") delete S.mocks[ch.doc.id]; else S.mocks[ch.doc.id] = Object.assign({}, ch.doc.data()); }); save(); rerender(); }, () => {});
     db.doc("settings/plan").onSnapshot(d => { if (d.exists) { const v = d.data(); S.plan = Object.assign({}, DEFAULT_PLAN, v); if (v.target && !v.end) S.plan.end = v.target; planCache = null; } save(); rerender(); }, () => {});
   })();
